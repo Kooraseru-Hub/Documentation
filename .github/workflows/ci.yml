@@ -6,6 +6,47 @@ on:
 permissions:
   contents: read
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Build preview specimens
+        env:
+          DOCS_DIRECTORY: fixtures/corpus/docs
+          DOCS_IMAGES: fixtures/corpus/images
+          DOCS_THEME: fixtures/corpus/theme.css
+          DOCS_ASSET_MANIFEST: fixtures/corpus/reference-sources/assets.json
+          DOCS_BASE: /Documentation/
+          DOCS_SITE: https://kooraseru-hub.github.io
+          DOCS_OUTPUT: build/preview
+        run: node package/build/renderer/build.cjs
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: build/preview
+  preview:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: documentation-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        id: deploy
   parity:
     runs-on: ubuntu-latest
     timeout-minutes: 45
