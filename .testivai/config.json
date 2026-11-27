@@ -1,0 +1,9 @@
+{
+  "threshold": 0,
+  "maxDiffPercent": 0,
+  "noiseAutoPass": false,
+  "stabilize": true,
+  "ignoreSelectors": [],
+  "reportDir": "visual-report",
+  "autoOpen": false
+}

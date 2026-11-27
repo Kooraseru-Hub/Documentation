@@ -1,4 +1,3 @@
-.migration/
 node_modules/
 dist/
 .astro/
@@ -8,3 +7,7 @@ build/
 package/build/renderer/src/content/docs/
 package/build/renderer/src/styles/project.css
 package/build/renderer/public/
+visual-report/
+.testivai/temp/
+test-results/
+playwright-report/

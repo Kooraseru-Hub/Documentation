@@ -1,0 +1,55 @@
+name: Documentation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - name: Build reference specimens with shared renderer
+        env:
+          DOCS_DIRECTORY: fixtures/corpus/docs
+          DOCS_IMAGES: fixtures/corpus/images
+          DOCS_THEME: fixtures/corpus/theme.css
+          DOCS_ASSET_MANIFEST: fixtures/corpus/reference-sources/assets.json
+          DOCS_BASE: /
+          DOCS_OUTPUT: build/site
+        run: node package/build/renderer/build.cjs
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Capture independent reference pages
+        env:
+          PARITY_SIDE: reference
+        run: npx --no-install playwright test
+      - name: Establish reference-only run baseline
+        run: |
+          npx --no-install testivai approve --all
+          test "$(find .testivai/baselines -name '*.png' | wc -l)" -ge 20
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: independent-reference-baselines
+          path: .testivai/baselines
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Compare candidate pages
+        env:
+          PARITY_SIDE: candidate
+        run: npx --no-install playwright test
+      - name: Enforce visual parity
+        run: npx --no-install testivai report --fail-on-diff
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ !cancelled() }}
+        with:
+          name: visual-report
+          path: visual-report
+          if-no-files-found: warn
