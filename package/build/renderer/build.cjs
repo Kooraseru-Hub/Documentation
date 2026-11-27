@@ -125,7 +125,8 @@ async function build() {
   if (typeof bin !== 'string' || !bin) throw new Error('Astro installation has no CLI entry point');
   const cli = path.join(site, 'node_modules/astro', bin);
   if (!fs.existsSync(cli)) throw new Error('Missing Astro CLI: ' + cli);
-  run(process.execPath, [cli, 'build', '--root', site]);
+  process.env.DOCS_ROOT = root;
+  run(process.execPath, [cli, 'build', '--root', site], site);
   // Keep dynamic prerender dependencies under the documentation renderer package while
   // compiling, then export plain static assets into the CI output contract.
   if (!fs.existsSync(path.join(staging, 'index.html'))) {

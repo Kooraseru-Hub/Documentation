@@ -378,3 +378,10 @@ a.api-type { cursor:pointer; }
 
 /* Captured multiline signatures are three lines with 3px total inter-row spacing. */
 .Typography-body1-Typography-root-signatureContainer .multilineSignature {row-gap:1.5px;}
+
+/* Creator Hub code blocks are transparent over the article surface. */
+.docs-article .expressive-code :is(figure.frame,pre,code,.row>span){background:transparent!important;}
+.docs-article .expressive-code figure.frame{box-shadow:none;}
+.docs-article .expressive-code{margin-block:0 16px;max-width:100%;min-width:0;}
+.docs-article .expressive-code .copy button{background:transparent;}
+.docs-article .expressive-code .row > span:last-child > span{font-style:var(--0fs,normal);font-weight:var(--0fw,normal);}

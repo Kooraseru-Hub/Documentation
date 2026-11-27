@@ -15,8 +15,8 @@
   --docs-border: rgba(208, 217, 251, 0.12);
   --docs-hover: rgba(208, 217, 251, 0.08);
   --docs-selected: rgba(208, 217, 251, 0.16);
-  --docs-alert-info: #1e2540;
-  --docs-alert-success: #19342e;
+  --docs-alert-info: rgba(51,95,255,0.16);
+  --docs-alert-success: rgba(57,197,130,0.16);
   --docs-alert-warning: #3b2e1c;
   --docs-alert-error: #3d2329;
   --docs-tooltip-bg: #d5d7dd;

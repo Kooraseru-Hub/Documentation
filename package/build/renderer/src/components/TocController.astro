@@ -28,7 +28,7 @@
     const header=document.querySelector('.docs-header')?.getBoundingClientRect().height||0;
     const mobile=tocs.find(toc=>toc.tagName==='DOCS-MOBILE-TOC');
     const bar=mobile?.querySelector(':scope > nav > details > summary')?.getBoundingClientRect().height||0;
-    const scrollPadding=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    const scrollPadding=parseFloat(getComputedStyle(document.querySelector('.main-frame') || document.documentElement).scrollPaddingTop);
     const anchorOffset = Number.isFinite(scrollPadding) ? scrollPadding : header + bar + 16;
     const threshold = anchorOffset + Math.min(96, Math.round(innerHeight * 0.1));
     const target = document.querySelector(':target');
@@ -60,7 +60,7 @@
       document.addEventListener('keydown',event=>{if(event.key==='Escape'&&details.open){const focused=details.contains(document.activeElement);details.open=false;if(focused)details.querySelector('summary')?.focus();}});
     }
   }
-  addEventListener('scroll',schedule,{passive:true});
+  document.querySelector('.main-frame')?.addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',schedule);
   addEventListener('hashchange',schedule);
   addEventListener('load',schedule);

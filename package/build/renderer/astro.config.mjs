@@ -31,7 +31,17 @@ export default defineConfig({
   markdown: { processor: unified({ rehypePlugins: [documentationTypography] }) },
   integrations: [
     expressiveCode({
-      themes: ['github-dark'],
+      themes: [{
+        name:'documentation-dark',type:'dark',colors:{'editor.background':'#121215','editor.foreground':'#E6E7EA'},
+        tokenColors:[
+          {scope:['comment'],settings:{foreground:'#6A6F81',fontStyle:'italic'}},
+          {scope:['keyword','storage','storage.type','storage.modifier'],settings:{foreground:'#70A0FF'}},
+          {scope:['keyword.operator','entity.name.function','support.function','variable.function','meta.function-call entity.name.function'],settings:{foreground:'#FF9BC0',fontStyle:''}},
+          {scope:['string'],settings:{foreground:'#65D79D'}},
+          {scope:['constant','support.constant','variable.language','support.variable'],settings:{foreground:'#C59CF9'}},
+          {scope:['punctuation'],settings:{foreground:'#D5D7DD'}}
+        ]
+      }],
       useDarkModeMediaQuery: false,
       styleOverrides: {borderRadius:'4px',codePaddingBlock:'12px',codePaddingInline:'16px',codeFontSize:'14px',codeLineHeight:'1.4'},
     }),

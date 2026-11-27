@@ -5,8 +5,8 @@ const variant={note:'Info',tip:'Success',caution:'Warning',danger:'Error'}[type]
 ---
 <div role="note" aria-label={title || type} data-docs-alert data-kind={type} class:list={['MuiPaper-root','MuiPaper-elevation','MuiPaper-rounded','MuiPaper-elevation0','MuiAlert-root','MuiAlert-standard','Typography-smallLabel1-alertContainer','Alert-standard'+variant,'MuiAlert-color'+variant,'MuiAlert-standard'+variant]}>
   <div class="MuiAlert-icon">
-    <svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeInherit" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d={type==='note'?'M11 7h2V5h-2zm1-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16m-1-3h2V9h-2z':type==='tip'?'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16m-2-4-4-4 1.41-1.41L10 13.17l6.59-6.58L18 8z':type==='caution'?'M1 21h22L12 2zm3.47-2L12 6l7.53 13zM11 10h2v4h-2zm0 6h2v2h-2z':'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16m-1-13h2v6h-2zm0 8h2v2h-2z'}/>
+    <svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeInherit" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d={type==='note'?'M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z':type==='tip'?'M16.59 7.58 10 14.17l-3.59-3.58L5 12l5 5 8-8zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8':type==='caution'?'M1 21h22L12 2zm3.47-2L12 6l7.53 13zM11 10h2v4h-2zm0 6h2v2h-2z':'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16m-1-13h2v6h-2zm0 8h2v2h-2z'}/>
     </svg>
   </div>
   <div class="MuiAlert-message"><div class="innerContainer">{title && <strong>{title}</strong>}<slot/></div></div>
