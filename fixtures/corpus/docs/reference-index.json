@@ -2,11 +2,13 @@
   "classes": [
     {
       "name": "Accessory",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Accessory"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Accessory",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Accessory-Dark.webp"
     },
     {
       "name": "AccessoryDescription",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AccessoryDescription"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AccessoryDescription",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/HumanoidDescription-Dark.webp"
     },
     {
       "name": "Accoutrement",
@@ -14,15 +16,18 @@
     },
     {
       "name": "Actor",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Actor"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Actor",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Actor-Dark.webp"
     },
     {
       "name": "AdGui",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AdGui"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AdGui",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AdGui-Dark.webp"
     },
     {
       "name": "AdPortal",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AdPortal"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AdPortal",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AdPortal-Dark.webp"
     },
     {
       "name": "AdService",
@@ -34,15 +39,18 @@
     },
     {
       "name": "AirController",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AirController"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AirController",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AirController-Dark.webp"
     },
     {
       "name": "AlignOrientation",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AlignOrientation"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AlignOrientation",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AlignOrientation-Dark.webp"
     },
     {
       "name": "AlignPosition",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AlignPosition"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AlignPosition",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AlignPosition-Dark.webp"
     },
     {
       "name": "AnalyticsService",
@@ -50,11 +58,13 @@
     },
     {
       "name": "AngularVelocity",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AngularVelocity"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AngularVelocity",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AngularVelocity-Dark.webp"
     },
     {
       "name": "Animation",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Animation"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Animation",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Animation-Dark.webp"
     },
     {
       "name": "AnimationClip",
@@ -66,11 +76,13 @@
     },
     {
       "name": "AnimationConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AnimationConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AnimationConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AnimationConstraint-Dark.webp"
     },
     {
       "name": "AnimationController",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AnimationController"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AnimationController",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AnimationController-Dark.webp"
     },
     {
       "name": "AnimationNodeDefinition",
@@ -94,11 +106,13 @@
     },
     {
       "name": "Animator",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Animator"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Animator",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Animator-Dark.webp"
     },
     {
       "name": "ArcHandles",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ArcHandles"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ArcHandles",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ArcHandles-Dark.webp"
     },
     {
       "name": "AssetDeliveryProxy",
@@ -114,7 +128,8 @@
     },
     {
       "name": "Atmosphere",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Atmosphere"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Atmosphere",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Atmosphere-Dark.webp"
     },
     {
       "name": "AtmosphereSensor",
@@ -122,75 +137,93 @@
     },
     {
       "name": "Attachment",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Attachment"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Attachment",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Attachment-Dark.webp"
     },
     {
       "name": "AudioAnalyzer",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioAnalyzer"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioAnalyzer",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioAnalyzer-Dark.webp"
     },
     {
       "name": "AudioChannelMixer",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioChannelMixer"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioChannelMixer",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioChannelMixer-Dark.webp"
     },
     {
       "name": "AudioChannelSplitter",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioChannelSplitter"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioChannelSplitter",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioChannelSplitter-Dark.webp"
     },
     {
       "name": "AudioChorus",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioChorus"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioChorus",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioChorus-Dark.webp"
     },
     {
       "name": "AudioCompressor",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioCompressor"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioCompressor",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioCompressor-Dark.webp"
     },
     {
       "name": "AudioDeviceInput",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioDeviceInput"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioDeviceInput",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioDeviceInput-Dark.webp"
     },
     {
       "name": "AudioDeviceOutput",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioDeviceOutput"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioDeviceOutput",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioDeviceOutput-Dark.webp"
     },
     {
       "name": "AudioDistortion",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioDistortion"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioDistortion",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioDistortion-Dark.webp"
     },
     {
       "name": "AudioEcho",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioEcho"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioEcho",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioEcho-Dark.webp"
     },
     {
       "name": "AudioEmitter",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioEmitter"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioEmitter",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioEmitter-Dark.webp"
     },
     {
       "name": "AudioEqualizer",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioEqualizer"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioEqualizer",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioEqualizer-Dark.webp"
     },
     {
       "name": "AudioFader",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioFader"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioFader",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioFader-Dark.webp"
     },
     {
       "name": "AudioFilter",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioFilter"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioFilter",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioFilter-Dark.webp"
     },
     {
       "name": "AudioFlanger",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioFlanger"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioFlanger",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioFlanger-Dark.webp"
     },
     {
       "name": "AudioGate",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioGate"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioGate",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioGate-Dark.webp"
     },
     {
       "name": "AudioLimiter",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioLimiter"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioLimiter",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioLimiter-Dark.webp"
     },
     {
       "name": "AudioListener",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioListener"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioListener",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioListener-Dark.webp"
     },
     {
       "name": "AudioPages",
@@ -198,19 +231,23 @@
     },
     {
       "name": "AudioPitchShifter",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioPitchShifter"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioPitchShifter",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioPitchShifter-Dark.webp"
     },
     {
       "name": "AudioPlayer",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioPlayer"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioPlayer",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioPlayer-Dark.webp"
     },
     {
       "name": "AudioRecorder",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioRecorder"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioRecorder",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioRecorder-Dark.webp"
     },
     {
       "name": "AudioReverb",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioReverb"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioReverb",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioReverb-Dark.webp"
     },
     {
       "name": "AudioSearchParams",
@@ -218,7 +255,8 @@
     },
     {
       "name": "AudioSpeechToText",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioSpeechToText"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioSpeechToText",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioSpeechToText-Dark.webp"
     },
     {
       "name": "AudioStreamReader",
@@ -230,11 +268,13 @@
     },
     {
       "name": "AudioTextToSpeech",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioTextToSpeech"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioTextToSpeech",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioTextToSpeech-Dark.webp"
     },
     {
       "name": "AudioTremolo",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioTremolo"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AudioTremolo",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AudioTremolo-Dark.webp"
     },
     {
       "name": "AvatarAccessoryRules",
@@ -262,7 +302,8 @@
     },
     {
       "name": "AvatarEditorService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/AvatarEditorService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/AvatarEditorService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/AvatarEditorService-Dark.webp"
     },
     {
       "name": "AvatarRules",
@@ -270,7 +311,8 @@
     },
     {
       "name": "Backpack",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Backpack"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Backpack",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Backpack-Dark.webp"
     },
     {
       "name": "BackpackItem",
@@ -282,7 +324,8 @@
     },
     {
       "name": "BallSocketConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BallSocketConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BallSocketConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BallSocketConstraint-Dark.webp"
     },
     {
       "name": "BanHistoryPages",
@@ -314,7 +357,8 @@
     },
     {
       "name": "Beam",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Beam"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Beam",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Beam-Dark.webp"
     },
     {
       "name": "BevelMesh",
@@ -322,7 +366,8 @@
     },
     {
       "name": "BillboardGui",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BillboardGui"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BillboardGui",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BillboardGui-Dark.webp"
     },
     {
       "name": "BinaryStringValue",
@@ -330,39 +375,48 @@
     },
     {
       "name": "BindableEvent",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BindableEvent"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BindableEvent",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BindableEvent-Dark.webp"
     },
     {
       "name": "BindableFunction",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BindableFunction"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BindableFunction",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BindableFunction-Dark.webp"
     },
     {
       "name": "BlockMesh",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BlockMesh"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BlockMesh",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BlockMesh-Dark.webp"
     },
     {
       "name": "BloomEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BloomEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BloomEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BloomEffect-Dark.webp"
     },
     {
       "name": "BlurEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BlurEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BlurEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BlurEffect-Dark.webp"
     },
     {
       "name": "BodyAngularVelocity",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BodyAngularVelocity"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BodyAngularVelocity",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BodyAngularVelocity-Dark.webp"
     },
     {
       "name": "BodyColors",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BodyColors"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BodyColors",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BodyColors-Dark.webp"
     },
     {
       "name": "BodyForce",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BodyForce"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BodyForce",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BodyForce-Dark.webp"
     },
     {
       "name": "BodyGyro",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BodyGyro"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BodyGyro",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BodyGyro-Dark.webp"
     },
     {
       "name": "BodyMover",
@@ -374,31 +428,38 @@
     },
     {
       "name": "BodyPosition",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BodyPosition"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BodyPosition",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BodyPosition-Dark.webp"
     },
     {
       "name": "BodyThrust",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BodyThrust"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BodyThrust",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BodyThrust-Dark.webp"
     },
     {
       "name": "BodyVelocity",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BodyVelocity"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BodyVelocity",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BodyVelocity-Dark.webp"
     },
     {
       "name": "Bone",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Bone"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Bone",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Bone-Dark.webp"
     },
     {
       "name": "BoolValue",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BoolValue"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BoolValue",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BoolValue-Dark.webp"
     },
     {
       "name": "BoxHandleAdornment",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BoxHandleAdornment"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BoxHandleAdornment",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BoxHandleAdornment-Dark.webp"
     },
     {
       "name": "BrickColorValue",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BrickColorValue"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BrickColorValue",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BrickColorValue-Dark.webp"
     },
     {
       "name": "BrowserService",
@@ -406,7 +467,8 @@
     },
     {
       "name": "BubbleChatConfiguration",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/BubbleChatConfiguration"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/BubbleChatConfiguration",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/BubbleChatConfiguration-Dark.webp"
     },
     {
       "name": "BubbleChatMessageProperties",
@@ -422,11 +484,13 @@
     },
     {
       "name": "Camera",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Camera"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Camera",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Camera-Dark.webp"
     },
     {
       "name": "CanvasGroup",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/CanvasGroup"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/CanvasGroup",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/CanvasGroup-Dark.webp"
     },
     {
       "name": "Capture",
@@ -450,7 +514,8 @@
     },
     {
       "name": "CFrameValue",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/CFrameValue"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/CFrameValue",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/CFrameValue-Dark.webp"
     },
     {
       "name": "ChangeHistoryService",
@@ -458,7 +523,8 @@
     },
     {
       "name": "ChannelTabsConfiguration",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ChannelTabsConfiguration"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ChannelTabsConfiguration",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ChannelTabsConfiguration-Dark.webp"
     },
     {
       "name": "CharacterAppearance",
@@ -466,19 +532,23 @@
     },
     {
       "name": "CharacterMesh",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/CharacterMesh"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/CharacterMesh",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/CharacterMesh-Dark.webp"
     },
     {
       "name": "Chat",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Chat"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Chat",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Chat-Dark.webp"
     },
     {
       "name": "ChatInputBarConfiguration",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ChatInputBarConfiguration"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ChatInputBarConfiguration",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ChatInputBarConfiguration-Dark.webp"
     },
     {
       "name": "ChatWindowConfiguration",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ChatWindowConfiguration"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ChatWindowConfiguration",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ChatWindowConfiguration-Dark.webp"
     },
     {
       "name": "ChatWindowMessageProperties",
@@ -486,19 +556,23 @@
     },
     {
       "name": "ChorusSoundEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ChorusSoundEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ChorusSoundEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ChorusSoundEffect-Dark.webp"
     },
     {
       "name": "ClickDetector",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ClickDetector"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ClickDetector",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ClickDetector-Dark.webp"
     },
     {
       "name": "ClientReplicator",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ClientReplicator"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ClientReplicator",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ClientReplicator-Dark.webp"
     },
     {
       "name": "ClimbController",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ClimbController"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ClimbController",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ClimbController-Dark.webp"
     },
     {
       "name": "Clothing",
@@ -506,7 +580,8 @@
     },
     {
       "name": "Clouds",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Clouds"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Clouds",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Clouds-Dark.webp"
     },
     {
       "name": "ClusterPacketCache",
@@ -522,7 +597,8 @@
     },
     {
       "name": "ColorCorrectionEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ColorCorrectionEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ColorCorrectionEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ColorCorrectionEffect-Dark.webp"
     },
     {
       "name": "ColorGradingEffect",
@@ -538,11 +614,13 @@
     },
     {
       "name": "CompressorSoundEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/CompressorSoundEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/CompressorSoundEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/CompressorSoundEffect-Dark.webp"
     },
     {
       "name": "ConeHandleAdornment",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ConeHandleAdornment"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ConeHandleAdornment",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ConeHandleAdornment-Dark.webp"
     },
     {
       "name": "ConfigService",
@@ -554,7 +632,8 @@
     },
     {
       "name": "Configuration",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Configuration"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Configuration",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Configuration-Dark.webp"
     },
     {
       "name": "ConfigureServerService",
@@ -574,7 +653,8 @@
     },
     {
       "name": "Controller",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Controller"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Controller",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Controller-Dark.webp"
     },
     {
       "name": "ControllerBase",
@@ -602,7 +682,8 @@
     },
     {
       "name": "CoreGui",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/CoreGui"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/CoreGui",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/CoreGui-Dark.webp"
     },
     {
       "name": "CoreGuiConfiguration",
@@ -610,7 +691,8 @@
     },
     {
       "name": "CornerWedgePart",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/CornerWedgePart"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/CornerWedgePart",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/CornerWedgePart-Dark.webp"
     },
     {
       "name": "CreatorStoreService",
@@ -634,7 +716,8 @@
     },
     {
       "name": "CylinderHandleAdornment",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/CylinderHandleAdornment"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/CylinderHandleAdornment",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/CylinderHandleAdornment-Dark.webp"
     },
     {
       "name": "CylinderMesh",
@@ -642,7 +725,8 @@
     },
     {
       "name": "CylindricalConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/CylindricalConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/CylindricalConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/CylindricalConstraint-Dark.webp"
     },
     {
       "name": "DataModel",
@@ -718,19 +802,23 @@
     },
     {
       "name": "Decal",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Decal"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Decal",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Decal-Dark.webp"
     },
     {
       "name": "DepthOfFieldEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/DepthOfFieldEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/DepthOfFieldEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/DepthOfFieldEffect-Dark.webp"
     },
     {
       "name": "Dialog",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Dialog"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Dialog",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Dialog-Dark.webp"
     },
     {
       "name": "DialogChoice",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/DialogChoice"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/DialogChoice",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/DialogChoice-Dark.webp"
     },
     {
       "name": "DigitsRigDescription",
@@ -738,7 +826,8 @@
     },
     {
       "name": "DistortionSoundEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/DistortionSoundEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/DistortionSoundEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/DistortionSoundEffect-Dark.webp"
     },
     {
       "name": "DockWidgetPluginGui",
@@ -754,7 +843,8 @@
     },
     {
       "name": "DragDetector",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/DragDetector"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/DragDetector",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/DragDetector-Dark.webp"
     },
     {
       "name": "Dragger",
@@ -770,15 +860,18 @@
     },
     {
       "name": "EchoSoundEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/EchoSoundEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/EchoSoundEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/EchoSoundEffect-Dark.webp"
     },
     {
       "name": "EditableImage",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/EditableImage"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/EditableImage",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/EditableImage-Dark.webp"
     },
     {
       "name": "EditableMesh",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/EditableMesh"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/EditableMesh",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/EditableMesh-Dark.webp"
     },
     {
       "name": "EncodingService",
@@ -786,7 +879,8 @@
     },
     {
       "name": "EqualizerSoundEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/EqualizerSoundEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/EqualizerSoundEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/EqualizerSoundEffect-Dark.webp"
     },
     {
       "name": "EulerRotationCurve",
@@ -802,11 +896,13 @@
     },
     {
       "name": "Explosion",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Explosion"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Explosion",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Explosion-Dark.webp"
     },
     {
       "name": "FaceControls",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/FaceControls"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/FaceControls",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/FaceControls-Dark.webp"
     },
     {
       "name": "FaceInstance",
@@ -818,7 +914,8 @@
     },
     {
       "name": "File",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/File"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/File",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/File-Dark.webp"
     },
     {
       "name": "FileMesh",
@@ -826,7 +923,8 @@
     },
     {
       "name": "Fire",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Fire"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Fire",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Fire-Dark.webp"
     },
     {
       "name": "Flag",
@@ -842,7 +940,8 @@
     },
     {
       "name": "FlangeSoundEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/FlangeSoundEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/FlangeSoundEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/FlangeSoundEffect-Dark.webp"
     },
     {
       "name": "FloatCurve",
@@ -858,11 +957,13 @@
     },
     {
       "name": "Folder",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Folder"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Folder",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Folder-Dark.webp"
     },
     {
       "name": "ForceField",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ForceField"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ForceField",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ForceField-Dark.webp"
     },
     {
       "name": "FormFactorPart",
@@ -870,7 +971,8 @@
     },
     {
       "name": "Frame",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Frame"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Frame",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Frame-Dark.webp"
     },
     {
       "name": "FriendPages",
@@ -894,7 +996,8 @@
     },
     {
       "name": "GameSettings",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/GameSettings"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/GameSettings",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/GameSettings-Dark.webp"
     },
     {
       "name": "GeneratedFolder",
@@ -934,7 +1037,8 @@
     },
     {
       "name": "GroundController",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/GroundController"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/GroundController",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/GroundController-Dark.webp"
     },
     {
       "name": "GroupService",
@@ -982,7 +1086,8 @@
     },
     {
       "name": "Handles",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Handles"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Handles",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Handles-Dark.webp"
     },
     {
       "name": "HandlesBase",
@@ -990,11 +1095,13 @@
     },
     {
       "name": "HapticEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/HapticEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/HapticEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/HapticEffect-Dark.webp"
     },
     {
       "name": "HapticService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/HapticService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/HapticService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/HapticService-Dark.webp"
     },
     {
       "name": "Hat",
@@ -1006,7 +1113,8 @@
     },
     {
       "name": "HeightmapImporterService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/HeightmapImporterService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/HeightmapImporterService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/HeightmapImporterService-Dark.webp"
     },
     {
       "name": "HiddenSurfaceRemovalAsset",
@@ -1014,11 +1122,13 @@
     },
     {
       "name": "Highlight",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Highlight"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Highlight",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Highlight-Dark.webp"
     },
     {
       "name": "HingeConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/HingeConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/HingeConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/HingeConstraint-Dark.webp"
     },
     {
       "name": "Hint",
@@ -1046,7 +1156,8 @@
     },
     {
       "name": "Humanoid",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Humanoid"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Humanoid",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Humanoid-Dark.webp"
     },
     {
       "name": "HumanoidController",
@@ -1054,7 +1165,8 @@
     },
     {
       "name": "HumanoidDescription",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/HumanoidDescription"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/HumanoidDescription",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/HumanoidDescription-Dark.webp"
     },
     {
       "name": "HumanoidRigDescription",
@@ -1062,7 +1174,8 @@
     },
     {
       "name": "IKControl",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/IKControl"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/IKControl",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/IKControl-Dark.webp"
     },
     {
       "name": "ILegacyStudioBridge",
@@ -1070,15 +1183,18 @@
     },
     {
       "name": "ImageButton",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ImageButton"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ImageButton",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ImageButton-Dark.webp"
     },
     {
       "name": "ImageHandleAdornment",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ImageHandleAdornment"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ImageHandleAdornment",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ImageHandleAdornment-Dark.webp"
     },
     {
       "name": "ImageLabel",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ImageLabel"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ImageLabel",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ImageLabel-Dark.webp"
     },
     {
       "name": "IncrementalPatchBuilder",
@@ -1086,7 +1202,8 @@
     },
     {
       "name": "InputAction",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/InputAction"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/InputAction",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/InputAction-Dark.webp"
     },
     {
       "name": "InputActionLabel",
@@ -1094,11 +1211,13 @@
     },
     {
       "name": "InputBinding",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/InputBinding"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/InputBinding",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/InputBinding-Dark.webp"
     },
     {
       "name": "InputContext",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/InputContext"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/InputContext",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/InputContext-Dark.webp"
     },
     {
       "name": "InputObject",
@@ -1130,7 +1249,8 @@
     },
     {
       "name": "IntersectOperation",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/IntersectOperation"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/IntersectOperation",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/IntersectOperation-Dark.webp"
     },
     {
       "name": "IntValue",
@@ -1178,31 +1298,38 @@
     },
     {
       "name": "Lighting",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Lighting"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Lighting",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Lighting-Dark.webp"
     },
     {
       "name": "LinearVelocity",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/LinearVelocity"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/LinearVelocity",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/LinearVelocity-Dark.webp"
     },
     {
       "name": "LineForce",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/LineForce"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/LineForce",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/LineForce-Dark.webp"
     },
     {
       "name": "LineHandleAdornment",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/LineHandleAdornment"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/LineHandleAdornment",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/LineHandleAdornment-Dark.webp"
     },
     {
       "name": "LocalizationService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/LocalizationService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/LocalizationService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/LocalizationService-Dark.webp"
     },
     {
       "name": "LocalizationTable",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/LocalizationTable"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/LocalizationTable",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/LocalizationTable-Dark.webp"
     },
     {
       "name": "LocalScript",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/LocalScript"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/LocalScript",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/LocalScript-Dark.webp"
     },
     {
       "name": "Logger",
@@ -1258,11 +1385,13 @@
     },
     {
       "name": "MaterialService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/MaterialService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/MaterialService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/MaterialService-Dark.webp"
     },
     {
       "name": "MaterialVariant",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/MaterialVariant"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/MaterialVariant",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/MaterialVariant-Dark.webp"
     },
     {
       "name": "MemoryStoreHashMap",
@@ -1278,7 +1407,8 @@
     },
     {
       "name": "MemoryStoreService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/MemoryStoreService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/MemoryStoreService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/MemoryStoreService-Dark.webp"
     },
     {
       "name": "MemoryStoreSortedMap",
@@ -1294,7 +1424,8 @@
     },
     {
       "name": "MeshPart",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/MeshPart"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/MeshPart",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/MeshPart-Dark.webp"
     },
     {
       "name": "Message",
@@ -1302,7 +1433,8 @@
     },
     {
       "name": "MessagingService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/MessagingService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/MessagingService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/MessagingService-Dark.webp"
     },
     {
       "name": "MLService",
@@ -1314,7 +1446,8 @@
     },
     {
       "name": "Model",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Model"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Model",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Model-Dark.webp"
     },
     {
       "name": "ModerationService",
@@ -1322,7 +1455,8 @@
     },
     {
       "name": "ModuleScript",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ModuleScript"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ModuleScript",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ModuleScript-Dark.webp"
     },
     {
       "name": "Motor",
@@ -1330,7 +1464,8 @@
     },
     {
       "name": "Motor6D",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Motor6D"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Motor6D",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Motor6D-Dark.webp"
     },
     {
       "name": "MotorFeature",
@@ -1346,11 +1481,13 @@
     },
     {
       "name": "NegateOperation",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/NegateOperation"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/NegateOperation",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/NegateOperation-Dark.webp"
     },
     {
       "name": "NetworkClient",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/NetworkClient"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/NetworkClient",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/NetworkClient-Dark.webp"
     },
     {
       "name": "NetworkMarker",
@@ -1374,7 +1511,8 @@
     },
     {
       "name": "NoCollisionConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/NoCollisionConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/NoCollisionConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/NoCollisionConstraint-Dark.webp"
     },
     {
       "name": "NumberPose",
@@ -1410,7 +1548,8 @@
     },
     {
       "name": "PackageLink",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/PackageLink"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/PackageLink",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/PackageLink-Dark.webp"
     },
     {
       "name": "PackageService",
@@ -1422,11 +1561,13 @@
     },
     {
       "name": "Pants",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Pants"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Pants",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Pants-Dark.webp"
     },
     {
       "name": "Part",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Part"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Part",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Part-Dark.webp"
     },
     {
       "name": "PartAdornment",
@@ -1434,7 +1575,8 @@
     },
     {
       "name": "ParticleEmitter",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ParticleEmitter-Dark.webp"
     },
     {
       "name": "ParticleEmitter2D",
@@ -1454,19 +1596,23 @@
     },
     {
       "name": "Path2D",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Path2D"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Path2D",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Path2D-Dark.webp"
     },
     {
       "name": "PathfindingLink",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/PathfindingLink"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/PathfindingLink",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/PathfindingLink-Dark.webp"
     },
     {
       "name": "PathfindingModifier",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/PathfindingModifier"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/PathfindingModifier",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/PathfindingModifier-Dark.webp"
     },
     {
       "name": "PathfindingService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/PathfindingService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/PathfindingService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/PathfindingService-Dark.webp"
     },
     {
       "name": "PhysicsService",
@@ -1478,7 +1624,8 @@
     },
     {
       "name": "PitchShiftSoundEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/PitchShiftSoundEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/PitchShiftSoundEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/PitchShiftSoundEffect-Dark.webp"
     },
     {
       "name": "PlaceSettings",
@@ -1486,11 +1633,13 @@
     },
     {
       "name": "Plane",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Plane"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Plane",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Plane-Dark.webp"
     },
     {
       "name": "PlaneConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/PlaneConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/PlaneConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/PlaneConstraint-Dark.webp"
     },
     {
       "name": "Platform",
@@ -1498,7 +1647,8 @@
     },
     {
       "name": "Player",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Player"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Player",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Player-Dark.webp"
     },
     {
       "name": "PlayerGui",
@@ -1514,7 +1664,8 @@
     },
     {
       "name": "Players",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Players"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Players",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Players-Dark.webp"
     },
     {
       "name": "PlayerScripts",
@@ -1558,7 +1709,8 @@
     },
     {
       "name": "PluginGuiService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/PluginGuiService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/PluginGuiService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/PluginGuiService-Dark.webp"
     },
     {
       "name": "PluginManagementService",
@@ -1590,7 +1742,8 @@
     },
     {
       "name": "PointLight",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/PointLight"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/PointLight",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/PointLight-Dark.webp"
     },
     {
       "name": "PointsService",
@@ -1614,7 +1767,8 @@
     },
     {
       "name": "PrismaticConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/PrismaticConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/PrismaticConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/PrismaticConstraint-Dark.webp"
     },
     {
       "name": "ProceduralModel",
@@ -1626,7 +1780,8 @@
     },
     {
       "name": "ProximityPrompt",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ProximityPrompt",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ProximityPrompt-Dark.webp"
     },
     {
       "name": "ProximityPromptService",
@@ -1634,7 +1789,8 @@
     },
     {
       "name": "PublishService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/PublishService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/PublishService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/PublishService-Dark.webp"
     },
     {
       "name": "PVAdornment",
@@ -1726,11 +1882,13 @@
     },
     {
       "name": "RemoteEvent",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/RemoteEvent"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/RemoteEvent",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/RemoteEvent-Dark.webp"
     },
     {
       "name": "RemoteFunction",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/RemoteFunction"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/RemoteFunction",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/RemoteFunction-Dark.webp"
     },
     {
       "name": "RenderSettings",
@@ -1738,35 +1896,43 @@
     },
     {
       "name": "ReplicatedFirst",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ReplicatedFirst"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ReplicatedFirst",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ReplicatedFirst-Dark.webp"
     },
     {
       "name": "ReplicatedStorage",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ReplicatedStorage"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ReplicatedStorage",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ReplicatedStorage-Dark.webp"
     },
     {
       "name": "ReverbSoundEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ReverbSoundEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ReverbSoundEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ReverbSoundEffect-Dark.webp"
     },
     {
       "name": "RigidConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/RigidConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/RigidConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/RigidConstraint-Dark.webp"
     },
     {
       "name": "RocketPropulsion",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/RocketPropulsion"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/RocketPropulsion",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/RocketPropulsion-Dark.webp"
     },
     {
       "name": "RodConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/RodConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/RodConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/RodConstraint-Dark.webp"
     },
     {
       "name": "RopeConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/RopeConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/RopeConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/RopeConstraint-Dark.webp"
     },
     {
       "name": "Rotate",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Rotate"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Rotate",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Rotate-Dark.webp"
     },
     {
       "name": "RotateP",
@@ -1802,7 +1968,8 @@
     },
     {
       "name": "ScreenGui",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ScreenGui"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ScreenGui",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ScreenGui-Dark.webp"
     },
     {
       "name": "ScreenshotCapture",
@@ -1814,7 +1981,8 @@
     },
     {
       "name": "Script",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Script"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Script",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Script-Dark.webp"
     },
     {
       "name": "ScriptContext",
@@ -1842,11 +2010,13 @@
     },
     {
       "name": "ScrollingFrame",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ScrollingFrame"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ScrollingFrame",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ScrollingFrame-Dark.webp"
     },
     {
       "name": "Seat",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Seat"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Seat",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Seat-Dark.webp"
     },
     {
       "name": "Selection",
@@ -1854,7 +2024,8 @@
     },
     {
       "name": "SelectionBox",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SelectionBox"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SelectionBox",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SelectionBox-Dark.webp"
     },
     {
       "name": "SelectionHighlightManager",
@@ -1874,7 +2045,8 @@
     },
     {
       "name": "SelectionSphere",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SelectionSphere"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SelectionSphere",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SelectionSphere-Dark.webp"
     },
     {
       "name": "SelfViewConfiguration",
@@ -1894,11 +2066,13 @@
     },
     {
       "name": "ServerScriptService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ServerScriptService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ServerScriptService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ServerScriptService-Dark.webp"
     },
     {
       "name": "ServerStorage",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ServerStorage"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ServerStorage",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ServerStorage-Dark.webp"
     },
     {
       "name": "ServiceProvider",
@@ -1910,11 +2084,13 @@
     },
     {
       "name": "Shirt",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Shirt"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Shirt",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Shirt-Dark.webp"
     },
     {
       "name": "ShirtGraphic",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ShirtGraphic"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ShirtGraphic",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ShirtGraphic-Dark.webp"
     },
     {
       "name": "SkateboardController",
@@ -1930,7 +2106,8 @@
     },
     {
       "name": "Sky",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Sky"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Sky",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Sky-Dark.webp"
     },
     {
       "name": "SlidingBallConstraint",
@@ -1942,15 +2119,18 @@
     },
     {
       "name": "Smoke",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Smoke"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Smoke",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Smoke-Dark.webp"
     },
     {
       "name": "Snap",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Snap"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Snap",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Snap-Dark.webp"
     },
     {
       "name": "SocialService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SocialService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SocialService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SocialService-Dark.webp"
     },
     {
       "name": "SolidModelContentProvider",
@@ -1958,23 +2138,28 @@
     },
     {
       "name": "Sound",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Sound"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Sound",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Sound-Dark.webp"
     },
     {
       "name": "SoundEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SoundEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SoundEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SoundEffect-Dark.webp"
     },
     {
       "name": "SoundGroup",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SoundGroup"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SoundGroup",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SoundGroup-Dark.webp"
     },
     {
       "name": "SoundService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SoundService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SoundService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SoundService-Dark.webp"
     },
     {
       "name": "Sparkles",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Sparkles"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Sparkles",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Sparkles-Dark.webp"
     },
     {
       "name": "SpawnerService",
@@ -1982,27 +2167,33 @@
     },
     {
       "name": "SpawnLocation",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SpawnLocation"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SpawnLocation",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SpawnLocation-Dark.webp"
     },
     {
       "name": "SpecialMesh",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SpecialMesh"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SpecialMesh",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SpecialMesh-Dark.webp"
     },
     {
       "name": "SphereHandleAdornment",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SphereHandleAdornment"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SphereHandleAdornment",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SphereHandleAdornment-Dark.webp"
     },
     {
       "name": "SpotLight",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SpotLight"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SpotLight",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SpotLight-Dark.webp"
     },
     {
       "name": "SpringConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SpringConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SpringConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SpringConstraint-Dark.webp"
     },
     {
       "name": "StandalonePluginScripts",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/StandalonePluginScripts"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/StandalonePluginScripts",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/StandalonePluginScripts-Dark.webp"
     },
     {
       "name": "StandardPages",
@@ -2010,7 +2201,8 @@
     },
     {
       "name": "StarterCharacterScripts",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/StarterCharacterScripts"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/StarterCharacterScripts",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/StarterCharacterScripts-Dark.webp"
     },
     {
       "name": "StarterGear",
@@ -2018,19 +2210,23 @@
     },
     {
       "name": "StarterGui",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/StarterGui"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/StarterGui",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/StarterGui-Dark.webp"
     },
     {
       "name": "StarterPack",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/StarterPack"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/StarterPack",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/StarterPack-Dark.webp"
     },
     {
       "name": "StarterPlayer",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/StarterPlayer"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/StarterPlayer",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/StarterPlayer-Dark.webp"
     },
     {
       "name": "StarterPlayerScripts",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/StarterPlayerScripts"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/StarterPlayerScripts",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/StarterPlayerScripts-Dark.webp"
     },
     {
       "name": "Stats",
@@ -2086,11 +2282,13 @@
     },
     {
       "name": "StyleDerive",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/StyleDerive"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/StyleDerive",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/StyleDerive-Dark.webp"
     },
     {
       "name": "StyleLink",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/StyleLink"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/StyleLink",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/StyleLink-Dark.webp"
     },
     {
       "name": "StyleQuery",
@@ -2098,23 +2296,28 @@
     },
     {
       "name": "StyleRule",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/StyleRule"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/StyleRule",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/StyleRule-Dark.webp"
     },
     {
       "name": "StyleSheet",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/StyleSheet"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/StyleSheet",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/StyleSheet-Dark.webp"
     },
     {
       "name": "SunRaysEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SunRaysEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SunRaysEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SunRaysEffect-Dark.webp"
     },
     {
       "name": "SurfaceAppearance",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SurfaceAppearance"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SurfaceAppearance",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SurfaceAppearance-Dark.webp"
     },
     {
       "name": "SurfaceGui",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SurfaceGui"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SurfaceGui",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SurfaceGui-Dark.webp"
     },
     {
       "name": "SurfaceGuiBase",
@@ -2122,27 +2325,33 @@
     },
     {
       "name": "SurfaceLight",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SurfaceLight"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SurfaceLight",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SurfaceLight-Dark.webp"
     },
     {
       "name": "SurfaceSelection",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SurfaceSelection"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SurfaceSelection",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SurfaceSelection-Dark.webp"
     },
     {
       "name": "SwimController",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/SwimController"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/SwimController",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/SwimController-Dark.webp"
     },
     {
       "name": "TaskScheduler",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/TaskScheduler"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/TaskScheduler",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/TaskScheduler-Dark.webp"
     },
     {
       "name": "Team",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Team"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Team",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Team-Dark.webp"
     },
     {
       "name": "Teams",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Teams"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Teams",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Teams-Dark.webp"
     },
     {
       "name": "TeleportAsyncResult",
@@ -2158,11 +2367,13 @@
     },
     {
       "name": "Terrain",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Terrain"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Terrain",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Terrain-Dark.webp"
     },
     {
       "name": "TerrainDetail",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/TerrainDetail"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/TerrainDetail",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/TerrainDetail-Dark.webp"
     },
     {
       "name": "TerrainRegion",
@@ -2190,7 +2401,8 @@
     },
     {
       "name": "TestService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/TestService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/TestService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/TestService-Dark.webp"
     },
     {
       "name": "TestSuite",
@@ -2198,19 +2410,23 @@
     },
     {
       "name": "TextBox",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/TextBox"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/TextBox",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/TextBox-Dark.webp"
     },
     {
       "name": "TextBoxService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/TextBoxService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/TextBoxService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/TextBoxService-Dark.webp"
     },
     {
       "name": "TextButton",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/TextButton"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/TextButton",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/TextButton-Dark.webp"
     },
     {
       "name": "TextChannel",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/TextChannel"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/TextChannel",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/TextChannel-Dark.webp"
     },
     {
       "name": "TextChannelWindow",
@@ -2218,7 +2434,8 @@
     },
     {
       "name": "TextChatCommand",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/TextChatCommand"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/TextChatCommand",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/TextChatCommand-Dark.webp"
     },
     {
       "name": "TextChatConfigurations",
@@ -2234,7 +2451,8 @@
     },
     {
       "name": "TextChatService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/TextChatService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/TextChatService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/TextChatService-Dark.webp"
     },
     {
       "name": "TextFilterResult",
@@ -2250,7 +2468,8 @@
     },
     {
       "name": "TextLabel",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/TextLabel"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/TextLabel",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/TextLabel-Dark.webp"
     },
     {
       "name": "TextService",
@@ -2262,7 +2481,8 @@
     },
     {
       "name": "Texture",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Texture"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Texture",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Texture-Dark.webp"
     },
     {
       "name": "TimerService",
@@ -2270,15 +2490,18 @@
     },
     {
       "name": "Tool",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Tool"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Tool",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Tool-Dark.webp"
     },
     {
       "name": "Torque",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Torque"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Torque",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Torque-Dark.webp"
     },
     {
       "name": "TorsionSpringConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/TorsionSpringConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/TorsionSpringConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/TorsionSpringConstraint-Dark.webp"
     },
     {
       "name": "TotalCountTimeIntervalItem",
@@ -2294,7 +2517,8 @@
     },
     {
       "name": "Trail",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Trail"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Trail",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Trail-Dark.webp"
     },
     {
       "name": "Translator",
@@ -2302,7 +2526,8 @@
     },
     {
       "name": "TremoloSoundEffect",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/TremoloSoundEffect"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/TremoloSoundEffect",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/TremoloSoundEffect-Dark.webp"
     },
     {
       "name": "TriangleMeshPart",
@@ -2310,7 +2535,8 @@
     },
     {
       "name": "TrussPart",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/TrussPart"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/TrussPart",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/TrussPart-Dark.webp"
     },
     {
       "name": "Tween",
@@ -2326,7 +2552,8 @@
     },
     {
       "name": "UIAspectRatioConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UIAspectRatioConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UIAspectRatioConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UIAspectRatioConstraint-Dark.webp"
     },
     {
       "name": "UIBase",
@@ -2342,23 +2569,28 @@
     },
     {
       "name": "UICorner",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UICorner"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UICorner",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UICorner-Dark.webp"
     },
     {
       "name": "UIDragDetector",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UIDragDetector"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UIDragDetector",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UIDragDetector-Dark.webp"
     },
     {
       "name": "UIFlexItem",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UIFlexItem"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UIFlexItem",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UIFlexItem-Dark.webp"
     },
     {
       "name": "UIGradient",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UIGradient"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UIGradient",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UIGradient-Dark.webp"
     },
     {
       "name": "UIGridLayout",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UIGridLayout"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UIGridLayout",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UIGridLayout-Dark.webp"
     },
     {
       "name": "UIGridStyleLayout",
@@ -2370,19 +2602,23 @@
     },
     {
       "name": "UIListLayout",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UIListLayout"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UIListLayout",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UIListLayout-Dark.webp"
     },
     {
       "name": "UIPadding",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UIPadding"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UIPadding",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UIPadding-Dark.webp"
     },
     {
       "name": "UIPageLayout",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UIPageLayout"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UIPageLayout",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UIPageLayout-Dark.webp"
     },
     {
       "name": "UIScale",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UIScale"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UIScale",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UIScale-Dark.webp"
     },
     {
       "name": "UIShadow",
@@ -2390,23 +2626,28 @@
     },
     {
       "name": "UISizeConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UISizeConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UISizeConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UISizeConstraint-Dark.webp"
     },
     {
       "name": "UIStroke",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UIStroke"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UIStroke",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UIStroke-Dark.webp"
     },
     {
       "name": "UITableLayout",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UITableLayout"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UITableLayout",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UITableLayout-Dark.webp"
     },
     {
       "name": "UITextSizeConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UITextSizeConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UITextSizeConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UITextSizeConstraint-Dark.webp"
     },
     {
       "name": "UnionOperation",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UnionOperation"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UnionOperation",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UnionOperation-Dark.webp"
     },
     {
       "name": "UniqueIdLookupService",
@@ -2414,11 +2655,13 @@
     },
     {
       "name": "UniversalConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UniversalConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UniversalConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UniversalConstraint-Dark.webp"
     },
     {
       "name": "UnreliableRemoteEvent",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UnreliableRemoteEvent"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UnreliableRemoteEvent",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UnreliableRemoteEvent-Dark.webp"
     },
     {
       "name": "UserGameSettings",
@@ -2430,7 +2673,8 @@
     },
     {
       "name": "UserService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/UserService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/UserService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/UserService-Dark.webp"
     },
     {
       "name": "UserSettings",
@@ -2454,7 +2698,8 @@
     },
     {
       "name": "VectorForce",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/VectorForce"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/VectorForce",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/VectorForce-Dark.webp"
     },
     {
       "name": "VehicleController",
@@ -2462,7 +2707,8 @@
     },
     {
       "name": "VehicleSeat",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/VehicleSeat"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/VehicleSeat",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/VehicleSeat-Dark.webp"
     },
     {
       "name": "VelocityMotor",
@@ -2478,15 +2724,18 @@
     },
     {
       "name": "VideoDisplay",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/VideoDisplay"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/VideoDisplay",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/VideoDisplay-Dark.webp"
     },
     {
       "name": "VideoFrame",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/VideoFrame"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/VideoFrame",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/VideoFrame-Dark.webp"
     },
     {
       "name": "VideoPlayer",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/VideoPlayer"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/VideoPlayer",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/VideoPlayer-Dark.webp"
     },
     {
       "name": "VideoSampler",
@@ -2502,7 +2751,8 @@
     },
     {
       "name": "ViewportFrame",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ViewportFrame"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/ViewportFrame",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/ViewportFrame-Dark.webp"
     },
     {
       "name": "VirtualInput",
@@ -2514,7 +2764,8 @@
     },
     {
       "name": "VirtualUser",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/VirtualUser"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/VirtualUser",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/VirtualUser-Dark.webp"
     },
     {
       "name": "VisibilityCheckDispatcher",
@@ -2526,11 +2777,13 @@
     },
     {
       "name": "VoiceChatService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/VoiceChatService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/VoiceChatService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/VoiceChatService-Dark.webp"
     },
     {
       "name": "VRService",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/VRService"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/VRService",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/VRService-Dark.webp"
     },
     {
       "name": "WebStreamClient",
@@ -2538,31 +2791,38 @@
     },
     {
       "name": "WedgePart",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/WedgePart"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/WedgePart",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/WedgePart-Dark.webp"
     },
     {
       "name": "Weld",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Weld"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Weld",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Weld-Dark.webp"
     },
     {
       "name": "WeldConstraint",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/WeldConstraint"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/WeldConstraint",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/WeldConstraint-Dark.webp"
     },
     {
       "name": "Wire",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Wire"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Wire",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Wire-Dark.webp"
     },
     {
       "name": "WireframeHandleAdornment",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/WireframeHandleAdornment"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/WireframeHandleAdornment",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/WireframeHandleAdornment-Dark.webp"
     },
     {
       "name": "Workspace",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Workspace"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/Workspace",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/Workspace-Dark.webp"
     },
     {
       "name": "WorldModel",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/WorldModel"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/WorldModel",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/WorldModel-Dark.webp"
     },
     {
       "name": "WorldRoot",
@@ -2570,15 +2830,18 @@
     },
     {
       "name": "WrapDeformer",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/WrapDeformer"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/WrapDeformer",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/WrapDeformer-Dark.webp"
     },
     {
       "name": "WrapLayer",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/WrapLayer"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/WrapLayer",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/WrapLayer-Dark.webp"
     },
     {
       "name": "WrapTarget",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/WrapTarget"
+      "href": "https://create.roblox.com/docs/reference/engine/classes/WrapTarget",
+      "icon": "https://assets.create.roblox.com/docs/4abb18a21bce7bbd4d173b333e54a277c1a1cf38/assets/engine-reference-icons/WrapTarget-Dark.webp"
     },
     {
       "name": "WrapTextureTransfer",

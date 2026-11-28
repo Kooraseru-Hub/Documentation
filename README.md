@@ -17,3 +17,9 @@ npx playwright install chromium
 The CI workflow runs TestivAI's Playwright adapter on all registered routes, desktop and mobile. A fresh reference-only capture creates a comparison baseline in the runner, then candidate captures are compared against it by the upstream engine. No candidate is approved. Initial baselines and reports are uploaded as artifacts; before making this an immutable offline regression suite, review and commit independent reference baselines. Live reference changes and unavailable assets must be investigated, not accepted as parity.
 
 Visual reports include pixel, DOM and computed-style diagnostics supported by TestivAI; its style list is not exhaustive. A passing result is limited to the captured states.
+
+## Localization and navigation
+
+Set `DOCS_LOCALES` to a comma-separated list of BCP 47 language codes (default: en), and optionally `DOCS_NAVIGATION` to a consumer-relative JSON file with a title and nested items. A navigation item can reference an authored page by translationKey or content ID, or provide an external URL; grouping and disclosure labels are authored by the consumer. Unlisted pages remain discoverable. Astro i18n generates locale links; localized Markdown/MDX sources share a translationKey and live under their lowercase locale path. Navigation retains the locale where a matching translated route exists. Missing translations are marked unavailable, never presented as translated English. This does not generate translations; an optional build-time translation provider can be added separately.
+
+The development corpus includes localized overview and category index variants. The captured class icon URLs come from independent Creator Hub evidence and remain fixture data; they are not a dependency of the generic renderer. The parity suite also captures hover, menu and scrolled signature states, rejecting blank images rather than approving them as baselines.

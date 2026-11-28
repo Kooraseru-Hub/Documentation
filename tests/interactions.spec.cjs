@@ -1,14 +1,16 @@
 const {test,expect}=require('@playwright/test');
-const {witness}=require('@testivai/witness-playwright');
+const {capture}=require('./capture.cjs');
 const {sources,candidates}=require('../fixtures/references.json');
 const side=process.env.PARITY_SIDE;
 const reference=side==='reference';
 const candidateBase='http://127.0.0.1:4173';
 const scenarios=[
- {id:'engine-reference',state:'category-hover',action:'hover',reference:'main a',candidate:'main nav[aria-label="Reference categories"] a',text:'Data types (49)'},
+ {id:'engine-reference',state:'category-hover',action:'hover',reference:'main :is(a,button,[role=tab])',candidate:'main nav[aria-label="Reference categories"] a',text:'Data types (49)'},
  {id:'engine-reference',state:'language-menu',action:'click',reference:'button, [role="button"], summary',candidate:'[data-docs-language] summary',text:'English'},
  {id:'engine-classes',state:'class-link-hover',action:'hover',reference:'main a',candidate:'.docs-index-group a',text:'Accessory'},
  {id:'events',state:'inline-link-hover',action:'hover',reference:'main a',candidate:'main a',text:'Character'},
+ {id:'user-input-service',state:'type-tooltip',action:'hover',reference:'main .dashedType[aria-roledescription="tooltip"]',candidate:'main [data-api-summary] .dashedType',text:'boolean'},
+ {id:'engine-reference',state:'sidebar-hover',action:'hover',reference:'a',candidate:'#docs-sidebar a',text:'Classes'},
  {id:'base-part',state:'anchored-signature',action:'scroll',reference:'div:has(> div[class*="-titleSection"] #Anchored) [class*="-signatureContainer"]',candidate:'[data-api-member="anchored"] .Typography-body1-Typography-root-signatureContainer'},
  {id:'base-part',state:'method-signature',action:'scroll',reference:'div:has(> div[class*="-titleSection"] #AngularAccelerationToTorque) [class*="-signatureContainer"]',candidate:'[data-api-member="angularaccelerationtotorque"] .Typography-body1-Typography-root-signatureContainer'}
 ];
@@ -27,8 +29,12 @@ for(const scenario of scenarios){
   if(scenario.action==='hover')await target.hover();
   else if(scenario.action==='click')await target.click();
   else await target.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(450);
-  await witness(page,info,scenario.id+'-desktop-'+scenario.state);
+  if(scenario.state==='language-menu'){
+   if(reference)await expect(page.getByText('Deutsch',{exact:true}).filter({visible:true}).first()).toBeVisible();
+   else await expect(page.locator('[data-docs-language] details')).toHaveAttribute('open','');
+  }
+  await page.waitForTimeout(650);
+  await capture(page,info,scenario.id+'-desktop-'+scenario.state);
  });
 }
 test('local navigation and published locale links',async({page})=>{

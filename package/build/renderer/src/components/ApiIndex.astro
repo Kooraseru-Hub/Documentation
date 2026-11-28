@@ -10,7 +10,7 @@ for(const entry of entries){const initial=entry.name[0].toUpperCase();if(!groups
 {[...groups.entries()].map(([initial,items])=><div class="docs-index-group">
   <div class="header"><span class="MuiTypography-root Typography-h2-Typography-root MuiTypography-inherit">{initial}</span><span class="MuiTypography-root Typography-body1-Typography-colorDisabled-Typography-root MuiTypography-inherit">{items.length} {label}</span></div>
   <hr class="MuiDivider-root Divider-root-divider MuiDivider-fullWidth"/>
-  <div class="grid">{items.map(item=><span class="container">{item.icon?<img class="icon" src={item.icon} alt="" loading="lazy"/>:<span class="fallbackDot" aria-hidden="true"/>}<a class="MuiTypography-root MuiTypography-inherit MuiLink-root Link-colorInherit-Link-root-textWrapper MuiLink-underlineHover" href={localHref(item.href)}><span class="MuiTypography-root Typography-body1-Typography-root MuiTypography-inherit">{item.name}</span></a></span>)}</div>
+  <div class="grid">{items.map(item=><span class="container">{item.icon?<img class="icon" src={item.icon} alt="" width="20" height="20" loading="lazy"/>:<span class="fallbackDot" aria-hidden="true"/>}<a class="MuiTypography-root MuiTypography-inherit MuiLink-root Link-colorInherit-Link-root-textWrapper MuiLink-underlineHover" href={localHref(item.href)}><span class="MuiTypography-root Typography-body1-Typography-root MuiTypography-inherit">{item.name}</span></a></span>)}</div>
 </div>)}
 <style>
 .MuiTabs-root {display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--docs-border);margin-bottom:24px;}

@@ -1,5 +1,5 @@
 const {test,expect}=require('@playwright/test');
-const {witness}=require('@testivai/witness-playwright');
+const {capture}=require('./capture.cjs');
 const {sources,candidates}=require('../fixtures/references.json');
 const side=process.env.PARITY_SIDE;
 if(!['reference','candidate'].includes(side))throw Error('Set PARITY_SIDE explicitly');
@@ -15,7 +15,7 @@ for(const source of sources){
    expect(new URL(page.url()).origin).toBe(new URL(url).origin);
    await expect(page.locator(side==='reference'?'main#main':'main')).toBeVisible({timeout:30000});
    await page.evaluate(()=>document.fonts.ready);
-   await witness(page,info,source.id+'-'+device);
+   await capture(page,info,source.id+'-'+device);
   });
  }
 }
