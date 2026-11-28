@@ -142,3 +142,15 @@ html[data-docs-layout=reference] .sidebar-content .docs-search{margin-block-end:
 .sidebar-content details>ul:has(>.docs-nav-flat){padding:0;border:0;margin:0 0 0 12px;}
 .sidebar-content details>summary:has(>a[aria-current=page]){background:var(--docs-selected);}
 .sidebar-content .docs-nav-active>details>summary:not(:has(>a[aria-current=page])){background:transparent;}
+
+/* Guide outlines must not create a full-width fixed overlay above the title.
+ * These selectors intentionally live after the common outline declarations. */
+@media(max-width:599px){
+  docs-mobile-toc:not(.docs-reference-mobile-toc)>nav{position:fixed;inset:72px 20px auto auto;width:32px;background:transparent;}
+  docs-mobile-toc:not(.docs-reference-mobile-toc)>nav>details>summary{width:32px;height:32px;justify-content:center;padding:4px;border:0;border-radius:4px;background:transparent;}
+  docs-mobile-toc:not(.docs-reference-mobile-toc) .docs-mobile-toc-label,
+  docs-mobile-toc:not(.docs-reference-mobile-toc) .docs-mobile-toc-current{display:none;}
+  docs-mobile-toc:not(.docs-reference-mobile-toc) .docs-compact-toc-icon{display:block;}
+  docs-mobile-toc:not(.docs-reference-mobile-toc) .docs-mobile-toc-dropdown{position:absolute;inset:calc(100% + 4px) 0 auto auto;width:min(329px,calc(100vw - 40px));border:1px solid var(--docs-border);border-radius:4px;}
+  html[data-docs-layout=article]:has(docs-mobile-toc) main>.titleRow>.titleContainer{max-width:calc(100% - 40px);}
+}

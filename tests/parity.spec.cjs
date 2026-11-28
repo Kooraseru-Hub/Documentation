@@ -25,11 +25,14 @@ for(const source of sources){
     const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
     return hit===element||element.contains(hit);
    });
-   await expect.poll(unobscured).toBe(true);
+   // Even a broken title is useful comparison evidence. Save it before
+   // reporting the failed behavioral assertion.
    await page.screenshot({path:info.outputPath('viewport.png'),fullPage:false});
+   const initialTitleVisible=await unobscured();
    await capture(page,info,source.id+'-'+device);
-   await expect.poll(unobscured).toBe(true);
    await captureStructure(page,side,source.id+'-'+device);
+   expect.soft(initialTitleVisible,'title initially unobscured').toBe(true);
+   await expect.poll(unobscured).toBe(true);
   });
  }
 }

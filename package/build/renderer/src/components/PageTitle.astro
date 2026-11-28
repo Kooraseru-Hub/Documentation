@@ -11,7 +11,7 @@ const page=Astro.locals.docsPage;
     <nav class="docs-api-breadcrumb" aria-label="API inheritance">
       <ol>
         {inheritance.map(ancestor=><><li>{ancestor.href?<a href={ancestor.href}>{ancestor.name}</a>:ancestor.name}</li><li class="docs-api-breadcrumb-separator" aria-hidden="true">/</li></>)}
-        <li aria-current="page">{title}</li>
+        <li aria-current="page" data-api-breadcrumb-page>{title}</li>
       </ol>
     </nav>
   </div>
@@ -45,6 +45,40 @@ const page=Astro.locals.docsPage;
     const content = sticky.querySelector<HTMLElement>('.docs-api-sticky-content');
     const frame = document.querySelector<HTMLElement>('.main-frame');
     const header = document.querySelector<HTMLElement>('.docs-header');
+    const list = sticky.querySelector<HTMLOListElement>('.docs-api-breadcrumb ol');
+    const pageCrumb = list?.querySelector<HTMLElement>('[data-api-breadcrumb-page]');
+    const groupSeparator = document.createElement('li');
+    groupSeparator.className='docs-api-breadcrumb-separator';
+    groupSeparator.setAttribute('aria-hidden','true');
+    groupSeparator.textContent='/';
+    const groupCrumb = document.createElement('li');
+    groupCrumb.setAttribute('aria-current','location');
+    const originalTitle=pageCrumb?.textContent||'';
+    let currentGroup='';
+    document.addEventListener('docs:sectionchange',event=>{
+      const id=(event as CustomEvent<{id:string}>).detail?.id;
+      const target=id?document.getElementById(id):null;
+      const memberList=target?.closest('.memberList');
+      const group=target?.matches('.api-group-heading')?target:memberList?.previousElementSibling;
+      const label=group?.matches('.api-group-heading')?group.textContent?.trim()||'':'';
+      if(label===currentGroup||!list||!pageCrumb)return;
+      currentGroup=label;
+      groupSeparator.remove();
+      groupCrumb.remove();
+      pageCrumb.replaceChildren();
+      if(label){
+        pageCrumb.removeAttribute('aria-current');
+        const link=document.createElement('a');
+        link.href='#_top';
+        link.textContent=originalTitle;
+        pageCrumb.append(link);
+        groupCrumb.textContent=label;
+        list.append(groupSeparator,groupCrumb);
+      }else{
+        pageCrumb.textContent=originalTitle;
+        pageCrumb.setAttribute('aria-current','page');
+      }
+    });
     if (content && frame && header) {
       let scheduled = false;
       const sync = () => {

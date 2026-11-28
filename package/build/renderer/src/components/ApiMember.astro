@@ -54,15 +54,15 @@ const qualified=owner&&['method','event','callback'].includes(kind)&&!signature.
     <div class="MuiCollapse-wrapper MuiCollapse-vertical"><div class="MuiCollapse-wrapperInner MuiCollapse-vertical">
       {badges.length>0 && <div class="section"><ApiTags labels={badges}/></div>}
       {description && <div class="section"><p class="MuiTypography-root Typography-body1-Typography-root-root MuiTypography-inherit MuiTypography-paragraph">{description}</p></div>}
-      {Astro.slots.has('summary')&&<div class="section"><slot name="summary"/></div>}
+      {Astro.slots.has('summary')&&<div class="section" data-member-prose><slot name="summary"/></div>}
       <div class="section"><div class="MuiTypography-root Typography-body1-Typography-root-signatureContainer MuiTypography-inherit"><ApiPanelSignature signature={qualified} types={types} kind={kind}/></div></div>
       {(deprecation || Astro.slots.has('deprecation')) && <div class="section">{deprecation&&<p>{deprecation}</p>}<slot name="deprecation"/></div>}
       {parameters.length>0&&<ApiParameterTable>{parameters.map(item=><ApiParameter {...item} types={types}/>)}</ApiParameterTable>}
       <slot name="parameters"/>
       {returns.length>0&&<ApiReturns>{returns.map(item=><ApiReturn {...item} types={types}/>)}</ApiReturns>}
       <slot name="returns"/>
-      {Astro.slots.has('body')&&<div class="section"><slot name="body"/></div>}
-      {Astro.slots.has('description')&&<div class="section"><slot name="description"/></div>}
+      {Astro.slots.has('body')&&<div class="section" data-member-prose><slot name="body"/></div>}
+      {Astro.slots.has('description')&&<div class="section" data-member-prose><slot name="description"/></div>}
   {values.length > 0 && <>
     <h4>Items</h4>
     <div class="api-enum-scroll" role="region" aria-label={name + ' items'} tabindex="0">

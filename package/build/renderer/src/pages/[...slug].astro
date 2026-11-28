@@ -66,6 +66,12 @@ const layout=entry.data.docsLayout||(headings.some(h=>h.slug.endsWith('-referenc
 Astro.locals.docsPage={title:entry.data.title,id:entry.id,filePath:entry.filePath,locale,contentLocale,defaultLocale,variants,layout,localRoutes};
 const items=buildOutline(headings);
 if(layout!=='reference')items.shift();
+else {
+  // Reference summaries enumerate the API member families, not ancillary
+  // inheritance and sample subsections that belong to the article itself.
+  const summary=items.find(item=>item.slug==='summary');
+  if(summary)summary.children=summary.children.filter(item=>!['inherited-members','inherited-by','code-samples'].includes(item.slug));
+}
 const toc=items.length?{items}:null;
 ---
 <PageFrame title={entry.data.title} description={entry.data.description} entries={localized} current={entry.id} toc={toc}>

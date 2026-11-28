@@ -422,9 +422,9 @@ test('engine class navigation exposes real inheritance and local routes',async({
  await page.setViewportSize({width:1920,height:982});
  await page.goto(candidateBase+'/engine-classes/');
  const rail=page.locator('#docs-sidebar nav[aria-label="Documentation pages"]');
- const classes=rail.locator('details').filter({has:rail.getByRole('link',{name:'Classes',exact:true})}).first();
+ const classes=rail.locator('details').filter({has:page.getByRole('link',{name:'Classes',exact:true})}).first();
  await expect(classes).not.toHaveAttribute('open','');
- await classes.locator('summary').click({position:{x:classes.locator('summary')?235:235,y:12}});
+ await classes.locator(':scope > summary > .docs-nav-chevron').click();
  await expect(classes).toHaveAttribute('open','');
  const base=classes.getByRole('link',{name:'BasePart',exact:true});
  await expect(base).toBeAttached();
@@ -434,4 +434,25 @@ test('engine class navigation exposes real inheritance and local routes',async({
  await expect(rail.getByRole('link',{name:'BasePart',exact:true})).toHaveAttribute('aria-current','page');
  const ancestors=await rail.getByRole('link',{name:'BasePart',exact:true}).evaluate(el=>{const result=[];let node=el.closest('li');while(node){const link=node.querySelector(':scope > a');if(link)result.push(link.textContent);node=node.parentElement?.closest('li')||null;}return result;});
  expect(ancestors).toEqual(expect.arrayContaining(['BasePart','PVInstance','Instance','Object']));
+});
+
+test('guide title is not obscured by the compact outline',async({page})=>{
+ test.skip(reference,'Candidate guide overlay regression');
+ await page.setViewportSize({width:390,height:844});
+ await page.goto(candidateBase+'/events/');
+ await expect.poll(()=>page.locator('#_top').evaluate(el=>{
+  const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+  return hit===el||el.contains(hit);
+ })).toBe(true);
+});
+test('API breadcrumb reflects the active reference group',async({page})=>{
+ test.skip(reference,'Candidate section breadcrumb');
+ await page.setViewportSize({width:1920,height:982});
+ await page.goto(candidateBase+'/base-part/');
+ const breadcrumb=page.getByRole('navigation',{name:'API inheritance'});
+ await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText('BasePart');
+ await page.locator('docs-toc a[href="#anchored"]').click();
+ await expect(breadcrumb.locator('[aria-current="location"]')).toHaveText('Properties');
+ await breadcrumb.getByRole('link',{name:'BasePart',exact:true}).click();
+ await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText('BasePart');
 });

@@ -73,6 +73,15 @@
     button.setAttribute('aria-label', 'Copy code to clipboard');
   }
 
+  // The MDX slot wrappers are authoring boundaries rather than visual or
+  // semantic containers. Keep intentional component markup intact.
+  for(const section of document.querySelectorAll<HTMLElement>('[data-member-prose]')){
+    const child=section.firstElementChild;
+    if(section.childElementCount===1&&child?.localName==='div'&&
+      [...child.attributes].every(attribute=>attribute.name==='slot')){
+      child.replaceWith(...child.childNodes);
+    }
+  }
   // One viewport-positioned card avoids clipping inside summary rows and code signatures.
   const card = document.createElement('div');
   card.className = 'api-type-card';

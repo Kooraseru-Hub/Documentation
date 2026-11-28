@@ -94,6 +94,8 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
       - name: Compare candidate pages
+        id: static_candidate
+        continue-on-error: true
         env:
           PARITY_SIDE: candidate
         run: npx --no-install playwright test tests/parity.spec.cjs
@@ -168,11 +170,12 @@ jobs:
           REFERENCE_INTERACTIONS: ${{ steps.reference_interactions.outcome }}
           CANDIDATE_INTERACTIONS: ${{ steps.candidate_interactions.outcome }}
           VISUAL: ${{ steps.visual.outcome }}
+          STATIC_CANDIDATE: ${{ steps.static_candidate.outcome }}
           INTERACTION_BASELINE: ${{ steps.interaction_baseline.outcome }}
           INTERACTION_VISUAL: ${{ steps.interaction_visual.outcome }}
           CONTROLS: ${{ steps.controls.outcome }}
         run: |
-          for check in REFERENCE_INTERACTIONS CANDIDATE_INTERACTIONS VISUAL INTERACTION_BASELINE INTERACTION_VISUAL CONTROLS; do
+          for check in STATIC_CANDIDATE REFERENCE_INTERACTIONS CANDIDATE_INTERACTIONS VISUAL INTERACTION_BASELINE INTERACTION_VISUAL CONTROLS; do
             result="${!check}"
             if [ "$result" != success ]; then
               echo "::warning title=Parity advisory::$check: $result (inspect logs; not a verified match)"
@@ -192,3 +195,13 @@ jobs:
           path: parity-visual/
           include-hidden-files: true
           if-no-files-found: warn
+
+      - name: Verify exact parity acceptance
+        if: ${{ !cancelled() }}
+        env:
+          STATIC_CANDIDATE: ${{ steps.static_candidate.outcome }}
+          REFERENCE_INTERACTIONS: ${{ steps.reference_interactions.outcome }}
+          CANDIDATE_INTERACTIONS: ${{ steps.candidate_interactions.outcome }}
+          INTERACTION_BASELINE: ${{ steps.interaction_baseline.outcome }}
+          CONTROLS: ${{ steps.controls.outcome }}
+        run: node tests/acceptance.cjs

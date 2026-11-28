@@ -11,6 +11,7 @@
       return;
     }
     current=id;
+    document.dispatchEvent(new CustomEvent('docs:sectionchange',{detail:{id}}));
     for(let index=0;index<tocs.length;index++){
       const set=linkSets[index];
       for(const link of set){
