@@ -63,7 +63,7 @@ const home=page?.localRoutes?.['/']||base;
 </header>
 <aside id="docs-sidebar" class="sidebar-pane"><Sidebar entries={entries} current={current}/></aside>
 <div class="main-frame">
-  <main id="main" data-pagefind-body={page?.locale === page?.contentLocale ? '' : undefined}><slot/></main>
+  <main id="main" class="MuiGrid-root Grid-root-content" data-pagefind-body={page?.locale === page?.contentLocale ? '' : undefined}><slot/></main>
   {toc&&<aside class="right-sidebar"><div class="right-sidebar-panel"><TableOfContents toc={toc}/></div></aside>}
 </div>
 <MobileTableOfContents toc={toc}/>

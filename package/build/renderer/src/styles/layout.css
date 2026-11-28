@@ -147,3 +147,7 @@ main{font-size:14px;line-height:1.4;color:var(--docs-title);}
 .docs-api-breadcrumb{line-height:24px;gap:0 8px;}
 @media(min-width:600px) and (max-width:1759px){.docs-api-sticky-bar{min-height:68px;}}
 @media(max-width:599px){.docs-api-sticky-bar{margin:-8px 0 -8px;padding:8px 52px 36px 0;min-height:68px;}}
+
+@media(max-width:599px){.docs-api-sticky-bar{padding-block-end:40px;}.docs-api-breadcrumb{line-height:20px;}}
+/* Guides retain their utility controls below the title at narrow widths. */
+@media(max-width:599px){html:not([data-docs-layout=reference]) main>.titleRow{gap:0;}html:not([data-docs-layout=reference]) .docs-article{margin-top:24px;}}

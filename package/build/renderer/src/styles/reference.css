@@ -408,3 +408,29 @@ a.api-type { cursor:pointer; }
 .docs-article .expressive-code .row{line-height:19.6px;}
 .docs-article .expressive-code .row > .Typography-code{line-height:19.6px;}
 .docs-article .memberList{margin:0;padding:0;}
+
+/* API intro and summary regions retain the reference's independent spacing. */
+main > .api-intro{font-size:16px;line-height:1.4;margin-top:12px;color:#bbbcbe;}
+.api-intro .sectionSpacing > :first-child{margin-top:0;}
+.api-intro .sectionSpacing > :last-child{margin-bottom:0;}
+.api-intro .sectionSpacing + .sectionSpacing{margin-top:12px;}
+.api-intro .api-class-status{min-height:27px;display:flex;align-items:flex-start;}
+.api-intro .tagWrapper.engine{margin-block:2px 4px;}
+.api-intro .api-section-divider,.docs-article .api-section-divider{margin:36px 0;}
+.api-section-divider > hr.Divider-root-divider{margin:0;border:0;border-top:3px solid var(--docs-border);}
+main > .api-intro + .docs-article.root{margin-top:0;}
+.docs-article .api-summary-section > .header{margin-bottom:24px;}
+.docs-article .api-summary-section > .header > h2{font-size:24px;line-height:1.35;margin:0;}
+.docs-article .api-summary-section > [data-api-summary]{border:0;border-radius:0;overflow:visible;margin-bottom:24px;}
+.docs-article .api-summary-section > [data-api-summary] > .titleContainer{margin-bottom:14px;}
+.docs-article .api-summary-section > [data-api-summary] .api-summary-heading{font:700 14px/20px var(--sl-font);margin:0;}
+.docs-article .api-summary-section > [data-api-summary] > table{border:1px solid var(--docs-border);border-radius:4px;border-collapse:separate;border-spacing:0;overflow:hidden;}
+.docs-article .api-summary-section > [data-api-summary] .MuiTableCell-root{padding-block:8px;}
+.docs-article .api-summary-section .api-inherited-section h3,.docs-article .api-summary-section .api-inherited-by h3{font:700 14px/20px var(--sl-font);margin:0 0 14px;}
+.docs-article .api-summary-section .api-inherited-section,.docs-article .api-summary-section .api-inherited-by{margin:0 0 24px;}
+.docs-article .api-overview > :first-child{margin-top:0;}
+.docs-article .api-overview > :last-child{margin-bottom:0;}
+.docs-article .api-reference-label{font:700 24px/1.35 var(--sl-font);color:var(--docs-title);margin:0 0 24px;}
+.docs-article h2.api-group-heading{border:0;padding:0;font-size:16px;line-height:16px;margin:24px 0 36px;}
+.docs-article .api-reference-label + h2.api-group-heading{margin-top:0;}
+.docs-article .expressive-code:has(pre .row) > .docs-code-toggle{inset-block-start:9px;inset-inline-end:49px;}

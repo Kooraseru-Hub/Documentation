@@ -230,6 +230,88 @@
       reveal();
     }
   }
+  // Split an API article into the same independent intro, summary and member regions
+  // for both authored MDX and generated YAML, retaining authored content and anchors.
+  const article = document.querySelector<HTMLElement>('main > .docs-article.root');
+  const summary = article?.querySelector<HTMLElement>(':scope > #summary');
+  if (article && summary) {
+    const make = (className: string) => {
+      const node = document.createElement('div');
+      node.className = className;
+      return node;
+    };
+    const divider = () => {
+      const node = make('dividerSpacing api-section-divider');
+      const rule = document.createElement('hr');
+      rule.className = 'MuiDivider-root Divider-root-divider MuiDivider-fullWidth';
+      node.append(rule);
+      return node;
+    };
+    const intro = make('container api-intro');
+    const children = [...article.children];
+    const summaryIndex = children.indexOf(summary);
+    for (const node of children.slice(0, summaryIndex)) {
+      const section = make('sectionSpacing');
+      section.append(node);
+      intro.append(section);
+    }
+    if (intro.childElementCount) {
+      intro.append(divider());
+      article.before(intro);
+    }
+    const summaryContainer = make('container api-summary-section');
+    summary.before(summaryContainer);
+    const header = make('header');
+    header.append(summary);
+    summaryContainer.append(header);
+    // Only collect consecutive summary groups; do not absorb narrative paragraphs.
+    let next = summaryContainer.nextElementSibling;
+    while (next instanceof HTMLElement && next.matches('h3')) {
+      const group = next;
+      const following = group.nextElementSibling;
+      if (following?.matches('[data-api-summary], .api-enum-scroll')) {
+        const title = make('titleContainer');
+        title.append(group);
+        following.prepend(title);
+        summaryContainer.append(following);
+      } else if (following?.matches('[data-inherited-group]')) {
+        const container = make('container api-inherited-section');
+        container.append(group);
+        let inherited: Element | null = following;
+        while (inherited?.matches('[data-inherited-group]')) {
+          const sibling = inherited.nextElementSibling;
+          container.append(inherited);
+          inherited = sibling;
+        }
+        summaryContainer.append(container);
+      } else if (group.id === 'inherited-by' && following?.matches('p')) {
+        const container = make('container api-inherited-by');
+        container.append(group, following);
+        summaryContainer.append(container);
+      } else break;
+      next = summaryContainer.nextElementSibling;
+    }
+    const firstGroup = article.querySelector<HTMLElement>(':scope > .api-group-heading');
+    const usage = article.querySelector<HTMLElement>(':scope > #usage');
+    const afterSummary = firstGroup || usage;
+    if (afterSummary) {
+      if (summaryContainer.nextElementSibling !== afterSummary) {
+        const overview = make('api-overview');
+        summaryContainer.after(overview);
+        while (overview.nextElementSibling && overview.nextElementSibling !== afterSummary) {
+          overview.append(overview.nextElementSibling);
+        }
+      }
+      afterSummary.before(divider());
+      if (firstGroup) {
+        const heading = make('MuiTypography-root Typography-h2-Typography-root MuiTypography-inherit api-reference-label');
+        heading.textContent = 'API Reference';
+        heading.setAttribute('role', 'heading');
+        heading.setAttribute('aria-level', '2');
+        firstGroup.before(heading);
+      }
+    }
+  }
   for(const member of document.querySelectorAll<HTMLElement>('[data-api-member][data-deprecated]')){
     const button=member.querySelector<HTMLButtonElement>('.toggleIcon');
     const body=member.querySelector<HTMLElement>(':scope > .MuiCollapse-root');

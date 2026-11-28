@@ -266,7 +266,7 @@ test('code sample keeps its scroll position after expanding and collapsing', asy
  await page.evaluate(() => document.fonts.ready);
  const block = await pre.boundingBox();
  const initialHeight = block.height;
- if (!reference) expect(block.width).toBe(883);
+ expect(block.width).toBe(881);
  expect(initialHeight).toBe(400);
  const copy = member.getByRole('button', { name: 'Copy code to clipboard' });
  for (const [control, inset] of [[toggle, 48], [copy, 20]]) {

@@ -39,7 +39,7 @@ const page=Astro.locals.docsPage;
   const article = document.querySelector('main > .docs-article');
   function placeActions() {
     if (!actions || !titleRow || !article) return;
-    if (mobile.matches) {
+    if (mobile.matches && document.documentElement.dataset.docsLayout === 'reference') {
       actions.classList.add('docs-mobile-article-actions');
       article.after(actions);
     } else {
