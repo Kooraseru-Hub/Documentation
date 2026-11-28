@@ -230,6 +230,25 @@
       reveal();
     }
   }
+  // All summary rows and tooltips are initialized before detaching closed inherited panels.
+  for (const group of document.querySelectorAll<HTMLElement>('[data-inherited-group]')) {
+    const panel = group.querySelector<HTMLElement>(':scope > .MuiCollapse-root');
+    const control = group.querySelector<HTMLButtonElement>('.MuiAccordionSummary-expandIconWrapper');
+    if (!panel || !control) continue;
+    panel.remove();
+    control.removeAttribute('aria-controls');
+    const sync = () => {
+      const expanded = control.getAttribute('aria-expanded') === 'true';
+      if (expanded) {
+        group.append(panel);
+        control.setAttribute('aria-controls', panel.id);
+      } else {
+        panel.remove();
+        control.removeAttribute('aria-controls');
+      }
+    };
+    new MutationObserver(sync).observe(control,{attributes:true,attributeFilter:['aria-expanded']});
+  }
   // Split an API article into the same independent intro, summary and member regions
   // for both authored MDX and generated YAML, retaining authored content and anchors.
   const article = document.querySelector<HTMLElement>('main > .docs-article.root');

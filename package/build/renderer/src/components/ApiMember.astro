@@ -33,6 +33,7 @@ const {
 } = Astro.props;
 const threadLabels: Record<string, string> = { ReadSafe: 'Read Parallel', Safe: 'Write Parallel', LocalSafe: 'Local Safe' };
 const badges = metadata.flatMap(({ label, value }) => {
+  if (label === 'Tag' && ['ReadOnly','NotReplicated','NotBrowsable','NotCreatable','NotScriptable','WriteOnly','Hidden','Yields','CustomLuaState'].includes(value)) return [value.replace(/([a-z])([A-Z])/g,'$1 $2')];
   if (label === 'Thread safety' && threadLabels[value]) return [threadLabels[value]];
   if (label === 'Capabilities' && value && value !== 'None') return ['Capabilities: '+value];
   if (label === 'Simulation access' && value === 'Yes') return ['Simulation Access'];
