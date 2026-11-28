@@ -121,6 +121,6 @@ main>.titleRow{justify-content:space-between;align-items:center;gap:12px;flex-wr
 
 /* The same horizontal gutter anchors header, title and article at every desktop width. */
 @media(min-width:75rem){.docs-header{height:var(--sl-nav-height);padding-inline:var(--docs-gutter);}.main-frame{padding-inline:var(--docs-gutter);padding-block-start:80px;}}
-@media(min-width:110rem){main{max-width:883px;}html[data-docs-layout=reference] main{max-width:986px;}html[data-docs-layout=index] main{max-width:none;}.right-sidebar{flex:1 1 0;max-width:329px;}}
+@media(min-width:110rem){main{max-width:883px;}html[data-docs-layout=index] main{max-width:none;}.right-sidebar{flex:1 1 0;max-width:329px;}}
 @media(max-width:74.999rem){.docs-header{gap:12px;}.docs-header-breadcrumb{flex:1;}.main-frame{padding-block-start:88px;}}
 @media(max-width:37.499rem){.main-frame{padding-block-start:var(--docs-mobile-content-offset);}.docs-header-breadcrumb{font-size:13px;}}
