@@ -23,7 +23,7 @@ const variants=entries.filter(x=>(x.data.translationKey||x.id)===translationKey)
 if(new Set(variants.map(x=>x.locale)).size!==variants.length)throw Error('Duplicate localized page: '+translationKey);
 const localized=new Map(entries.filter(x=>x.data.locale==='en').map(x=>[x.data.translationKey||x.id,x]));
 for(const x of entries.filter(x=>x.data.locale===locale))localized.set(x.data.translationKey||x.id,x);
-const layout=entry.data.layout||(headings.some(h=>h.slug.endsWith('-reference'))?'reference':'article');
+const layout=entry.data.docsLayout||(headings.some(h=>h.slug.endsWith('-reference'))?'reference':'article');
 Astro.locals.docsPage={title:entry.data.title,id:entry.id,filePath:entry.filePath,locale,variants,layout};
 const items=buildOutline(headings);
 if(layout!=='reference')items.shift();
