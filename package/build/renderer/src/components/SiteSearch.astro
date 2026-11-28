@@ -1,0 +1,177 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<button id="docs-site-search-trigger" type="button" aria-label="Search" aria-haspopup="dialog" aria-controls="docs-site-search">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
+</button>
+
+<dialog id="docs-site-search" aria-labelledby="docs-site-search-title" data-base={base}>
+  <header>
+    <h2 id="docs-site-search-title">Search documentation</h2>
+    <button type="button" data-close-search>Close</button>
+  </header>
+  <label for="docs-site-search-query">Search by title or content</label>
+  <div class="query-field">
+    <input id="docs-site-search-query" type="search" autocomplete="off" autofocus/>
+    <button type="button" data-clear-search aria-label="Clear search" hidden>Clear</button>
+  </div>
+  <p role="status"></p>
+  <ol aria-label="Documentation search results"></ol>
+</dialog>
+
+<script>
+  type SearchResult = {
+    url: string;
+    meta: { title?: string };
+    plain_excerpt: string;
+  };
+  type SearchIndex = {
+    options(settings: { baseUrl: string }): Promise<void>;
+    search(query: string): Promise<{ results: { data(): Promise<SearchResult> }[] }>;
+  };
+
+  const trigger = document.querySelector<HTMLButtonElement>('#docs-site-search-trigger');
+  const dialog = document.querySelector<HTMLDialogElement>('#docs-site-search');
+  const input = dialog?.querySelector<HTMLInputElement>('input');
+  const results = dialog?.querySelector('ol');
+  const clear = dialog?.querySelector<HTMLButtonElement>('[data-clear-search]');
+  const status = dialog?.querySelector('[role="status"]');
+  if (trigger && dialog && input && results && status && clear) {
+    const base = dialog.dataset.base || '/';
+    let index: Promise<SearchIndex> | undefined;
+    let request = 0;
+    let returnFocus: HTMLElement | null = null;
+
+    function loadIndex() {
+      const path = base + 'pagefind/pagefind.js';
+      return (index ??= (async () => {
+        const pagefind: SearchIndex = await import(/* @vite-ignore */ path);
+        await pagefind.options({ baseUrl: base });
+        return pagefind;
+      })().catch(error => {
+        index = undefined;
+        throw error;
+      }));
+    }
+
+    const open = () => {
+      if (dialog.open || !trigger.getClientRects().length) return;
+      const focused = document.activeElement;
+      returnFocus = focused instanceof HTMLElement && focused !== document.body ? focused : trigger;
+      dialog.showModal();
+    };
+
+    trigger.addEventListener('click', open);
+    dialog.querySelector('[data-close-search]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      request++;
+      input.value = '';
+      clear.hidden = true;
+      status.textContent = '';
+      results.replaceChildren();
+      if (returnFocus?.getClientRects().length) returnFocus.focus();
+      else trigger.focus();
+    });
+    window.addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && trigger.getClientRects().length) {
+        event.preventDefault();
+        open();
+      }
+    });
+
+    const update = async () => {
+      clear.hidden = !input.value;
+      const query = input.value.trim();
+      const current = ++request;
+      results.replaceChildren();
+      status.textContent = query ? 'Searching…' : '';
+      if (!query) return;
+
+      try {
+        const { results: matches } = await (await loadIndex()).search(query);
+        if (request !== current || !dialog.open) return;
+        const documents = await Promise.all(matches.slice(0, 12).map(result => result.data()));
+        if (request !== current || !dialog.open) return;
+
+        for (const documentMatch of documents) {
+          const url = new URL(documentMatch.url, location.origin);
+          if (url.origin !== location.origin || !url.pathname.startsWith(base)) continue;
+          const row = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = url.href;
+          link.textContent = documentMatch.meta.title || url.pathname;
+          const excerpt = document.createElement('p');
+          excerpt.textContent = documentMatch.plain_excerpt;
+          row.append(link, excerpt);
+          results.append(row);
+        }
+        status.textContent = results.childElementCount
+          ? `Showing ${results.childElementCount} of ${matches.length} results`
+          : 'No documentation found';
+      } catch {
+        if (request === current && dialog.open) status.textContent = 'Search unavailable. Edit the query to try again.';
+      }
+    };
+
+    input.addEventListener('input', update);
+    clear.addEventListener('click', () => {
+      input.value = '';
+      void update();
+      input.focus();
+    });
+    dialog.addEventListener('keydown', event => {
+      const links = Array.from(results.querySelectorAll('a'));
+      if (event.target === input && (event.key === 'ArrowDown' || event.key === 'Enter') && links[0]) {
+        event.preventDefault();
+        if (event.key === 'Enter') links[0].click();
+        else links[0].focus();
+      } else if (event.target instanceof HTMLAnchorElement && links.includes(event.target)) {
+        const index = links.indexOf(event.target);
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          if (event.key === 'ArrowDown') links[index + 1]?.focus();
+          else (links[index - 1] || input).focus();
+        }
+      }
+    });
+  }
+</script>
+
+<style>
+  #docs-site-search-trigger {
+    display: none;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    background: var(--docs-surface-interactive);
+    border: 1px solid var(--docs-border);
+    border-radius: 10px;
+  }
+
+  @media (max-width: 37.499rem) {
+    #docs-site-search-trigger { display: grid; }
+  }
+
+  dialog {
+    width: min(36rem, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 20px;
+    border: 1px solid var(--docs-border);
+    border-radius: 16px;
+    background: var(--docs-surface-raised);
+    color: var(--docs-heading);
+  }
+
+  dialog::backdrop { background: rgb(0 0 0 / 57%); }
+  header { display: flex; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  h2 { margin: 0; font-size: 1.125rem; }
+  button:is([data-close-search], [data-clear-search]) { background: none; border: 1px solid var(--docs-border); border-radius: 8px; padding: 6px 10px; }
+  label { display: block; margin-bottom: 6px; color: var(--docs-text); }
+  .query-field { display: flex; gap: 8px; }
+  input { min-width: 0; width: 100%; background: var(--docs-surface); border: 1px solid var(--docs-border); border-radius: 8px; padding: 9px 12px; }
+  ol { margin: 0; padding-inline-start: 1.4rem; }
+  ol :global(li + li) { margin-top: 12px; }
+  ol :global(p), p { color: var(--docs-muted); margin: 4px 0 0; }
+  p[role="status"]:not(:empty) { margin-block: 12px; }
+</style>

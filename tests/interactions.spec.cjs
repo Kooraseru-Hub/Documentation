@@ -158,3 +158,48 @@ test('local navigation and published locale links',async({page})=>{
  await page.getByRole('navigation',{name:'Reference categories'}).getByText('Énumérations (518)',{exact:true}).click();
  await expect(page).toHaveURL(/fr\/engine-enums\/$/);
 });
+
+test('mobile header search opens a separate dialog and returns focus', async ({ page }) => {
+ const source = sources.find(item => item.id === 'base-part');
+ const candidate = candidates.find(item => item.id === source.id);
+ const url = reference ? source.url : new URL(candidate.route, candidateBase).href;
+ await page.setViewportSize({ width: 390, height: 844 });
+ expect((await page.goto(url, { waitUntil: 'load', timeout: 60000 }))?.ok()).toBeTruthy();
+ await expect(page).toHaveURL(url);
+ const main = page.locator('main#main');
+ await expect(main).toBeVisible();
+ expect((await main.boundingBox()).y).toBe(72);
+ const trigger = page.getByRole('button', { name: 'Search', exact: true });
+ await trigger.click();
+ const dialog = page.getByRole('dialog');
+ await expect(dialog).toBeVisible();
+ await expect(dialog.getByRole('textbox').or(dialog.getByRole('searchbox'))).toBeVisible();
+ await page.keyboard.press('Escape');
+ await expect(dialog).toBeHidden();
+ await expect(trigger).toBeFocused();
+});
+
+test('mobile site search queries article text and follows a result', async ({ page }) => {
+ test.skip(reference, 'Candidate Pagefind integration');
+ await page.setViewportSize({ width: 390, height: 844 });
+ await page.goto(candidateBase + '/');
+ const trigger = page.getByRole('button', { name: 'Search', exact: true });
+ await trigger.click();
+ const dialog = page.getByRole('dialog', { name: 'Search documentation' });
+ const query = dialog.getByRole('searchbox');
+ await expect(query).toBeFocused();
+ await query.fill('"zzparitymissingqyxzz"');
+ await expect(dialog.getByRole('status')).toHaveText('No documentation found');
+ await dialog.getByRole('button', { name: 'Clear search' }).click();
+ await expect(query).toBeEmpty();
+ await expect(query).toBeFocused();
+ await query.fill('anchored');
+ const link = dialog.getByRole('link', { name: 'BasePart', exact: true });
+ await expect(link).toBeVisible();
+ await query.press('ArrowDown');
+ await expect(dialog.getByRole('link').first()).toBeFocused();
+ await page.keyboard.press('ArrowUp');
+ await expect(query).toBeFocused();
+ await link.click();
+ await expect(page).toHaveURL(candidateBase + '/base-part/');
+});

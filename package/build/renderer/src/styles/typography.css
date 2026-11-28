@@ -40,6 +40,7 @@
 
 :root { --docs-anchor-offset:calc(var(--sl-nav-height) + 16px); }
 @media (max-width:71.999rem) { :root { --docs-anchor-offset:calc(var(--sl-nav-height) + var(--sl-mobile-toc-height, 0px) + 16px); } }
+@media (max-width:37.499rem) { :root { --docs-anchor-offset:var(--docs-mobile-content-offset); } }
 html { scroll-behavior:auto; scroll-padding-top:var(--docs-anchor-offset); }
 .docs-article h2, .docs-article h3, .docs-article h4 { color:var(--docs-heading); }
 .docs-article :where(.sl-heading-wrapper) { scroll-margin-top:0; }

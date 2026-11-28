@@ -10,6 +10,7 @@
   --sl-sidebar-width:calc(var(--docs-project-rail-width) + var(--docs-reference-rail-width));
   --sl-nav-height:64px;
   --sl-mobile-toc-height:40px;
+  --docs-mobile-content-offset:72px;
   --sl-z-index-navbar:40;
   --sl-z-index-toc:35;
   --sl-content-inline-start:var(--sl-sidebar-width);
@@ -74,9 +75,6 @@ main{min-width:0;max-inline-size:100%;overflow-wrap:break-word;flex:1;max-width:
 @media(max-width:37.499rem){:root{--sl-nav-height:64px;--docs-gutter:20px;}.docs-header{gap:12px;}.docs-header-source{margin-inline-start:0;}}
 @media print{html,body{height:auto;overflow:visible;}.main-frame{height:auto;overflow:visible;}.docs-project-rail,.sidebar-pane,.right-sidebar,.docs-header,docs-mobile-toc{display:none!important;}.main-frame{margin:0;padding:0;}main{max-width:none;}}
 
-/* Mobile title starts 144px below the viewport top in the captured layout. */
-@media(max-width:37.499rem){.main-frame{padding-block-start:calc(var(--sl-nav-height) + var(--sl-mobile-toc-height) + 24px);}}
-
 /* Index and guide titles share the top utility row. Reference members retain their breadcrumb. */
 .docs-header-breadcrumb{display:flex;gap:8px;align-items:center;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;}
 .docs-header-breadcrumb a{color:var(--docs-text);text-decoration:none;}
@@ -90,15 +88,13 @@ html:not([data-docs-layout=reference]) .right-sidebar{top:88px;max-height:calc(1
 main>.titleRow{justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
 @media(max-width:74.999rem){.docs-header-breadcrumb{display:flex;}}
 @media(max-width:37.499rem){
-  .main-frame{padding-block-start:76px;}
   .docs-breadcrumb{display:none!important;}
   main>.titleRow{align-items:flex-start;flex-direction:column;gap:8px;}
-  docs-mobile-toc nav{inset:72px 20px auto auto;width:auto;background:transparent;}
+  docs-mobile-toc nav{inset:var(--docs-mobile-content-offset) 20px auto auto;width:auto;background:transparent;}
   docs-mobile-toc>nav>details>summary{width:32px;height:32px;padding:4px;border:0;}
   .docs-mobile-toc-label,.docs-mobile-toc-current{display:none;}
   .docs-compact-toc-icon{display:block;}
   .docs-mobile-toc-dropdown{position:absolute;right:0;width:min(329px,calc(100vw - 40px));border:1px solid var(--docs-border);border-radius:4px;}
-  :root{--docs-anchor-offset:76px;}
 }
 
 
@@ -106,4 +102,4 @@ main>.titleRow{justify-content:space-between;align-items:center;gap:12px;flex-wr
 @media(min-width:75rem){.docs-header{height:var(--sl-nav-height);padding-inline:var(--docs-gutter);}.main-frame{padding-inline:var(--docs-gutter);padding-block-start:80px;}}
 @media(min-width:110rem){main{max-width:883px;}html[data-docs-layout=reference] main{max-width:986px;}html[data-docs-layout=index] main{max-width:none;}.right-sidebar{flex:1 1 0;max-width:329px;}}
 @media(max-width:74.999rem){.docs-header{gap:12px;}.docs-header-breadcrumb{flex:1;}.main-frame{padding-block-start:88px;}}
-@media(max-width:37.499rem){.main-frame{padding-block-start:76px;}.docs-header-breadcrumb{font-size:13px;}}
+@media(max-width:37.499rem){.main-frame{padding-block-start:var(--docs-mobile-content-offset);}.docs-header-breadcrumb{font-size:13px;}}

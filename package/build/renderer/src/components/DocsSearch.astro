@@ -75,7 +75,8 @@ const { groups } = Astro.props;
       input.focus();
     });
     addEventListener('keydown', event => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k'
+        && !document.querySelector('#docs-site-search-trigger')?.getClientRects().length) {
         event.preventDefault();
         if (!wrapper.getClientRects().length) {
           document.documentElement.setAttribute('data-menu-open', '');

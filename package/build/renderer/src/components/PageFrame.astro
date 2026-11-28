@@ -1,5 +1,6 @@
 ---
 import Sidebar from './Sidebar.astro';
+import SiteSearch from './SiteSearch.astro';
 import TableOfContents from './TableOfContents.astro';
 import MobileTableOfContents from './MobileTableOfContents.astro';
 import '../styles/theme/fallback.css';
@@ -19,6 +20,7 @@ const home=import.meta.env.BASE_URL;
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{pageTitle} | {title}</title>
+<meta data-pagefind-meta="title[content]" content={pageTitle}/>
 {description&&<meta name="description" content={description}/>}
 <link rel="icon" href={home+"images/favicon.png"}/>
 </head>
@@ -37,6 +39,7 @@ const home=import.meta.env.BASE_URL;
 <header class="docs-header">
   <button class="docs-menu-toggle" aria-label="Toggle documentation navigation" aria-controls="docs-sidebar" aria-expanded="false" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h18m0-9-3 3 3 3"/></svg></button>
   <nav class="docs-header-breadcrumb" aria-label="Breadcrumb"><a href={home}>Documentation</a><span aria-hidden="true">/</span><span aria-current="page">{pageTitle}</span></nav>
+  <SiteSearch/>
 </header>
 <aside id="docs-sidebar" class="sidebar-pane"><Sidebar entries={entries} current={current}/></aside>
 <div class="main-frame">
@@ -49,7 +52,7 @@ const home=import.meta.env.BASE_URL;
 <script>
   const menu=document.querySelector<HTMLButtonElement>('.docs-menu-toggle');
   menu?.addEventListener('click',()=>{const open=document.documentElement.toggleAttribute('data-menu-open');menu.setAttribute('aria-expanded',String(open));});
-  addEventListener('keydown',event=>{if(event.key==='Escape'){document.documentElement.removeAttribute('data-menu-open');menu?.setAttribute('aria-expanded','false');}});
+  addEventListener('keydown',event=>{if(event.key==='Escape'&&!event.defaultPrevented&&!document.querySelector('#docs-site-search[open]')){document.documentElement.removeAttribute('data-menu-open');menu?.setAttribute('aria-expanded','false');}});
   const button=document.querySelector<HTMLButtonElement>('.docs-project-toggle');
   function syncRail(hidden:boolean){
     if(!button)return;
