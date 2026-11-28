@@ -381,3 +381,18 @@ test('API summary compacts on a narrow viewport and restores the full signature'
   await expect(page.locator('main > .docs-mobile-article-actions [data-docs-language]')).toBeVisible();
  }
 });
+
+test('inherited members mount, retain their links, and unmount after collapse',async({page})=>{
+ test.skip(reference,'Candidate inherited data contract');
+ await page.goto(candidateBase+'/tween-service/');
+ const group=page.locator('[data-inherited-group]').first();
+ const button=group.getByRole('button',{name:/Show members inherited from/});
+ const panel=group.locator('.MuiCollapse-root');
+ await expect(panel).toHaveCount(0);
+ await button.click();
+ await expect(panel).toBeVisible();
+ await expect(panel.locator('tbody tr')).not.toHaveCount(0);
+ await expect(panel.getByRole('link').first()).toBeVisible();
+ await button.press('Space');
+ await expect(panel).toHaveCount(0);
+});

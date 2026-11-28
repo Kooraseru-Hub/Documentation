@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: '24'
+      - name: Verify source compiler
+        run: node --test tests/api-source.unit.cjs
       - name: Build preview specimens
         env:
           DOCS_DIRECTORY: fixtures/corpus/docs

@@ -1,5 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const fs=require('node:fs');
+const {settlePage}=require('./capture.cjs');
 const {sources,candidates}=require('../fixtures/references.json');
 const properties=['fontFamily','fontSize','fontWeight','lineHeight','color','backgroundColor','paddingTop','paddingRight','paddingBottom','paddingLeft','marginTop','marginBottom','borderTopWidth','borderRadius','display','gap','overflowX','overflowY'];
 test('measure article, headings and API components independently',async({page},info)=>{
@@ -13,7 +14,7 @@ test('measure article, headings and API components independently',async({page},i
   for(const [width,height] of [[1440,900],[1920,982],[390,844]]){
    await page.setViewportSize({width,height});
    expect((await page.goto(url,{waitUntil:'load',timeout:60000}))?.ok()).toBeTruthy();
-   await page.evaluate(()=>document.fonts.ready);
+   await settlePage(page,side);
    const heading=reference?'#Anchored':'[data-api-member="anchored"] [data-member-heading]';
    await expect(page.locator(heading)).toBeAttached();
    const result=await page.evaluate(({reference,properties,heading})=>{

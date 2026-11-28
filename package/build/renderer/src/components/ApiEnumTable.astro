@@ -1,8 +1,9 @@
 ---
-interface Props {items:{name:string,value:number,description:string,deprecated?:boolean}[]}
-const {items}=Astro.props;
+import ApiEnumItem from './ApiEnumItem.astro';
+interface Props {items?:{name:string,value:number,description:string,deprecated?:boolean}[]}
+const {items=[]}=Astro.props;
 ---
-<div class="api-enum-scroll" role="region" aria-label="Enumeration items" tabindex="0">
-<table class="api-enum-table"><thead><tr><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Summary</th></tr></thead><tbody>
-{items.map(item=><tr><td><code>{item.name}</code>{item.deprecated&&<span class="api-member-status">Deprecated</span>}</td><td>{item.value}</td><td>{item.description}</td></tr>)}
+<div class="container api-enum-scroll" role="region" aria-label="Enumeration items" tabindex="0">
+<table class="MuiTable-root table api-enum-table"><thead class="MuiTableHead-root"><tr class="MuiTableRow-root TableRow-root MuiTableRow-head">{["Name","Value","Summary"].map(name=><th class="MuiTableCell-root TableCell-root-headerCell MuiTableCell-head MuiTableCell-sizeMedium" scope="col"><span class="MuiTypography-root Typography-body2-Typography-root-headerText MuiTypography-inherit">{name}</span></th>)}</tr></thead><tbody class="MuiTableBody-root">
+{items.map(item=><ApiEnumItem {...item}/>)}<slot/>
 </tbody></table></div>

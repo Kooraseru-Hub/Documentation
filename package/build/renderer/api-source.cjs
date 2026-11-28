@@ -60,8 +60,13 @@ function compileReference(data,componentPrefix="../../components/",options={}){
     for(const component of ["ApiParameterTable","ApiParameter","ApiReturns","ApiReturn","ApiInheritedGroup"])lines.splice(lines.findIndex(line=>line.startsWith("import ")),0,"import "+component+" from "+json(componentPrefix+component+".astro")+";");
     if(data.tags?.length){lines.splice(lines.findIndex(line=>line.startsWith("import ")),0,"import ApiTags from "+json(componentPrefix+"ApiTags.astro")+";");lines.push('<div className="api-class-status" aria-label="Class tags"><ApiTags labels={'+json(data.tags.map(x=>String(x).replace(/([a-z])([A-Z])/g,"$1 $2")))+'} /></div>',"");}
     if(data.items?.length){
-        lines.push("## Summary","","### Items","","<ApiEnumTable items={"+json(data.items.map(x=>({name:x.name,value:x.value,description:text(x.summary),deprecated:(x.tags||[]).includes("Deprecated")})))+"} />","","## Usage","",description,"");
-        lines.splice(lines.findIndex(line=>line.startsWith("import ")),0,"import ApiEnumTable from "+json(componentPrefix+"ApiEnumTable.astro")+";");
+        lines.push("## Summary","","### Items","","<ApiEnumTable>","");
+        for(const item of data.items){
+            const props={name:item.name,value:item.value,deprecated:(item.tags||[]).includes("Deprecated")};
+            lines.push("<ApiEnumItem "+Object.entries(props).map(([key,value])=>key+"={"+json(value)+"}").join(" ")+">","",markdown(item.summary,data.sourceUrl),"","</ApiEnumItem>","");
+        }
+        lines.push("</ApiEnumTable>","","## Usage","",description,"");
+        for(const component of ["ApiEnumTable","ApiEnumItem"])lines.splice(lines.findIndex(line=>line.startsWith("import ")),0,"import "+component+" from "+json(componentPrefix+component+".astro")+";");
     }else{
         const ordering=data.type==="library"?[["functions","function"],...groups.filter(([k])=>k!=="functions")]:groups;
         const constants=new Set((data.constants||[]).map(x=>x.name));

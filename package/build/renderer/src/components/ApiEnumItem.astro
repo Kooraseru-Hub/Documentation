@@ -1,0 +1,10 @@
+---
+interface Props {name:string;value:number;description?:string;deprecated?:boolean}
+const {name,value,description,deprecated}=Astro.props;
+const cell="MuiTableCell-root TableCell-root MuiTableCell-body MuiTableCell-sizeMedium";
+---
+<tr class="MuiTableRow-root TableRow-root-tableRow">
+  <td class={cell}><span class="MuiTypography-root Typography-body2-Typography-root-nameText MuiTypography-inherit">{name}</span>{deprecated&&<span class="api-member-status">Deprecated</span>}</td>
+  <td class={cell}><span class="MuiTypography-root Typography-body2-Typography-root-valueText MuiTypography-inherit">{value}</span></td>
+  <td class={cell}>{description&&<p class="MuiTypography-root Typography-body1-Typography-root-root MuiTypography-inherit MuiTypography-paragraph">{description}</p>}<slot/></td>
+</tr>

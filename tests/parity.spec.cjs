@@ -1,5 +1,5 @@
 const {test,expect}=require('@playwright/test');
-const {capture}=require('./capture.cjs');
+const {capture,settlePage}=require('./capture.cjs');
 const {captureStructure}=require('./structure.cjs');
 const {sources,candidates}=require('../fixtures/references.json');
 const side=process.env.PARITY_SIDE;
@@ -15,7 +15,7 @@ for(const source of sources){
    expect(response?.ok()).toBeTruthy();
    await expect(page).toHaveURL(url);
    await expect(page.locator(side==='reference'?'main#main':'main')).toBeVisible({timeout:30000});
-   await page.evaluate(()=>document.fonts.ready);
+   await settlePage(page,side);
    await capture(page,info,source.id+'-'+device);
    await captureStructure(page,side,source.id+'-'+device);
   });

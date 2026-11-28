@@ -21,6 +21,32 @@ function referenceAssetProblem(directory) {
  return problems.join('; ');
 }
 
+// Wait for the reference application's real layout and drawer state, not a fixed
+// delay or a screenshot-only style override. Capture only after consecutive
+// geometry samples agree; otherwise the result is not a valid reference.
+async function settlePage(page,side) {
+ const width=page.viewportSize()?.width||0;
+ if(width>=1200){
+  const toggle=page.getByRole('button',{name:side==='reference'?'Hide sidebar':'Hide project sidebar',exact:true});
+  await toggle.waitFor({state:'visible',timeout:20000});
+ }
+ await page.evaluate(()=>document.fonts.ready);
+ let previous='',stable=0;
+ for(let attempt=0;attempt<60;attempt++){
+  const current=await page.evaluate(()=>{
+   const elements=[document.querySelector('main#main'),document.querySelector('main#main > :first-child'),document.querySelector('main#main [role="heading"],main#main h1')].filter(Boolean);
+   return JSON.stringify(elements.map(el=>{
+    const r=el.getBoundingClientRect();
+    return [r.x,r.y,r.width,r.height].map(n=>Math.round(n*10)/10);
+   }));
+  });
+  if(current===previous)stable++;else stable=0;
+  if(stable>=5)return;
+  previous=current;
+  await page.waitForTimeout(100);
+ }
+ throw Error('Reference/candidate article geometry did not settle');
+}
 async function capture(page,info,name){
  const directory = path.join(process.cwd(), '.testivai', 'temp', name);
  const file = path.join(directory, 'screenshot.png');
@@ -37,4 +63,4 @@ async function capture(page,info,name){
  fs.rmSync(directory, { recursive: true, force: true });
  throw Error('Unhealthy capture: ' + name + ' after 3 attempts (' + problem + ')');
 }
-module.exports={capture};
+module.exports={capture,settlePage};

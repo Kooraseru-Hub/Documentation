@@ -230,24 +230,30 @@
       reveal();
     }
   }
-  // All summary rows and tooltips are initialized before detaching closed inherited panels.
+  // Initialize after all summary rows and tooltips so detached panels retain their listeners.
   for (const group of document.querySelectorAll<HTMLElement>('[data-inherited-group]')) {
     const panel = group.querySelector<HTMLElement>(':scope > .MuiCollapse-root');
     const control = group.querySelector<HTMLButtonElement>('.MuiAccordionSummary-expandIconWrapper');
-    if (!panel || !control) continue;
+    const row = group.querySelector<HTMLElement>('.MuiAccordionSummary-root');
+    if (!panel || !control || !row) continue;
     panel.remove();
     control.removeAttribute('aria-controls');
-    const sync = () => {
+    const toggle = () => {
       const expanded = control.getAttribute('aria-expanded') === 'true';
+      control.setAttribute('aria-expanded', String(!expanded));
       if (expanded) {
-        group.append(panel);
-        control.setAttribute('aria-controls', panel.id);
-      } else {
         panel.remove();
         control.removeAttribute('aria-controls');
+      } else {
+        panel.hidden = false;
+        group.append(panel);
+        control.setAttribute('aria-controls', panel.id);
       }
     };
-    new MutationObserver(sync).observe(control,{attributes:true,attributeFilter:['aria-expanded']});
+    control.addEventListener('click',toggle);
+    row.addEventListener('click',event=>{
+      if(event.target instanceof Element && !event.target.closest('a,button'))toggle();
+    });
   }
   // Split an API article into the same independent intro, summary and member regions
   // for both authored MDX and generated YAML, retaining authored content and anchors.
@@ -291,8 +297,14 @@
       if (following?.matches('[data-api-summary], .api-enum-scroll')) {
         const title = make('titleContainer');
         title.append(group);
-        following.prepend(title);
-        summaryContainer.append(following);
+        if (following.matches('.api-enum-scroll')) {
+          const container = make('MuiGrid-root Grid-root-tableContainer api-enum-container');
+          container.append(title, following);
+          summaryContainer.append(container);
+        } else {
+          following.prepend(title);
+          summaryContainer.append(following);
+        }
       } else if (following?.matches('[data-inherited-group]')) {
         const container = make('container api-inherited-section');
         container.append(group);
