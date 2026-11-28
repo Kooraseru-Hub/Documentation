@@ -281,6 +281,21 @@ test('code sample keeps its scroll position after expanding and collapsing', asy
   await control.evaluate(element => Promise.allSettled(element.getAnimations().map(animation => animation.finished)));
   expect(await background()).toBe(idle);
  }
+ if (!reference) {
+  const glyph = await toggle.locator('svg path').evaluate(path => {
+   const bounds = path.getBBox();
+   return { width: bounds.width, height: bounds.height };
+  });
+  expect(glyph.width).toBeCloseTo(6.12, 1);
+  expect(glyph.height).toBe(12);
+  const copyGlyph = await copy.evaluate(button => {
+   const style = getComputedStyle(button, '::after');
+   return { width: style.width, height: style.height, maskImage: style.maskImage };
+  });
+  expect(copyGlyph.width).toBe('16px');
+  expect(copyGlyph.height).toBe('16px');
+  expect(copyGlyph.maskImage).toContain("viewBox='0 0 16 16'");
+ }
  const scrollPosition = (position) => pre.evaluate((block, position) => {
   const scroller = [block, ...block.querySelectorAll('*')].find(el => el.scrollHeight > el.clientHeight && getComputedStyle(el).overflowY === 'auto');
   if (!scroller) return null;
