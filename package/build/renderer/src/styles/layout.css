@@ -174,3 +174,16 @@ html[data-docs-layout="reference"] .main-frame{scroll-padding-top:calc(var(--sl-
 .docs-api-sticky-bar{position:relative;top:auto;background:transparent;display:block;}
 .docs-api-sticky-content{display:flex;align-items:flex-start;gap:24px;position:relative;background:transparent;width:100%;}
 @media(max-width:599px){.docs-api-sticky-content{align-items:center;}}
+
+/* Give the reference outline its own viewport scrollport. The outer flex
+ * item reserves the column, while the fixed panel avoids nested sticky
+ * offsets and stays aligned with the article's initial title. */
+@media(min-width:110rem){
+  html[data-docs-layout=reference] .right-sidebar{position:relative;top:auto;overflow:visible;max-height:none;}
+  html[data-docs-layout=reference] .right-sidebar-panel{
+    position:fixed;inset-block:136px 24px;
+    inline-size:var(--docs-reference-outline-width,313px);
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+    scrollbar-width:thin;scrollbar-color:var(--docs-scroll-thumb) transparent;
+  }
+}

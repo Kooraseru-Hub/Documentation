@@ -241,7 +241,13 @@
     if(title)linksFor('_top').forEach(link=>labelLink(link,title));
     // Bring the active member into the independent desktop rail, without
     // scrolling the article or overriding a reader's manual rail scrolling.
-    const rail=document.querySelector<HTMLElement>('.right-sidebar');
+    const column=document.querySelector<HTMLElement>('.right-sidebar');
+    const rail=column?.querySelector<HTMLElement>('.right-sidebar-panel');
+    if(column&&rail){
+      const resize=()=>rail.style.setProperty('--docs-reference-outline-width',column.clientWidth+'px');
+      new ResizeObserver(resize).observe(column);
+      resize();
+    }
     const toc=rail?.querySelector('docs-toc');
     if(rail&&toc){
       const reveal=()=>{

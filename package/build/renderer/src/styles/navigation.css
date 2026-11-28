@@ -164,3 +164,13 @@ html[data-docs-layout=reference] .sidebar-content .docs-reference-rail-header{mi
 .sidebar-content .docs-nav-flat>a{overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .sidebar-content details>summary>.docs-nav-label{flex:1;min-width:0;padding:4px 8px;line-height:21px;font-size:14px;color:var(--docs-text);}
 html[data-docs-layout=article] .sidebar-content:not(:has(.docs-search))>nav{padding-block-start:20px;}
+
+/* The captured outline uses 37px section rows and 33px member rows. The
+ * section titles align with the first article heading; member icons are
+ * inset once, rather than receiving both list and anchor indentation. */
+@media(min-width:110rem){
+  html[data-docs-layout=reference] .right-sidebar-panel{padding-inline-start:4px;}
+  .api-reference-page docs-toc a:not(.api-toc-member){margin-bottom:8px;}
+  .api-reference-page docs-toc a[href='#_top']{margin-bottom:12px;}
+  .api-reference-page docs-toc .api-toc-member{padding-inline-start:0;}
+}
