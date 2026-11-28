@@ -1,5 +1,6 @@
 ---
 import DocumentationUtilities from './DocumentationUtilities.astro';
+import EditLink from './EditLink.astro';
 const {title}=Astro.props;
 const titleParts=title.split(/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/);
 const home=import.meta.env.BASE_URL;
@@ -13,7 +14,7 @@ const home=import.meta.env.BASE_URL;
   <div class="titleContainer">
     <span class="MuiTypography-root Typography-h1-Typography-root-title MuiTypography-inherit" id="_top" role="heading" aria-level="1">{titleParts.map((part,index)=><>{index>0&&<wbr/>}{part}</>)}</span>
   </div>
-  <DocumentationUtilities/>
+  <div class="docs-title-actions"><DocumentationUtilities/>{Astro.locals.docsPage?.layout==='article'&&<EditLink/>}</div>
 </div>
 <style>
 .docs-breadcrumb { display:flex; align-items:center; gap:8px; font-size:14px; line-height:24px; min-height:24px; color:var(--docs-text); }
@@ -23,6 +24,8 @@ const home=import.meta.env.BASE_URL;
  .titleRow { display:flex; margin:24px 0 0; }
 @media (min-width:75rem) { .titleRow { margin-top:28px; } }
 .titleContainer { min-width:0; }
+.docs-title-actions{display:flex;align-items:center;gap:12px;}
+.docs-title-actions :global(.docs-edit-link){color:var(--docs-heading);font-size:14px;font-weight:600;text-decoration:none;}
 .Typography-h1-Typography-root-title { display:block; margin:0; color:var(--docs-title); font-family:'Builder Sans',Helvetica,Arial,sans-serif; }
 @media (max-width:37.499rem) { .titleRow { margin-top:0; }
 .docs-breadcrumb { min-height:16px; line-height:16px; } }

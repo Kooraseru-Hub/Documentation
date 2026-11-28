@@ -76,3 +76,14 @@ docs-mobile-toc .api-toc-member:not(:has(.api-icon)) { padding-inline-start:41px
 .titleRow .docs-language-options a{display:block;color:var(--docs-text);text-decoration:none;padding:8px 12px;border-radius:4px;white-space:nowrap;}
 .titleRow .docs-language-options a:is(:hover,[aria-current]){background:var(--docs-hover);color:var(--docs-heading);}
 @media(max-width:37.499rem){.titleRow .docs-language-options{inset-inline-start:0;inset-inline-end:auto;}}
+
+.docs-language-options [data-machine-languages]{border-top:1px solid var(--docs-border);margin-top:4px;padding-top:4px;}
+.docs-language-caption{display:block;font-size:12px;color:var(--docs-muted);padding:6px 12px;}
+.titleRow .docs-language-options button{display:block;width:100%;border:0;background:none;text-align:start;color:var(--docs-text);font:inherit;padding:8px 12px;border-radius:4px;}
+.titleRow .docs-language-options button:not(:disabled):is(:hover,[data-selected]){background:var(--docs-hover);color:var(--docs-heading);}
+.titleRow .docs-language-options button:disabled{opacity:.45;cursor:not-allowed;}
+.docs-language-options [data-language-status]{font-size:12px;line-height:1.4;margin:6px;padding:6px;color:var(--docs-muted);}
+/* Match the captured outline density and initial active title. */
+.right-sidebar-panel{padding-inline:12px 12px;}
+docs-toc a{margin:0 0 4px;min-height:28px;padding:4px 8px;}
+docs-toc a[href='#_top'][aria-current=true]{background:transparent;font-weight:700;}

@@ -385,3 +385,8 @@ a.api-type { cursor:pointer; }
 .docs-article .expressive-code{margin-block:0 16px;max-width:100%;min-width:0;}
 .docs-article .expressive-code .copy button{background:transparent;}
 .docs-article .expressive-code .row > span:last-child > span{font-style:var(--0fs,normal);font-weight:var(--0fw,normal);}
+
+/* Summary group spacing measured on the current API captures. */
+.api-reference-page .docs-article h2#summary{margin-top:36px;margin-bottom:24px;}
+.api-reference-page .docs-article h3.api-summary-heading{margin-top:0;margin-bottom:12px;}
+.docs-article [data-api-summary] .MuiTableCell-root{padding-block:8px;}

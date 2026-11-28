@@ -100,3 +100,13 @@ main>.titleRow{justify-content:space-between;align-items:center;gap:12px;flex-wr
   .docs-mobile-toc-dropdown{position:absolute;right:0;width:min(329px,calc(100vw - 40px));border:1px solid var(--docs-border);border-radius:4px;}
   :root{--docs-anchor-offset:76px;}
 }
+
+/* Creator Hub uses a wider content measure for API reference pages than guides. */
+@media(min-width:110rem){
+  .main-frame{padding-inline:clamp(32px,calc((100vw - 1760px)*.4375 + 32px),102px) 24px;justify-content:flex-start;gap:16px;}
+  main{flex:1;max-width:883px;}
+  html[data-docs-layout=reference] main{max-width:986px;}
+  .right-sidebar{top:88px;max-height:calc(100dvh - 112px);flex:1 1 0;max-width:329px;}
+  html[data-docs-layout=reference] .right-sidebar{top:136px;max-height:calc(100dvh - 160px);}
+  html[data-docs-layout=index] main{max-width:none;}
+}
