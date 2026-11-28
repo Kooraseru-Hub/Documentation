@@ -41,6 +41,7 @@ test('measure article, headings and API components independently',async({page},i
    differences[key]={rect:[expected.rect,actual.rect],style:Object.fromEntries(properties.filter(p=>expected.style[p]!==actual.style[p]).map(p=>[p,[expected.style[p],actual.style[p]]]))};
   }
   console.log('Measured parity '+width+': '+JSON.stringify(differences));
-  for(const p of ['fontSize','fontWeight','lineHeight'])expect.soft(candidate.heading?.style[p],width+' heading '+p).toEqual(reference.heading?.style[p]);
+  for(const p of ['fontSize','fontWeight','lineHeight','color'])expect.soft(candidate.heading?.style[p],width+' heading '+p).toEqual(reference.heading?.style[p]);
+  for(const key of ['x','y','width'])expect.soft(Math.abs(candidate.main.rect[key]-reference.main.rect[key]),width+' main '+key).toBeLessThanOrEqual(2);
  }
 });

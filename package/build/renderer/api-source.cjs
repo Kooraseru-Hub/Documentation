@@ -19,11 +19,11 @@ function entry(member,kind,sourceUrl){
     const parameters=(member.parameters||[]).map(x=>({name:display(x.name),type:display(x.type),description:text(x.summary),...(x.default!==null&&x.default!==undefined?{defaultValue:display(x.default)}:{})}));
     const returns=(member.returns||[]).map(x=>({name:display(x.name),type:display(x.type),description:text(x.summary)}));
     const callable=["constructor","method","function","callback","operator","event"].includes(kind);
-    const returnType=returns.map(x=>x.type).join(", ");
+    const returnType=kind==="event"?"RBXScriptSignal":returns.map(x=>x.type).join(", ");
     const args=parameters.map(x=>x.name+": "+x.type).join(", ");
     const operation=kind==="operator"&&member.operation&&member.type_a&&member.type_b?display(member.type_a)+" "+display(member.operation)+" "+display(member.type_b)+": "+display(member.return_type):null;
     const signature=operation||(callable?name+"("+args+")"+(returnType?": "+returnType:""):name+": "+display(member.type));
-    const summarySignature=operation||(kind==="event"?short+": RBXScriptSignal":callable?short+"("+args+")"+(returnType?": "+returnType:""):short+": "+display(member.type));
+    const summarySignature=operation?operation.split(":")[0]:callable?short+"("+args+")"+(returnType&&kind!=="constructor"?": "+returnType:""):short+": "+display(member.type);
     return {name:operation?operation.split(":")[0]:short,kind,signature,summarySignature,description:markdown(member.description||member.summary,sourceUrl),summary:text(member.summary),parameters,returns,deprecated:(member.tags||[]).includes("Deprecated"),deprecation:display(member.deprecation_message),metadata:[...(member.tags||[]).filter(x=>!["Deprecated","None"].includes(x)).map(value=>({label:"Tag",value})),...(member.thread_safety?[{label:"Thread safety",value:member.thread_safety}]:[])],samples:member.code_samples||[]};
 }
 function appendSamples(lines,samples,definitions,missing){

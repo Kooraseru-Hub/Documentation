@@ -39,7 +39,7 @@ The abstract base class for in-world objects that physically interact.
 
 ### Events
 
-<ApiSummary types={types} members={[{"kind":"event","signature":"LocalSimulationTouched: RBXScriptSignal","href":"#localsimulationtouched","deprecated":true},{"kind":"event","signature":"OutfitChanged: RBXScriptSignal","href":"#outfitchanged","deprecated":true},{"kind":"event","signature":"StoppedTouching: RBXScriptSignal","href":"#stoppedtouching","deprecated":true},{"kind":"event","signature":"Touched: RBXScriptSignal","href":"#touched","deprecated":false},{"kind":"event","signature":"TouchEnded: RBXScriptSignal","href":"#touchended","deprecated":false}]} />
+<ApiSummary types={types} members={[{"kind":"event","signature":"LocalSimulationTouched(part: BasePart): RBXScriptSignal","href":"#localsimulationtouched","deprecated":true},{"kind":"event","signature":"OutfitChanged(): RBXScriptSignal","href":"#outfitchanged","deprecated":true},{"kind":"event","signature":"StoppedTouching(otherPart: BasePart): RBXScriptSignal","href":"#stoppedtouching","deprecated":true},{"kind":"event","signature":"Touched(otherPart: BasePart): RBXScriptSignal","href":"#touched","deprecated":false},{"kind":"event","signature":"TouchEnded(otherPart: BasePart): RBXScriptSignal","href":"#touchended","deprecated":false}]} />
 
 ### Inherited members
 
@@ -4859,7 +4859,7 @@ Resulting [`UnionOperation`](https://create.roblox.com/docs/reference/engine/cla
 
 ### localsimulationtouched
 
-<ApiMember owner="BasePart" types={types} id="localsimulationtouched" name="LocalSimulationTouched" kind="event" signature="LocalSimulationTouched: RBXScriptSignal" description={"Fires on the local client when another part comes in contact with this\npart."} metadata={[{"label":"Tags","value":"Deprecated"}]} deprecated>
+<ApiMember owner="BasePart" types={types} id="localsimulationtouched" name="LocalSimulationTouched" kind="event" signature="LocalSimulationTouched(part: BasePart): RBXScriptSignal" description={"Fires on the local client when another part comes in contact with this\npart."} metadata={[{"label":"Tags","value":"Deprecated"}]} deprecated>
 
 <div slot="deprecation">
 
@@ -4905,7 +4905,7 @@ The other part that came in contact with this part.
 
 ### outfitchanged
 
-<ApiMember owner="BasePart" types={types} id="outfitchanged" name="OutfitChanged" kind="event" signature="OutfitChanged: RBXScriptSignal" description={"Fires when the part's appearance changes due to a `Class.Shirt`."} metadata={[{"label":"Tags","value":"Deprecated"}]} deprecated>
+<ApiMember owner="BasePart" types={types} id="outfitchanged" name="OutfitChanged" kind="event" signature="OutfitChanged(): RBXScriptSignal" description={"Fires when the part's appearance changes due to a `Class.Shirt`."} metadata={[{"label":"Tags","value":"Deprecated"}]} deprecated>
 
 <div slot="deprecation">
 
@@ -4923,7 +4923,7 @@ Fired if the part's appearance is affected by the [`Shirt`](https://create.roblo
 
 ### stoppedtouching
 
-<ApiMember owner="BasePart" types={types} id="stoppedtouching" name="StoppedTouching" kind="event" signature="StoppedTouching: RBXScriptSignal" description={"Fires on the local client when a part stops touching another part."} metadata={[{"label":"Tags","value":"Deprecated"}]} deprecated>
+<ApiMember owner="BasePart" types={types} id="stoppedtouching" name="StoppedTouching" kind="event" signature="StoppedTouching(otherPart: BasePart): RBXScriptSignal" description={"Fires on the local client when a part stops touching another part."} metadata={[{"label":"Tags","value":"Deprecated"}]} deprecated>
 
 <div slot="deprecation">
 

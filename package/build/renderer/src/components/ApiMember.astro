@@ -54,7 +54,7 @@ const qualified=owner&&['method','event','callback'].includes(kind)&&!signature.
       {badges.length>0 && <div class="section"><ApiTags labels={badges}/></div>}
       {description && <div class="section"><p class="MuiTypography-root Typography-body1-Typography-root-root MuiTypography-inherit MuiTypography-paragraph">{description}</p></div>}
       {Astro.slots.has('summary')&&<div class="section"><slot name="summary"/></div>}
-      <div class="section"><div class="MuiTypography-root Typography-body1-Typography-root-signatureContainer MuiTypography-inherit"><ApiPanelSignature signature={qualified} types={types}/></div></div>
+      <div class="section"><div class="MuiTypography-root Typography-body1-Typography-root-signatureContainer MuiTypography-inherit"><ApiPanelSignature signature={qualified} types={types} kind={kind}/></div></div>
       {(deprecation || Astro.slots.has('deprecation')) && <div class="section">{deprecation&&<p>{deprecation}</p>}<slot name="deprecation"/></div>}
       {parameters.length>0&&<ApiParameterTable>{parameters.map(item=><ApiParameter {...item} types={types}/>)}</ApiParameterTable>}
       <slot name="parameters"/>

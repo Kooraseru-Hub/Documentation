@@ -308,7 +308,7 @@ a.api-type { cursor:pointer; }
 [data-api-member] .titleRow {display:flex;align-items:center;gap:8px;min-width:0;margin:0;}
 [data-api-member] .iconWrapper {line-height:0;flex-shrink:0;}
 [data-api-member] .iconWrapper svg {width:24px;height:24px;}
-[data-member-heading] {font:700 24px/1.2 'Builder Sans',Helvetica,Arial,sans-serif;min-width:0;overflow-wrap:anywhere;color:var(--docs-heading);}
+[data-member-heading] {font:700 20px/1.2 'Builder Sans',Helvetica,Arial,sans-serif;min-width:0;overflow-wrap:anywhere;color:var(--docs-title);}
 [data-member-heading].Typography-h3-Typography-root-titleDeprecated {color:var(--docs-muted);}
 [data-api-member] .toggleIcon {display:inline-flex;align-items:center;gap:2px;margin:0 0 0 auto;flex-shrink:0;white-space:nowrap;background:none;border:0;padding:0;font:600 14px/1.4 'Builder Sans',Helvetica,Arial,sans-serif;color:var(--docs-text);cursor:pointer;}
 [data-api-member] .toggleIcon svg {width:20px;height:20px;fill:currentColor;transform:translateY(1px);}
@@ -401,3 +401,10 @@ a.api-type { cursor:pointer; }
 @media(max-width:599px) {
   [data-api-summary] [data-summary-signature] > a { margin-inline-end:0; }
 }
+
+/* Reference code chrome surrounds the scrollable pre, rather than styling pre as a card. */
+.docs-article .expressive-code figure.frame:has(pre .row){border:1px solid var(--docs-border);border-radius:4px;overflow:hidden;background:var(--docs-surface-secondary);}
+.docs-article .expressive-code figure.frame pre:has(.row){display:block;border:0!important;border-radius:0!important;font-size:14px;line-height:19.6px;color:#e6e7ea;}
+.docs-article .expressive-code .row{line-height:19.6px;}
+.docs-article .expressive-code .row > .Typography-code{line-height:19.6px;}
+.docs-article .memberList{margin:0;padding:0;}

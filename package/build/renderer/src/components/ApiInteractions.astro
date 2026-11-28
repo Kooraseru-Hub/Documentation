@@ -199,6 +199,18 @@
         labelLink(link,member.dataset.kind==='function'&&!label.endsWith('()')?label+'()':label,icon);
       }
     }
+    // Reference groups are distinct member lists, not an unstructured sequence of MDX siblings.
+    for (const group of document.querySelectorAll<HTMLElement>('.docs-article .api-group-heading')) {
+      const section = document.createElement('section');
+      section.className = 'memberList';
+      group.after(section);
+      let next = section.nextElementSibling;
+      while (next?.matches('[data-api-member]')) {
+        section.append(next);
+        next = section.nextElementSibling;
+      }
+      if (!section.childElementCount) section.remove();
+    }
     const title=document.getElementById('_top')?.textContent?.trim();
     if(title)linksFor('_top').forEach(link=>labelLink(link,title));
     // Bring the active member into the independent desktop rail, without
@@ -223,10 +235,17 @@
     const body=member.querySelector<HTMLElement>(':scope > .MuiCollapse-root');
     const content = body?.firstElementChild;
     if (!button || !body || !(content instanceof HTMLElement)) continue;
+    // The reference unmounts collapsed contents. Keep the existing nodes and
+    // their listeners off-DOM until the disclosure opens.
+    const divider = member.querySelector(':scope > .dividerSpacing');
+    body.remove();
+    button.removeAttribute('aria-controls');
     let animation: Animation | undefined;
     button.addEventListener('click', () => {
       const expanded = button.getAttribute('aria-expanded') === 'true';
       const startingHeight = body.getBoundingClientRect().height;
+      if (!body.isConnected) member.insertBefore(body, divider);
+      button.setAttribute('aria-controls', body.id);
       body.hidden = false;
       body.inert = expanded;
       body.style.transitionDuration = '0ms';
@@ -245,6 +264,10 @@
       const finish = () => {
         if (animation !== currentAnimation) return;
         body.hidden = expanded;
+        if (expanded) {
+          body.remove();
+          button.removeAttribute('aria-controls');
+        }
         body.style.removeProperty('height');
         body.style.removeProperty('overflow');
       };
