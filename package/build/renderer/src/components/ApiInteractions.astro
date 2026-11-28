@@ -161,15 +161,39 @@
   for(const member of document.querySelectorAll<HTMLElement>('[data-api-member][data-deprecated]')){
     const button=member.querySelector<HTMLButtonElement>('.toggleIcon');
     const body=member.querySelector<HTMLElement>(':scope > .MuiCollapse-root');
-    const divider=member.querySelector(':scope > .dividerSpacing');
-    if(!button||!body||!divider)continue;
-    // Keep the mounted subtree off-DOM while collapsed, preserving its initialized controls.
-    body.remove();
-    button.addEventListener('click',()=>{
-      const expanded=button.getAttribute('aria-expanded')==='true';
-      if(expanded){hide();body.hidden=true;body.remove();}
-      else {body.hidden=false;divider.before(body);}
-      button.setAttribute('aria-expanded',String(!expanded));
+    const content = body?.firstElementChild;
+    if (!button || !body || !(content instanceof HTMLElement)) continue;
+    let animation: Animation | undefined;
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      const startingHeight = body.getBoundingClientRect().height;
+      body.hidden = false;
+      body.inert = expanded;
+      body.style.transitionDuration = '0ms';
+      body.style.height = startingHeight + 'px';
+      body.style.overflow = 'hidden';
+      const contentHeight = content.clientHeight;
+      const normalizedHeight = contentHeight / 36;
+      // The disclosure's height determines its duration, including on narrow screens.
+      const duration = Math.min(3000, Math.round(40 + 150 * normalizedHeight ** 0.25 + 2 * normalizedHeight));
+      body.style.transitionDuration = matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? '0ms'
+        : duration + 'ms';
+      body.style.height = (expanded ? 0 : contentHeight) + 'px';
+      animation = body.getAnimations().find(item => item instanceof CSSTransition && item.transitionProperty === 'height');
+      const currentAnimation = animation;
+      const finish = () => {
+        if (animation !== currentAnimation) return;
+        body.hidden = expanded;
+        body.style.removeProperty('height');
+        body.style.removeProperty('overflow');
+      };
+      if (currentAnimation) {
+        void currentAnimation.finished.then(finish, () => {});
+      } else {
+        finish();
+      }
+      button.setAttribute('aria-expanded', String(!expanded));
       const label=expanded?'Show details':'Hide details';
       button.setAttribute('aria-label',label);
       button.firstChild!.textContent=label;

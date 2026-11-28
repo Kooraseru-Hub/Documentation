@@ -10,6 +10,7 @@
         },
         {
           "page": "engine-classes",
+          "searchCategory": "classes",
           "label": "Classes",
           "children": [
             {
@@ -25,6 +26,7 @@
         },
         {
           "page": "engine-datatypes",
+          "searchCategory": "datatypes",
           "label": "Data types",
           "children": [
             {
@@ -34,6 +36,7 @@
         },
         {
           "page": "engine-enums",
+          "searchCategory": "enums",
           "label": "Enums",
           "children": [
             {
@@ -43,10 +46,12 @@
         },
         {
           "page": "engine-globals",
+          "searchCategory": "globals",
           "label": "Globals"
         },
         {
           "page": "engine-libraries",
+          "searchCategory": "libraries",
           "label": "Libraries",
           "children": [
             {

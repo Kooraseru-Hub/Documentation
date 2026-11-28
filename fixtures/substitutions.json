@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "substitutions": [
+    {
+      "target": "link[rel=icon]",
+      "property": "href",
+      "candidateSource": "DOCS_FAVICON or consumer images/favicon.png"
+    },
+    {
+      "target": ".docs-project-brand img",
+      "property": "src",
+      "candidateSource": "Project favicon served as the navigation brand image"
+    },
+    {
+      "target": ".docs-project-brand span",
+      "property": "textContent",
+      "candidateSource": "DOCS_TITLE or repository name"
+    },
+    {
+      "target": ".docs-project-link:not([aria-current])",
+      "property": "href",
+      "candidateSource": "GITHUB_REPOSITORY source repository"
+    },
+    {
+      "target": ".docs-edit-link",
+      "property": "href",
+      "candidateSource": "Authored source path in the consumer repository"
+    },
+    {
+      "target": "article documentation links with registered route pairs",
+      "property": "href",
+      "candidateSource": "Corresponding authored route in fixtures/references.json"
+    },
+    {
+      "target": "authored paragraphs, examples and headings in each paired specimen",
+      "property": "textContent",
+      "candidateSource": "fixtures/corpus/docs"
+    },
+    {
+      "target": ".docs-feedback",
+      "property": "href",
+      "candidateSource": "Consumer-configured feedback destination"
+    },
+    {
+      "target": ".docs-language-options a",
+      "property": "href",
+      "candidateSource": "Astro locale route for the matching published translation"
+    }
+  ]
+}

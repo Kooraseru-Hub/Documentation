@@ -105,15 +105,22 @@ docs-toc a[href='#_top'][aria-current=true]{background:transparent;font-weight:7
 /* Inline reference search; typing filters navigation without obscuring content. */
 .sidebar-content .docs-reference-rail-header{min-height:54px;padding-inline:8px;}
 .sidebar-content .docs-search{margin:12px 0 36px;}
-.docs-search-field{display:flex;align-items:center;gap:8px;min-height:36px;border-bottom:1px solid var(--docs-muted);color:var(--docs-text);}
-.docs-search-field:focus-within{border-bottom:2px solid var(--docs-link);}
+.docs-search-field{position:relative;display:flex;align-items:center;gap:8px;min-height:36px;border-bottom:1px solid transparent;color:var(--docs-text);}
+.docs-search-field::before,.docs-search-field::after{content:"";position:absolute;inset:auto 0 -1px;pointer-events:none;}
+.docs-search-field::before{border-bottom:1px solid var(--docs-muted);transition:border-bottom-color 200ms cubic-bezier(.4,0,.2,1);}
+.docs-search-field:hover::before{border-bottom:2px solid var(--docs-text);}
+.docs-search-field::after{border-bottom:2px solid var(--docs-link);transform:scaleX(0);transition:transform 200ms cubic-bezier(0,0,.2,1);}
+.docs-search-field:focus-within::after{transform:scaleX(1);}
+@media (prefers-reduced-motion:reduce){.docs-search-field::before,.docs-search-field::after{transition:none;}}
+.docs-search-clear{display:grid;place-items:center;flex:none;width:28px;height:28px;padding:0;background:none;color:inherit;border:0;border-radius:4px;cursor:pointer;}
+.docs-search-clear:hover{background:var(--docs-hover);}
 .docs-search-field svg{flex:none;}
 .docs-search-field input{appearance:none;min-width:0;width:100%;border:0;background:none;padding:6px 0;color:var(--docs-heading);font:400 16px/22px var(--sl-font);outline:none;}
 .docs-search-field input:focus-visible{outline:none;}
 .docs-search-field input::placeholder{color:var(--docs-muted);opacity:.8;}
 #docs-reference-results{margin-top:12px;}
-#docs-reference-results p{font-size:12px;color:var(--docs-muted);margin:8px 0;}
+.docs-search-status{color:var(--docs-muted);margin:0;}
 #docs-reference-results a{padding:6px 8px;overflow-wrap:anywhere;}
-.docs-search-category{display:block;font-size:12px;color:var(--docs-muted);}
+#docs-reference-results .group-label{padding:8px 0 4px;}
 .sidebar-content .docs-nav-group+.docs-nav-group{margin-top:28px;}
 .titleRow .docs-outline-utilities :is(summary,a.docs-feedback),.docs-title-actions .docs-edit-link{padding:6px 10px;min-height:36px;border-radius:8px;}

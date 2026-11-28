@@ -12,7 +12,7 @@ for(const source of sources){
    const url=side==='reference'?source.url:new URL(candidate.route,'http://127.0.0.1:4173').href;
    const response=await page.goto(url,{waitUntil:'load',timeout:60000});
    expect(response?.ok()).toBeTruthy();
-   expect(new URL(page.url()).origin).toBe(new URL(url).origin);
+   await expect(page).toHaveURL(url);
    await expect(page.locator(side==='reference'?'main#main':'main')).toBeVisible({timeout:30000});
    await page.evaluate(()=>document.fonts.ready);
    await capture(page,info,source.id+'-'+device);

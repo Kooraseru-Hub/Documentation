@@ -12,20 +12,65 @@ const visible=entries.filter(entry=>!entry.data.sidebar?.hidden).sort((a,b)=>(a.
 const byKey=new Map(visible.map(entry=>[entry.data.translationKey||entry.id,entry]));
 const used=new Set();
 const extra=config?.searchIndex?JSON.parse(readFileSync(resolve(process.env.DOCS_ROOT||process.cwd(),config.searchIndex),'utf8')):{};
-const searchItems=[...visible.map(entry=>({name:entry.data.title,href:base+(routeFor(entry.id)?routeFor(entry.id)+'/':'')})),...Object.entries(extra).flatMap(([category,items])=>items.map(item=>({name:item.name,category,href:item.href.startsWith('/')&&!item.href.startsWith('//')?(Astro.locals.docsPage?.localRoutes?.[item.href]||base+item.href.slice(1)):item.href})))];
-const uniqueSearch=[...new Map(searchItems.map(item=>[item.href,item])).values()];
+const pageHref = entry => base + (routeFor(entry.id) ? routeFor(entry.id) + '/' : '');
+const pageItem = entry => ({ name: entry.data.title, href: pageHref(entry), active: entry.id === current });
+const indexHref = href => href.startsWith('/') && !href.startsWith('//')
+  ? (Astro.locals.docsPage?.localRoutes?.[href] || base + href.slice(1))
+  : href;
 function node(item){
   const entry=item.page?byKey.get(item.page):null;
   if(item.page&&!entry)throw Error('Unknown documentation navigation page: '+item.page);
   if(entry)used.add(entry.id);
   const children=(item.children||[]).map(node);
-  return {label:item.label||entry?.data.sidebar?.label||entry?.data.title,href:entry?base+(routeFor(entry.id)?routeFor(entry.id)+'/':''):item.href,active:entry?.id===current,children,group:!entry&&!item.href};
+  return {label:item.label||entry?.data.sidebar?.label||entry?.data.title,href:entry?pageHref(entry):item.href,entry,searchCategory:item.searchCategory,active:entry?.id===current,children,group:!entry&&!item.href};
 }
 const nodes=(config?.items||[]).map(node);
 for(const entry of visible.filter(x=>!used.has(x.id)))nodes.push(node({page:entry.data.translationKey||entry.id}));
+const searchGroups = [];
+const seenCategories = new Set();
+const seenLinks = new Set();
+function addGroup(branch, category) {
+  const items = [];
+  function add(item) {
+    if (seenLinks.has(item.href)) return;
+    seenLinks.add(item.href);
+    items.push(item);
+  }
+  function addPages(item) {
+    if (item.entry) add(pageItem(item.entry));
+    for (const child of item.children) {
+      if (!child.searchCategory) addPages(child);
+    }
+  }
+  for (const item of branch) addPages(item);
+  if (category) {
+    seenCategories.add(category);
+    for (const item of extra[category] || []) add({ name: item.name, href: indexHref(item.href) });
+  }
+  items.sort((a, b) => a.name.localeCompare(b.name, Astro.locals.docsPage?.locale));
+  return items;
+}
+function registerGroups(branch) {
+  for (const item of branch) {
+    if (item.group || item.searchCategory) {
+      searchGroups.push({ label: item.label, items: addGroup([item], item.searchCategory) });
+    }
+    registerGroups(item.children);
+  }
+}
+registerGroups(nodes);
+searchGroups.push({ label: '', items: addGroup(nodes) });
+for (const category of Object.keys(extra)) {
+  if (!seenCategories.has(category)) searchGroups.push({ label: category, items: addGroup([], category) });
+}
+
 ---
 <div class="sidebar-content">
   <div class="docs-reference-rail-header"><span>{config?.title||'Documentation'}</span></div>
-  <DocsSearch items={uniqueSearch}/>
-  <nav aria-label="Documentation pages"><SidebarTree nodes={nodes}/></nav>
+  <DocsSearch groups={searchGroups}/>
+  <nav aria-label="Documentation pages">
+    <SidebarTree nodes={nodes}/>
+    <div id="docs-reference-results" hidden><ul class="docs-nav-tree" aria-label="Search results"></ul></div>
+    <p class="docs-search-status" role="status"></p>
+  </nav>
 </div>

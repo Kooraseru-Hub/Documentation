@@ -2,7 +2,7 @@
   "threshold": 0,
   "maxDiffPercent": 0,
   "noiseAutoPass": false,
-  "stabilize": true,
+  "stabilize": false,
   "ignoreSelectors": [],
   "reportDir": "visual-report",
   "autoOpen": false

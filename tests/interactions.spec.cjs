@@ -21,7 +21,8 @@ for(const scenario of scenarios){
   const source=sources.find(x=>x.id===scenario.id),candidate=candidates.find(x=>x.id===scenario.id);
   const url=reference?source.url:new URL(candidate.route,candidateBase).href;
   expect((await page.goto(url,{waitUntil:'load',timeout:60000}))?.ok()).toBeTruthy();
-  await expect(page.locator('main').first()).toBeVisible({timeout:30000});
+  await expect(page.locator(reference?'main#main':'main')).toBeVisible({timeout:30000});
+  await expect(page).toHaveURL(url);
   await page.evaluate(()=>document.fonts.ready);
   let target=page.locator(reference?scenario.reference:scenario.candidate);
   if(scenario.text)target=target.filter({hasText:new RegExp('^'+scenario.text.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&')+'$')});
@@ -39,16 +40,111 @@ for(const scenario of scenarios){
   await capture(page,info,scenario.id+'-desktop-'+scenario.state);
  });
 }
+test('reference search filters in place and clears explicitly', async ({ page }) => {
+ const source = sources.find(item => item.id === 'base-part');
+ const candidate = candidates.find(item => item.id === source.id);
+ const url = reference ? source.url : new URL(candidate.route, candidateBase).href;
+ await page.setViewportSize({ width: 1920, height: 982 });
+ expect((await page.goto(url, { waitUntil: 'load', timeout: 60000 }))?.ok()).toBeTruthy();
+ const search = page.getByRole('textbox', { name: 'Search reference', exact: true });
+ await expect(search).toBeVisible({ timeout: 15000 });
+ const clear = page.getByRole('button', { name: /clear search/i });
+ const match = reference
+  ? page.getByRole('treeitem', { name: 'BasePart', exact: true })
+  : page.locator('#docs-reference-results').getByRole('link', { name: 'BasePart', exact: true });
+ await search.focus();
+ const transitions = await search.evaluate(input => Object.fromEntries(
+  ['::before', '::after'].map(pseudo => {
+   const style = getComputedStyle(input.parentElement, pseudo);
+   return [pseudo, [style.transitionProperty, style.transitionDuration, style.transitionDelay, style.transitionTimingFunction]];
+  })
+ ));
+ expect(transitions).toEqual({
+  '::before': ['border-bottom-color', '0.2s', '0s', 'cubic-bezier(0.4, 0, 0.2, 1)'],
+  '::after': ['transform', '0.2s', '0s', 'cubic-bezier(0, 0, 0.2, 1)'],
+ });
+ await search.fill('  basepart  ');
+ await expect(match).toBeVisible();
+ await expect(clear).toBeVisible();
+ for (const key of ['ArrowDown', 'Enter', 'Escape']) {
+  await search.press(key);
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue('  basepart  ');
+  await expect(page).toHaveURL(url);
+ }
+ await search.fill('zz-parity-no-results-zz');
+ await expect(match).toBeHidden();
+ await expect(page.getByText('No results found', { exact: true })).toBeVisible();
+ await clear.click();
+ await expect(search).toHaveValue('');
+ await expect(search).toBeFocused();
+ await expect(clear).toBeHidden();
+ await expect(page.getByText('No results found', { exact: true })).toBeHidden();
+ await expect(page.locator('main').first()).toBeVisible();
+});
+
+test('deprecated API members animate their measured content height', async ({ page }) => {
+ const source = sources.find(item => item.id === 'base-part');
+ const candidate = candidates.find(item => item.id === source.id);
+ const url = reference ? source.url : new URL(candidate.route, candidateBase).href;
+ await page.setViewportSize({ width: 1920, height: 982 });
+ expect((await page.goto(url, { waitUntil: 'load', timeout: 60000 }))?.ok()).toBeTruthy();
+ await expect(page).toHaveURL(url);
+
+ for (const id of ['BackParamA', 'BreakJoints']) {
+  const member = page.locator(reference
+   ? `div:has(> div[class*="-titleSection"] #${id})`
+   : `[data-api-member="${id.toLowerCase()}"]`);
+  const toggle = member.getByRole('button', { name: /^(Show|Hide) details$/i });
+  const details = member.locator(':scope > .MuiCollapse-root');
+  await expect(toggle).toHaveAccessibleName('Show details');
+  await expect(details).toBeHidden();
+  await member.evaluate(element => {
+   let height = 0;
+   element.addEventListener('transitionrun', event => {
+    const body = event.target;
+    if (event.propertyName === 'height' && body.parentElement === element) {
+     height = parseFloat(body.style.height);
+    }
+   });
+   element.addEventListener('transitionend', event => {
+    const body = event.target;
+    if (event.propertyName !== 'height' || body.parentElement !== element) return;
+    const style = getComputedStyle(body);
+    element.setAttribute('data-transition-probe', JSON.stringify({
+     height,
+     duration: event.elapsedTime * 1000,
+     easing: style.transitionTimingFunction,
+    }));
+   }, { capture: true });
+  });
+  await toggle.press('Enter');
+  await expect(toggle).toHaveAccessibleName('Hide details');
+  await expect(toggle).toBeFocused();
+  await expect(details).toBeVisible();
+  await expect(member).toHaveAttribute('data-transition-probe', /./);
+  const transition = JSON.parse(await member.getAttribute('data-transition-probe'));
+  expect(transition.height).toBeGreaterThan(0);
+  const units = transition.height / 36;
+  expect(transition.duration).toBeCloseTo(Math.min(3000, Math.round(40 + 150 * units ** 0.25 + 2 * units)), 5);
+  expect(transition.easing).toBe('cubic-bezier(0.4, 0, 0.2, 1)');
+  await toggle.press('Space');
+  await expect(toggle).toHaveAccessibleName('Show details');
+  await expect(toggle).toBeFocused();
+  await expect(details).toBeHidden();
+ }
+});
+
 test('local navigation and published locale links',async({page})=>{
  test.skip(reference,'Candidate navigation contract');
  await page.goto(candidateBase+'/');
  await expect(page.locator('#docs-sidebar .docs-search')).toBeVisible();
  await expect(page.locator('.docs-header .docs-search')).toHaveCount(0);
- const search=page.getByRole('searchbox',{name:'Search reference'});
+ const search=page.getByRole('textbox',{name:'Search reference'});
  await search.fill('BasePart');
  await expect(page.locator('#docs-reference-results').getByRole('link',{name:'BasePart',exact:false}).first()).toBeVisible();
  await expect(page.locator('#docs-sidebar dialog')).toHaveCount(0);
- await search.press('Escape');
+ await page.getByRole('button',{name:'Clear search'}).click();
  await expect(page.locator('#docs-sidebar nav')).toBeVisible();
  await page.locator('.docs-project-toggle').click();
  await expect(page.locator('html')).toHaveAttribute('data-project-rail-collapsed','');
