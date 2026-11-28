@@ -457,7 +457,9 @@ test('API breadcrumb reflects the active reference group',async({page})=>{
  await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText('BasePart');
  await page.locator('docs-toc a[href="#anchored"]').click();
  await expect(breadcrumb.locator('[aria-current="location"]')).toHaveText('Properties');
- await breadcrumb.getByRole('link',{name:'BasePart',exact:true}).click();
+ // The inheritance breadcrumb now scrolls offscreen, so return to the
+ // beginning through the article scroller rather than clicking a hidden row.
+ await page.locator('.main-frame').evaluate(el=>el.scrollTop=0);
  await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText('BasePart');
 });
 
