@@ -21,19 +21,19 @@
                 {
                   "label": "Capture",
                   "flat": true,
-                  "href": "https://create.roblox.com/docs/reference/engine/classes/Capture",
                   "children": [
                     {
                       "label": "ScreenshotCapture",
                       "flat": true,
-                      "href": "https://create.roblox.com/docs/reference/engine/classes/ScreenshotCapture"
+                      "page": "screenshot-capture"
                     },
                     {
                       "label": "VideoCapture",
                       "flat": true,
-                      "href": "https://create.roblox.com/docs/reference/engine/classes/VideoCapture"
+                      "page": "video-capture"
                     }
-                  ]
+                  ],
+                  "page": "capture"
                 },
                 {
                   "label": "ConfigSnapshot",

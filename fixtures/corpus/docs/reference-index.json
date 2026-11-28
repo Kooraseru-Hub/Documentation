@@ -494,7 +494,7 @@
     },
     {
       "name": "Capture",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/Capture"
+      "href": "/capture/"
     },
     {
       "name": "CaptureService",
@@ -1973,7 +1973,7 @@
     },
     {
       "name": "ScreenshotCapture",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/ScreenshotCapture"
+      "href": "/screenshot-capture/"
     },
     {
       "name": "ScreenshotHud",
@@ -2716,7 +2716,7 @@
     },
     {
       "name": "VideoCapture",
-      "href": "https://create.roblox.com/docs/reference/engine/classes/VideoCapture"
+      "href": "/video-capture/"
     },
     {
       "name": "VideoCaptureService",

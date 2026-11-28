@@ -51,6 +51,21 @@
       "id": "engine-reference",
       "url": "https://create.roblox.com/docs/reference/engine",
       "reference": "rules/documentation/parity/references/engine-reference"
+    },
+    {
+      "id": "capture",
+      "url": "https://create.roblox.com/docs/reference/engine/classes/Capture",
+      "reference": "rules/documentation/parity/references/capture"
+    },
+    {
+      "id": "screenshot-capture",
+      "url": "https://create.roblox.com/docs/reference/engine/classes/ScreenshotCapture",
+      "reference": "rules/documentation/parity/references/screenshot-capture"
+    },
+    {
+      "id": "video-capture",
+      "url": "https://create.roblox.com/docs/reference/engine/classes/VideoCapture",
+      "reference": "rules/documentation/parity/references/video-capture"
     }
   ],
   "classNormalization": {
@@ -154,6 +169,33 @@
       "viewport": {
         "width": 1920,
         "height": 982
+      }
+    },
+    {
+      "id": "capture",
+      "route": "/capture/",
+      "root": "main",
+      "viewport": {
+        "width": 1440,
+        "height": 899
+      }
+    },
+    {
+      "id": "screenshot-capture",
+      "route": "/screenshot-capture/",
+      "root": "main",
+      "viewport": {
+        "width": 1440,
+        "height": 899
+      }
+    },
+    {
+      "id": "video-capture",
+      "route": "/video-capture/",
+      "root": "main",
+      "viewport": {
+        "width": 1440,
+        "height": 899
       }
     }
   ],

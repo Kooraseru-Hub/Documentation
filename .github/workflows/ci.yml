@@ -86,7 +86,7 @@ jobs:
       - name: Establish static reference-only baseline
         run: |
           npx --no-install testivai approve --all
-          test "$(find .testivai/baselines -name '*.png' | wc -l)" -eq 20
+          test "$(find .testivai/baselines -name '*.png' | wc -l)" -eq 26
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: independent-reference-baselines

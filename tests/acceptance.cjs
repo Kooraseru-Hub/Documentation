@@ -1,6 +1,6 @@
 const fs=require('node:fs');
 let rejected=false;
-for(const [name,count] of [['static',20],['interaction',9]]){
+for(const [name,count] of [['static',require('../fixtures/references.json').sources.length*2],['interaction',9]]){
  const filename='parity-visual/'+name+'-report/results.json';
  if(!fs.existsSync(filename)){console.error('Missing '+name+' visual evidence');rejected=true;continue;}
  const {summary,snapshots}=JSON.parse(fs.readFileSync(filename,'utf8'));

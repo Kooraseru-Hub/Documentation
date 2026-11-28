@@ -479,3 +479,15 @@ test('thread safety metadata has a hover and keyboard explanation',async({page})
  await tag.hover();const tip=page.getByRole('tooltip').filter({hasText:'unsynchronized threads'});
  await expect(tip).toBeVisible();await page.keyboard.press('Escape');await expect(tip).toBeHidden();await tag.focus();await expect(tip).toBeVisible();
 });
+
+test('Capture family has navigable inherited-only classes',async({page})=>{
+ test.skip(reference,'Candidate inherited-only class regression');
+ await page.goto(candidateBase+'/capture/');
+ await expect(page.locator('[data-api-member="capturetime"]')).toBeAttached();
+ await page.locator('main').getByRole('link',{name:'ScreenshotCapture',exact:true}).first().click();
+ await expect(page).toHaveURL(candidateBase+'/screenshot-capture/');
+ await expect(page.locator('[data-api-member]')).toHaveCount(0);
+ const group=page.locator('[data-inherited-group]').filter({hasText:'inherited from Capture'});
+ await group.getByRole('button').click();
+ await expect(group.getByRole('link',{name:'CaptureTime',exact:true})).toBeVisible();
+});
