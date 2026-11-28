@@ -306,7 +306,7 @@ a.api-type { cursor:pointer; }
 [data-api-member] .titleRow {display:flex;align-items:center;gap:8px;min-width:0;margin:0;}
 [data-api-member] .iconWrapper {line-height:0;flex-shrink:0;}
 [data-api-member] .iconWrapper svg {width:24px;height:24px;}
-[data-member-heading] {font:700 20px/1.2 'Builder Sans',Helvetica,Arial,sans-serif;min-width:0;overflow-wrap:anywhere;color:var(--docs-heading);}
+[data-member-heading] {font:700 24px/1.2 'Builder Sans',Helvetica,Arial,sans-serif;min-width:0;overflow-wrap:anywhere;color:var(--docs-heading);}
 [data-member-heading].Typography-h3-Typography-root-titleDeprecated {color:var(--docs-muted);}
 [data-api-member] .toggleIcon {display:inline-flex;align-items:center;gap:2px;margin:0 0 0 auto;flex-shrink:0;white-space:nowrap;background:none;border:0;padding:0;font:600 14px/1.4 'Builder Sans',Helvetica,Arial,sans-serif;color:var(--docs-text);cursor:pointer;}
 [data-api-member] .toggleIcon svg {width:20px;height:20px;fill:currentColor;transform:translateY(1px);}
