@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 env:
   DOCS_NAVIGATION: fixtures/corpus/navigation.json
-  DOCS_LOCALES: id,de,en,es,fr,it,pl,pt-BR,vi,tr,ar,th,zh-Hans,zh-Hant,ja,ko,nl
+  DOCS_LOCALES: id-ID,de-DE,en,es-ES,fr-FR,it-IT,pl-PL,pt-BR,vi-VN,tr-TR,ar-001,th-TH,zh-CN,zh-TW,ja-JP,ko-KR,nl-NL
 permissions:
   contents: read
 jobs:

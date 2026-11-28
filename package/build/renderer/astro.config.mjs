@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx';
 import expressiveCode from 'astro-expressive-code';
 import { unified } from '@astrojs/markdown-remark';
 import documentationTypography from './typography.mjs';
+import { defaultLocale, locales } from './src/data/locales.mjs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,8 +30,8 @@ export default defineConfig({
   site,
   base,
   i18n: {
-    defaultLocale: process.env.DOCS_DEFAULT_LOCALE || 'en',
-    locales: Intl.getCanonicalLocales((process.env.DOCS_LOCALES || 'en').split(',').map(x=>x.trim()).filter(Boolean)),
+    defaultLocale,
+    locales,
     routing: { prefixDefaultLocale: false }
   },
   markdown: { processor: unified({ rehypePlugins: [documentationTypography] }) },

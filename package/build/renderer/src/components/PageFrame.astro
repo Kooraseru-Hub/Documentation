@@ -13,7 +13,9 @@ import '../styles/theme/forced-colors.css';
 const {title:pageTitle,description,entries,current,toc}=Astro.props;
 const repository=process.env.GITHUB_REPOSITORY||'';
 const title=process.env.DOCS_TITLE||repository.split('/').at(-1)||'Documentation';
-const home=import.meta.env.BASE_URL;
+const base=import.meta.env.BASE_URL;
+const page=Astro.locals.docsPage;
+const home=page?.localRoutes?.['/']||base;
 ---
 <!doctype html>
 <html lang={Astro.locals.docsPage?.locale||"en"} data-theme="dark" data-has-sidebar data-has-toc={toc?true:undefined} data-docs-layout={Astro.locals.docsPage?.layout||"article"}>
@@ -22,14 +24,31 @@ const home=import.meta.env.BASE_URL;
 <title>{pageTitle} | {title}</title>
 <meta data-pagefind-meta="title[content]" content={pageTitle}/>
 {description&&<meta name="description" content={description}/>}
-<link rel="icon" href={home+"images/favicon.png"}/>
+<link rel="icon" href={base+"images/favicon.png"}/>
+<script define:vars={{ preferenceKey: 'documentation-language:' + base, variants: page?.variants?.map(({locale,href})=>({locale,href})) || [], usePreference: page?.locale === page?.defaultLocale }}>
+  try {
+    if (usePreference) {
+      const chosen = variants.find(variant => variant.locale === localStorage.getItem(preferenceKey));
+      if (chosen && chosen.href !== location.pathname) {
+        location.replace(chosen.href + location.search + location.hash);
+      }
+    }
+    document.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const choice = event.target instanceof Element && event.target.closest('[data-locale-choice]');
+      if (choice) {
+        try { localStorage.setItem(preferenceKey, choice.dataset.localeChoice); } catch {}
+      }
+    });
+  } catch {}
+</script>
 </head>
 <body>
 <script is:inline>
   try{if(localStorage.getItem("docs-project-rail")==="collapsed")document.documentElement.setAttribute("data-project-rail-collapsed","");}catch{}
 </script>
 <aside class="docs-project-rail print:hidden" aria-label="Project navigation">
-  <a class="docs-project-brand" href={home}><img src={home+'images/favicon.png'} width="24" height="24" alt=""/><span>{title}</span></a>
+  <a class="docs-project-brand" href={home}><img src={base+'images/favicon.png'} width="24" height="24" alt=""/><span>{title}</span></a>
   <nav aria-label="Project sections">
     <a href={home} class="docs-project-link" aria-current="page"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg><span>Documentation</span></a>
     {repository&&<a href={'https://github.com/'+repository} class="docs-project-link"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg><span>Source repository</span></a>}
@@ -43,7 +62,7 @@ const home=import.meta.env.BASE_URL;
 </header>
 <aside id="docs-sidebar" class="sidebar-pane"><Sidebar entries={entries} current={current}/></aside>
 <div class="main-frame">
-  <main id="main" data-pagefind-body><slot/></main>
+  <main id="main" data-pagefind-body={page?.locale === page?.contentLocale ? '' : undefined}><slot/></main>
   {toc&&<aside class="right-sidebar"><div class="right-sidebar-panel"><TableOfContents toc={toc}/></div></aside>}
 </div>
 <MobileTableOfContents toc={toc}/>

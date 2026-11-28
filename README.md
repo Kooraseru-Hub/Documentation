@@ -10,7 +10,7 @@ Install Node 24, then run:
 
 ```sh
 npm install
-DOCS_NAVIGATION=fixtures/corpus/navigation.json DOCS_LOCALES=en,de,es,fr,ja,ko,pt-BR DOCS_DIRECTORY=fixtures/corpus/docs DOCS_IMAGES=fixtures/corpus/images DOCS_THEME=fixtures/corpus/theme.css DOCS_ASSET_MANIFEST=fixtures/corpus/reference-sources/assets.json DOCS_BASE=/ DOCS_OUTPUT=build/site node package/build/renderer/build.cjs
+DOCS_NAVIGATION=fixtures/corpus/navigation.json DOCS_LOCALES=en,de-DE,es-ES,fr-FR,ja-JP,ko-KR,pt-BR DOCS_DIRECTORY=fixtures/corpus/docs DOCS_IMAGES=fixtures/corpus/images DOCS_THEME=fixtures/corpus/theme.css DOCS_ASSET_MANIFEST=fixtures/corpus/reference-sources/assets.json DOCS_BASE=/ DOCS_OUTPUT=build/site node package/build/renderer/build.cjs
 npx playwright install chromium
 ```
 
@@ -22,6 +22,6 @@ Visual reports include pixel, DOM and computed-style diagnostics supported by Te
 
 ## Localization and navigation
 
-Set `DOCS_LOCALES` to a comma-separated list of BCP 47 language codes (default: en), and optionally `DOCS_NAVIGATION` to a consumer-relative JSON file with a title and nested items. A navigation item can reference an authored page by translationKey or content ID, or provide an external URL. A navigation item can associate its search results with a key in the optional `searchIndex` JSON file through `searchCategory`. Grouping and disclosure labels are authored by the consumer. Unlisted pages remain discoverable. Astro i18n generates locale links; localized Markdown/MDX sources share a translationKey and live under their lowercase locale path. Navigation retains the locale where a matching translated route exists. Missing translations are marked unavailable, never presented as translated English. This does not generate translations; an optional build-time translation provider can be added separately.
+Set `DOCS_LOCALES` to a comma-separated list of BCP 47 language codes (default: en), and optionally `DOCS_NAVIGATION` to a consumer-relative JSON file with a title and nested items. A navigation item can reference an authored page by translationKey or content ID, or provide an external URL. A navigation item can associate its search results with a key in the optional `searchIndex` JSON file through `searchCategory`. Grouping and disclosure labels are authored by the consumer. Unlisted pages remain discoverable. Localized Markdown/MDX sources share a translationKey. Published links use lowercase configured locale tags such as `/ja-jp/`. An existing language-only source resolves to a configured regional locale when the match is unique. The language menu remembers explicit selections per site base path. Pages without a translation retain the selected locale in the URL and label the original-language article.
 
 The development corpus includes localized overview and category index variants. The captured class icon URLs come from independent Creator Hub evidence and remain fixture data; they are not a dependency of the generic renderer. The parity suite also captures hover, menu and scrolled signature states, rejecting blank images rather than approving them as baselines.

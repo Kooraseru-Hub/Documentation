@@ -1,14 +1,21 @@
 ---
 import DocumentationFeedback from './DocumentationFeedback.astro';
+import { locales } from '../data/locales.mjs';
 const language=Astro.locals.docsPage?.locale||'en';
 const variants=Astro.locals.docsPage?.variants||[{locale:language,href:Astro.url.pathname}];
-const order=(process.env.DOCS_LOCALES||'en').split(',').map(x=>x.trim()).filter(Boolean);
-const languageLabel=code=>{const name=new Intl.DisplayNames([code],{type:'language'}).of(code)||code;return name.charAt(0).toLocaleUpperCase(code)+name.slice(1);};
+const order=locales;
+const languageLabel=code=>{
+  const locale=new Intl.Locale(code);
+  const name=new Intl.DisplayNames([code],{type:'language'}).of(
+    ['pt','zh'].includes(locale.language)?code:locale.language
+  )||code;
+  return name.charAt(0).toLocaleUpperCase(code)+name.slice(1);
+};
 ---
 <div class="docs-outline-utilities" data-docs-language={language}>
   <details>
     <summary aria-label="Documentation language"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M9 3v2M5 8c2 4 4 6 8 8M13 5C12 11 8 15 3 17M13 21l4-10 4 10m-6-4h4"/></svg><span>{languageLabel(language)}</span></summary>
-    <div class="docs-language-options"><span class="docs-language-caption">Select language</span>{order.map(code=>{const variant=variants.find(v=>v.locale===code);return variant?<a lang={code} hreflang={code} href={variant.href} aria-current={code===language?'page':undefined}>{languageLabel(code)}</a>:<span class="docs-language-unavailable" lang={code} aria-disabled="true" title="Translation not yet published for this page">{languageLabel(code)}</span>;})}</div>
+    <div class="docs-language-options"><span class="docs-language-caption">Select language</span>{order.map(code=>{const variant=variants.find(v=>v.locale===code);return variant?<a data-locale-choice={code} lang={code} hreflang={code} href={variant.href} aria-current={code===language?'page':undefined}>{languageLabel(code)}</a>:<span class="docs-language-unavailable" lang={code} aria-disabled="true" title="Translation not yet published for this page">{languageLabel(code)}</span>;})}</div>
   </details>
   <DocumentationFeedback/>
 </div>

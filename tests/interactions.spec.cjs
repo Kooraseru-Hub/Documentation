@@ -152,11 +152,11 @@ test('local navigation and published locale links',async({page})=>{
  await expect(page).toHaveURL(/engine-datatypes\/$/);
  await expect(page.locator('html')).toHaveAttribute('data-project-rail-collapsed','');
  await page.locator('[data-docs-language] summary').click();
- await page.locator('[data-docs-language] a[hreflang="fr"]').click();
- await expect(page).toHaveURL(/fr\/engine-datatypes\/$/);
- await expect(page.locator('html')).toHaveAttribute('lang','fr');
+ await page.locator('[data-docs-language] a[hreflang="fr-FR"]').click();
+ await expect(page).toHaveURL(/fr-fr\/engine-datatypes\/$/);
+ await expect(page.locator('html')).toHaveAttribute('lang','fr-FR');
  await page.getByRole('navigation',{name:'Reference categories'}).getByText('Énumérations (518)',{exact:true}).click();
- await expect(page).toHaveURL(/fr\/engine-enums\/$/);
+ await expect(page).toHaveURL(/fr-fr\/engine-enums\/$/);
 });
 
 test('mobile header search opens a separate dialog and returns focus', async ({ page }) => {
@@ -208,4 +208,44 @@ test('mobile site search queries article text and follows a result', async ({ pa
  await query.fill('anchored');
  await link.click();
  await expect(page).toHaveURL(candidateBase + '/base-part/');
+});
+
+test('regional language selection survives reopening and untranslated pages', async ({ browser }) => {
+ test.skip(reference, 'Candidate language preference');
+ const first = await browser.newContext();
+ let saved;
+ try {
+  const page = await first.newPage();
+  await page.goto(candidateBase + '/user-input-service/');
+  await page.locator('summary[aria-label="Documentation language"]').click();
+  const japanese = page.locator('a[hreflang="ja-JP"]');
+  await expect(japanese).toHaveAttribute('href', '/ja-jp/user-input-service/');
+  await japanese.click();
+  await expect(page).toHaveURL(candidateBase + '/ja-jp/user-input-service/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja-JP');
+  await expect(page.getByRole('note')).toHaveText('This page is currently available in English.');
+  await expect(page.locator('.docs-article')).toHaveAttribute('lang', 'en');
+  saved = await first.storageState();
+ } finally {
+  await first.close();
+ }
+
+ const restored = await browser.newContext({ storageState: saved });
+ try {
+  const returning = await restored.newPage();
+  await returning.goto(candidateBase + '/user-input-service/?test=return#_top');
+  await expect(returning).toHaveURL(candidateBase + '/ja-jp/user-input-service/?test=return#_top');
+  await returning.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Documentation' }).click();
+  await expect(returning).toHaveURL(candidateBase + '/ja-jp/');
+  await expect(returning.locator('.docs-article')).not.toHaveAttribute('lang', 'en');
+  await returning.locator('summary[aria-label="Documentation language"]').click();
+  await returning.locator('a[hreflang="en"]').click();
+  await expect(returning).toHaveURL(candidateBase + '/');
+  await returning.goto(candidateBase + '/user-input-service/');
+  await expect(returning).toHaveURL(candidateBase + '/user-input-service/');
+  await returning.goto(candidateBase + '/ja/');
+  await expect(returning).toHaveURL(candidateBase + '/ja-jp/');
+ } finally {
+  await restored.close();
+ }
 });

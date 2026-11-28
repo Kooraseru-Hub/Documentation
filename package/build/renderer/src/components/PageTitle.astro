@@ -3,11 +3,11 @@ import DocumentationUtilities from './DocumentationUtilities.astro';
 import EditLink from './EditLink.astro';
 const {title}=Astro.props;
 const titleParts=title.split(/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/);
-const home=import.meta.env.BASE_URL;
+const page=Astro.locals.docsPage;
 ---
 <div class="titleRow">
   <div class="titleContainer">
-    <span class="MuiTypography-root Typography-h1-Typography-root-title MuiTypography-inherit" id="_top" role="heading" aria-level="1">{titleParts.map((part,index)=><>{index>0&&<wbr/>}{part}</>)}</span>
+    <span class="MuiTypography-root Typography-h1-Typography-root-title MuiTypography-inherit" id="_top" lang={page?.contentLocale} role="heading" aria-level="1">{titleParts.map((part,index)=><>{index>0&&<wbr/>}{part}</>)}</span>
   </div>
   <div class="docs-title-actions"><DocumentationUtilities/><EditLink/></div>
 </div>
