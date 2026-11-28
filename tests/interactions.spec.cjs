@@ -262,6 +262,8 @@ test('code sample keeps its scroll position after expanding and collapsing', asy
  const pre = member.locator('pre');
  const toggle = member.getByRole('button', { name: /^(Expand|Collapse) code block$/ });
  await expect(toggle).toHaveAccessibleName('Expand code block');
+ await toggle.scrollIntoViewIfNeeded();
+ await page.evaluate(() => document.fonts.ready);
  const block = await pre.boundingBox();
  const initialHeight = block.height;
  expect(initialHeight).toBe(400);
