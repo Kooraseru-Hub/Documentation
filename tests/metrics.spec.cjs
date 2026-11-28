@@ -1,0 +1,44 @@
+const {test,expect}=require('@playwright/test');
+const fs=require('node:fs');
+const {sources,candidates}=require('../fixtures/references.json');
+const properties=['fontFamily','fontSize','fontWeight','lineHeight','color','backgroundColor','paddingTop','paddingRight','paddingBottom','paddingLeft','marginTop','marginBottom','borderTopWidth','borderRadius','display','gap','overflowX','overflowY'];
+test('measure article, headings and API components independently',async({page},info)=>{
+ const measurements={};
+ for(const side of ['reference','candidate']){
+  const reference=side==='reference';
+  const source=sources.find(x=>x.id==='base-part');
+  const candidate=candidates.find(x=>x.id===source.id);
+  const url=reference?source.url:new URL(candidate.route,'http://127.0.0.1:4173').href;
+  measurements[side]={};
+  for(const [width,height] of [[1440,900],[1920,982],[390,844]]){
+   await page.setViewportSize({width,height});
+   expect((await page.goto(url,{waitUntil:'load',timeout:60000}))?.ok()).toBeTruthy();
+   await page.evaluate(()=>document.fonts.ready);
+   const heading=reference?'#Anchored':'[data-api-member="anchored"] [data-member-heading]';
+   await expect(page.locator(heading)).toBeAttached();
+   const result=await page.evaluate(({reference,properties,heading})=>{
+    const member=reference?'div:has(> div[class*="-titleSection"] #Anchored)':'[data-api-member="anchored"]';
+    const selectors={main:'main#main',title:reference?'main [class*="-titleRow"] [class*="Typography-h1"]':'#_top',heading,member,signature:member+' [class*="signatureContainer"]',table:'main table',code:member+' pre'};
+    return Object.fromEntries(Object.entries(selectors).map(([key,selector])=>{
+     const element=document.querySelector(selector);
+     if(!element)return [key,null];
+     const style=getComputedStyle(element),rect=element.getBoundingClientRect();
+     return [key,{tag:element.localName,rect:Object.fromEntries(['x','y','width','height'].map(k=>[k,Math.round(rect[k]*100)/100])),style:Object.fromEntries(properties.map(k=>[k,style[k]]))}];
+    }));
+   },{reference,properties,heading});
+   measurements[side][width]=result;
+  }
+ }
+ fs.writeFileSync(info.outputPath('measurements.json'),JSON.stringify(measurements,null,2));
+ for(const width of [1440,1920,390]){
+  const reference=measurements.reference[width],candidate=measurements.candidate[width];
+  const differences={};
+  for(const [key,expected] of Object.entries(reference)){
+   const actual=candidate[key];
+   if(!expected||!actual){differences[key]={reference:expected,candidate:actual};continue;}
+   differences[key]={rect:[expected.rect,actual.rect],style:Object.fromEntries(properties.filter(p=>expected.style[p]!==actual.style[p]).map(p=>[p,[expected.style[p],actual.style[p]]]))};
+  }
+  console.log('Measured parity '+width+': '+JSON.stringify(differences));
+  for(const p of ['fontSize','fontWeight','lineHeight'])expect.soft(candidate.heading?.style[p],width+' heading '+p).toEqual(reference.heading?.style[p]);
+ }
+});

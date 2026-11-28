@@ -346,3 +346,21 @@ test('collapsed project rail exposes the navigation tooltip', async ({ page }) =
   await expect(link).toBeFocused();
  }
 });
+
+test('code samples inside initially hidden API members receive overflow controls', async ({ page }) => {
+ test.skip(reference, 'Candidate deferred layout regression');
+ await page.setViewportSize({ width: 1920, height: 982 });
+ await page.goto(candidateBase + '/base-part/');
+ const member = page.locator('[data-api-member="backparama"]');
+ const details = member.getByRole('button', {name:'Show details'});
+ const sample = member.locator('.expressive-code').first();
+ const toggle = sample.getByRole('button', {name:'Expand code block'});
+ await expect(sample).toBeHidden();
+ await details.click();
+ await expect(toggle).toBeVisible();
+ const pre = sample.locator('pre');
+ await expect.poll(async () => (await pre.boundingBox()).height).toBe(400);
+ await toggle.click();
+ await expect(sample.getByRole('button', {name:'Collapse code block'})).toBeVisible();
+ await expect.poll(async () => (await pre.boundingBox()).height).toBeGreaterThan(400);
+});

@@ -13,16 +13,13 @@
     }
     if (!lines.length) continue;
     sample.setAttribute('data-collapsed', '');
-    if (pre.scrollHeight <= pre.clientHeight) {
-      sample.removeAttribute('data-collapsed');
-      continue;
-    }
 
     if (!pre.id) pre.id = 'docs-code-sample-' + ++sampleId;
     let scrollTop = 0;
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'docs-code-toggle';
+    toggle.hidden = true;
     const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     icon.setAttribute('viewBox', '0 0 16 16');
     icon.setAttribute('aria-hidden', 'true');
@@ -30,7 +27,7 @@
     icon.append(chevrons);
     toggle.append(icon);
     const setToggleLabel = (expanded: boolean) => {
-      chevrons.setAttribute('d', expanded ? 'M4.94 2.94l.94-.94L8 4.113 10.12 2l.94.94L8 6 4.94 2.94ZM4.94 13.06l.94.94L8 11.887 10.12 14l.94-.94L8 10l-3.06 3.06Z' : 'M8 3.887 10.113 6l.94-.94L8 2 4.94 5.06l.94.94L8 3.887ZM8 12.113 5.887 10l-.94.94L8 14l3.06-3.06-.94-.94L8 12.113Z');
+      chevrons.setAttribute('d', expanded ? 'M4.94 3.94l.94-.94L8 5.113 10.12 3l.94.94L8 7 4.94 3.94ZM4.94 12.06l.94.94L8 10.887 10.12 13l.94-.94L8 9l-3.06 3.06Z' : 'M8 3.887 10.113 6l.94-.94L8 2 4.94 5.06l.94.94L8 3.887ZM8 12.113 5.887 10l-.94.94L8 14l3.06-3.06-.94-.94L8 12.113Z');
       const label = expanded ? 'Collapse code block' : 'Expand code block';
       toggle.setAttribute('aria-label', label);
       toggle.setAttribute('aria-expanded', String(expanded));
@@ -38,6 +35,20 @@
     setToggleLabel(false);
     toggle.setAttribute('aria-controls', pre.id);
     sample.append(toggle);
+    // Hidden disclosures have zero layout dimensions. Defer measuring until
+    // the sample participates in layout, and recheck after font/layout changes.
+    const refresh = () => {
+      if (!pre.clientHeight || toggle.getAttribute('aria-expanded') === 'true') return;
+      sample.setAttribute('data-collapsed', '');
+      const overflows = pre.scrollHeight > pre.clientHeight;
+      toggle.hidden = !overflows;
+      if (!overflows) sample.removeAttribute('data-collapsed');
+    };
+    const observer = new ResizeObserver(refresh);
+    observer.observe(pre);
+    const code = pre.querySelector('code');
+    if (code) observer.observe(code);
+    refresh();
     toggle.addEventListener('click', () => {
       const wasCollapsed = sample.hasAttribute('data-collapsed');
       if (wasCollapsed) scrollTop = pre.scrollTop;

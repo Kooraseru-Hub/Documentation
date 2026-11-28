@@ -140,6 +140,7 @@ a.api-type { cursor:pointer; }
   width: 16px;
   height: 16px;
   margin: 4px;
+  transform: translateX(1px);
   mask-size: contain;
 }
 .docs-article .expressive-code .copy {
@@ -199,6 +200,7 @@ a.api-type { cursor:pointer; }
   height: 16px;
   fill: currentColor;
   stroke: none;
+  transform: translateX(1px);
 }
 
 .docs-article .expressive-code:has(> .docs-code-toggle) { position: relative; }
