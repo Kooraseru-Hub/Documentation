@@ -11,3 +11,5 @@ visual-report/
 .testivai/temp/
 test-results/
 playwright-report/
+
+parity-evidence/

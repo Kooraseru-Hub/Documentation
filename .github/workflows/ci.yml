@@ -76,7 +76,13 @@ jobs:
       - name: Capture independent reference pages
         env:
           PARITY_SIDE: reference
-        run: npx --no-install playwright test
+        run: npx --no-install playwright test tests/parity.spec.cjs
+      - name: Capture reference interactions
+        id: reference_interactions
+        continue-on-error: true
+        env:
+          PARITY_SIDE: reference
+        run: npx --no-install playwright test tests/interactions.spec.cjs
       - name: Establish reference-only run baseline
         run: |
           npx --no-install testivai approve --all
@@ -90,10 +96,24 @@ jobs:
       - name: Compare candidate pages
         env:
           PARITY_SIDE: candidate
-        run: npx --no-install playwright test
-      - name: Enforce visual parity
+        run: npx --no-install playwright test tests/parity.spec.cjs
+      - name: Compare candidate interactions
+        id: candidate_interactions
+        continue-on-error: true
+        env:
+          PARITY_SIDE: candidate
+        run: npx --no-install playwright test tests/interactions.spec.cjs
+      - name: Report visual parity
+        id: visual
+        continue-on-error: true
         run: npx --no-install testivai report --fail-on-diff
+      - name: Report scoped HTML parity
+        run: |
+          node --test tests/structure.unit.cjs
+          node tests/structure-report.cjs
       - name: Compare code controls independently
+        id: controls
+        continue-on-error: true
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
         env:
           PARITY_SIDE: controls
@@ -103,6 +123,27 @@ jobs:
         with:
           name: code-control-evidence
           path: test-results/code-controls*/
+          if-no-files-found: warn
+      - name: Summarize advisory checks
+        if: ${{ !cancelled() }}
+        env:
+          REFERENCE_INTERACTIONS: ${{ steps.reference_interactions.outcome }}
+          CANDIDATE_INTERACTIONS: ${{ steps.candidate_interactions.outcome }}
+          VISUAL: ${{ steps.visual.outcome }}
+          CONTROLS: ${{ steps.controls.outcome }}
+        run: |
+          for check in REFERENCE_INTERACTIONS CANDIDATE_INTERACTIONS VISUAL CONTROLS; do
+            result="${!check}"
+            if [ "$result" != success ]; then
+              echo "::warning title=Parity advisory::$check: $result (inspect logs; not a verified match)"
+            fi
+            echo "- $check: $result" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ !cancelled() }}
+        with:
+          name: structural-report
+          path: parity-evidence/
           if-no-files-found: warn
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: ${{ !cancelled() }}

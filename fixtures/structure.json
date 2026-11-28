@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "ignoreTags": [
+    "script",
+    "style",
+    "noscript",
+    "template",
+    "astro-island",
+    "astro-slot"
+  ],
+  "attributes": [
+    "role",
+    "type",
+    "aria-expanded",
+    "aria-hidden",
+    "aria-selected",
+    "aria-current",
+    "aria-haspopup",
+    "disabled",
+    "hidden",
+    "open",
+    "scope",
+    "colspan",
+    "rowspan",
+    "tabindex",
+    "href",
+    "src",
+    "id",
+    "aria-controls",
+    "aria-labelledby",
+    "aria-describedby"
+  ],
+  "scopes": [
+    {
+      "id": "main",
+      "reference": "main#main",
+      "candidate": "main#main",
+      "depth": 4,
+      "required": true
+    },
+    {
+      "id": "api-member",
+      "reference": "div:has(> div[class*=\"-titleSection\"])",
+      "candidate": "[data-api-member]",
+      "depth": 6
+    },
+    {
+      "id": "signature",
+      "reference": "[class*=\"-signatureContainer\"]",
+      "candidate": ".Typography-body1-Typography-root-signatureContainer",
+      "depth": 7
+    },
+    {
+      "id": "table",
+      "reference": "main#main table",
+      "candidate": "main#main table",
+      "depth": 6
+    },
+    {
+      "id": "code",
+      "reference": "main#main pre",
+      "candidate": "main#main pre",
+      "depth": 4
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const {capture}=require('./capture.cjs');
+const {captureStructure}=require('./structure.cjs');
 const {sources,candidates}=require('../fixtures/references.json');
 const side=process.env.PARITY_SIDE;
 if(!['reference','candidate'].includes(side))throw Error('Set PARITY_SIDE explicitly');
@@ -16,6 +17,7 @@ for(const source of sources){
    await expect(page.locator(side==='reference'?'main#main':'main')).toBeVisible({timeout:30000});
    await page.evaluate(()=>document.fonts.ready);
    await capture(page,info,source.id+'-'+device);
+   await captureStructure(page,side,source.id+'-'+device);
   });
  }
 }
