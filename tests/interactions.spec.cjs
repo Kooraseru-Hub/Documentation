@@ -5,6 +5,7 @@ const side=process.env.PARITY_SIDE;
 const reference=side==='reference';
 const candidateBase='http://127.0.0.1:4173';
 const scenarios=[
+ {id:'engine-reference',state:'search-focus',action:'focus',reference:'input[placeholder="Search reference"]',candidate:'#docs-sidebar input[placeholder="Search reference"]'},
  {id:'engine-reference',state:'category-hover',action:'hover',reference:'main :is(a,button,[role=tab])',candidate:'main nav[aria-label="Reference categories"] a',text:'Data types (49)'},
  {id:'engine-reference',state:'language-menu',action:'click',reference:'button, [role="button"], summary',candidate:'[data-docs-language] summary',text:'English'},
  {id:'engine-classes',state:'class-link-hover',action:'hover',reference:'main a',candidate:'.docs-index-group a',text:'Accessory'},
@@ -27,8 +28,9 @@ for(const scenario of scenarios){
   target=target.filter({visible:true}).first();
   await expect(target).toBeVisible({timeout:15000});
   if(scenario.action==='hover')await target.hover();
-  else if(scenario.action==='click')await target.click();
+  else if(scenario.action==='click'||scenario.action==='focus')await target.click();
   else await target.scrollIntoViewIfNeeded();
+  if(scenario.state==='search-focus')await expect(target).toBeFocused();
   if(scenario.state==='language-menu'){
    if(reference)await expect(page.getByText('Deutsch',{exact:true}).filter({visible:true}).first()).toBeVisible();
    else await expect(page.locator('[data-docs-language] details')).toHaveAttribute('open','');
@@ -42,8 +44,17 @@ test('local navigation and published locale links',async({page})=>{
  await page.goto(candidateBase+'/');
  await expect(page.locator('#docs-sidebar .docs-search')).toBeVisible();
  await expect(page.locator('.docs-header .docs-search')).toHaveCount(0);
+ const search=page.getByRole('searchbox',{name:'Search reference'});
+ await search.fill('BasePart');
+ await expect(page.locator('#docs-reference-results').getByRole('link',{name:'BasePart',exact:false}).first()).toBeVisible();
+ await expect(page.locator('#docs-sidebar dialog')).toHaveCount(0);
+ await search.press('Escape');
+ await expect(page.locator('#docs-sidebar nav')).toBeVisible();
+ await page.locator('.docs-project-toggle').click();
+ await expect(page.locator('html')).toHaveAttribute('data-project-rail-collapsed','');
  await page.getByRole('navigation',{name:'Reference categories'}).getByText('Data types (49)',{exact:true}).click();
  await expect(page).toHaveURL(/engine-datatypes\/$/);
+ await expect(page.locator('html')).toHaveAttribute('data-project-rail-collapsed','');
  await page.locator('[data-docs-language] summary').click();
  await page.locator('[data-docs-language] a[hreflang="fr"]').click();
  await expect(page).toHaveURL(/fr\/engine-datatypes\/$/);

@@ -76,5 +76,6 @@
         }
       ]
     }
-  ]
+  ],
+  "searchIndex": "fixtures/corpus/docs/reference-index.json"
 }

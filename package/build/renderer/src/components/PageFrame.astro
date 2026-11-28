@@ -23,6 +23,9 @@ const home=import.meta.env.BASE_URL;
 <link rel="icon" href={home+"images/favicon.png"}/>
 </head>
 <body>
+<script is:inline>
+  try{if(localStorage.getItem("docs-project-rail")==="collapsed")document.documentElement.setAttribute("data-project-rail-collapsed","");}catch{}
+</script>
 <aside class="docs-project-rail print:hidden" aria-label="Project navigation">
   <a class="docs-project-brand" href={home}><img src={home+'images/favicon.png'} width="24" height="24" alt=""/><span>{title}</span></a>
   <nav aria-label="Project sections">
@@ -48,10 +51,12 @@ const home=import.meta.env.BASE_URL;
   menu?.addEventListener('click',()=>{const open=document.documentElement.toggleAttribute('data-menu-open');menu.setAttribute('aria-expanded',String(open));});
   addEventListener('keydown',event=>{if(event.key==='Escape'){document.documentElement.removeAttribute('data-menu-open');menu?.setAttribute('aria-expanded','false');}});
   const button=document.querySelector<HTMLButtonElement>('.docs-project-toggle');
-  if(button)button.addEventListener('click',()=>{
-    const hidden=document.documentElement.toggleAttribute('data-project-rail-collapsed');
+  function syncRail(hidden:boolean){
+    if(!button)return;
     button.setAttribute('aria-expanded',String(!hidden));
     button.setAttribute('aria-label',hidden?'Show project sidebar':'Hide project sidebar');
     const label=button.querySelector('span');if(label)label.textContent=hidden?'Show sidebar':'Hide sidebar';
-  });
+  }
+  syncRail(document.documentElement.hasAttribute('data-project-rail-collapsed'));
+  button?.addEventListener('click',()=>{const hidden=document.documentElement.toggleAttribute('data-project-rail-collapsed');syncRail(hidden);try{localStorage.setItem('docs-project-rail',hidden?'collapsed':'expanded');}catch{}});
 </script>

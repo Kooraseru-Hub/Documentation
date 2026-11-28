@@ -1,36 +1,64 @@
 ---
-const base=import.meta.env.BASE_URL;
+const {items=[]}=Astro.props;
 ---
-<div class="docs-search" data-base={base}>
-  <button class="docs-search-open" type="button" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="6" stroke-width="2"/><path d="m15 15 5 5"/></svg>Search reference</button>
-  <dialog aria-label="Search documentation"><form method="dialog"><button type="submit" aria-label="Close search">×</button></form><input type="search" aria-label="Search documentation" placeholder="Search documentation"/><p role="status"></p><ul></ul></dialog>
+<div class="docs-search">
+  <div class="docs-search-field">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
+    <input type="search" aria-label="Search reference" placeholder="Search reference" title="Search reference" autocomplete="off" aria-controls="docs-reference-results"/>
+  </div>
+  <div id="docs-reference-results" hidden>
+    <p role="status"></p>
+    <ul aria-label="Search results"></ul>
+  </div>
+  <script type="application/json" data-search-index set:html={JSON.stringify(items).replace(/</g,'\\u003c')}/>
 </div>
 <script>
 const wrapper=document.querySelector<HTMLElement>('.docs-search');
 if(wrapper){
-  const dialog=wrapper.querySelector('dialog')!,input=wrapper.querySelector('input')!,status=wrapper.querySelector('p')!,list=wrapper.querySelector('ul')!;
-  const base=wrapper.dataset.base||'/';
-  const open=()=>{if(!dialog.open)dialog.showModal();input.focus();};
-  wrapper.querySelector('button')?.addEventListener('click',open);
-  addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();}});
-  let sequence=0;
-  input.addEventListener('input',async()=>{
-    const query=input.value.trim(),request=++sequence;list.replaceChildren();if(!query){status.textContent='';return;}
-    status.textContent='Searching…';
-    try{
-      const index=await import(/* @vite-ignore */ base+'pagefind/pagefind.js');
-      const search=await index.search(query);
-      const results=await Promise.all(search.results.slice(0,15).map((r:any)=>r.data()));
-      if(request!==sequence)return;
-      status.textContent=results.length?'':'No results';
-      for(const result of results){
-        const li=document.createElement('li'),a=document.createElement('a');
-        const url=new URL(result.url,location.origin);
-        if(url.origin!==location.origin)continue;
-        a.href=url.pathname.startsWith(base)?url.pathname+url.hash:base+url.pathname.replace(/^\//,'')+url.hash;
-        a.textContent=result.meta.title||result.url;li.append(a);list.append(li);
-      }
-    }catch{if(request===sequence)status.textContent='Search index unavailable.';}
+ const input=wrapper.querySelector<HTMLInputElement>('input')!;
+ const results=wrapper.querySelector<HTMLElement>('#docs-reference-results')!;
+ const status=results.querySelector('p')!,list=results.querySelector('ul')!;
+ const navigation=wrapper.parentElement?.querySelector<HTMLElement>('nav[aria-label="Documentation pages"]');
+ const entries=JSON.parse(wrapper.querySelector('[data-search-index]')?.textContent||'[]') as {name:string,href:string,category?:string}[];
+ const update=()=>{
+  const query=input.value.trim().toLocaleLowerCase();
+  results.hidden=!query;if(navigation)navigation.hidden=Boolean(query);
+  list.replaceChildren();status.textContent='';
+  if(!query)return;
+  const matches=entries.filter(item=>item.name.toLocaleLowerCase().includes(query)).sort((a,b)=>{
+   const rank=(name:string)=>name.toLocaleLowerCase()===query?0:name.toLocaleLowerCase().startsWith(query)?1:2;
+   return rank(a.name)-rank(b.name)||a.name.localeCompare(b.name);
   });
+  status.textContent=matches.length?matches.length+' results':'No results';
+  for(const item of matches.slice(0,100)){
+   const li=document.createElement('li'),a=document.createElement('a');
+   const url=new URL(item.href,location.href);
+   if(!['http:','https:'].includes(url.protocol))continue;
+   a.href=url.href;a.textContent=item.name;
+   if(item.category){const category=document.createElement('span');category.className='docs-search-category';category.textContent=item.category;a.append(category);}
+   li.append(a);list.append(li);
+  }
+  if(matches.length>100)status.textContent='Showing 100 of '+matches.length+' results';
+ };
+ input.addEventListener('input',update);
+ input.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&input.value){event.preventDefault();event.stopPropagation();input.value='';update();}
+  else if(event.key==='ArrowDown'){event.preventDefault();list.querySelector('a')?.focus();}
+  else if(event.key==='Enter'){list.querySelector('a')?.click();}
+ });
+ list.addEventListener('keydown',event=>{
+  const link=(event.target as HTMLElement).closest('a');if(!link)return;
+  const links=[...list.querySelectorAll('a')],i=links.indexOf(link);
+  if(event.key==='ArrowDown'){event.preventDefault();links[i+1]?.focus();}
+  if(event.key==='ArrowUp'){event.preventDefault();if(i>0)links[i-1].focus();else input.focus();}
+  if(event.key==='Escape'){event.preventDefault();input.value='';update();input.focus();}
+ });
+ addEventListener('keydown',event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
+   event.preventDefault();
+   if(!wrapper.getClientRects().length){document.documentElement.setAttribute('data-menu-open','');document.querySelector('.docs-menu-toggle')?.setAttribute('aria-expanded','true');}
+   input.focus();
+  }
+ });
 }
 </script>
