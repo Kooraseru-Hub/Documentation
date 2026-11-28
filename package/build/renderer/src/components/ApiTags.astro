@@ -1,5 +1,15 @@
 ---
 interface Props {labels:string[]}
 const {labels}=Astro.props;
+const explanations: Record<string,string> = {
+ 'Read Parallel': 'This property is read-only and is safe to read in unsynchronized threads. Attempting to write to it causes an error.',
+ 'Write Parallel': 'This member can be accessed in parallel.',
+ 'Local Safe': 'This member is safe to access in its local execution context.',
+ 'Deprecated': 'This member is deprecated and should not be used in new code.',
+ 'Not Creatable': 'This class cannot be created with Instance.new().',
+ 'Not Browsable': 'This class is not shown in the object browser.',
+ 'Read Only': 'This property cannot be written.',
+ 'Not Replicated': 'This member does not replicate across the client-server boundary.'
+};
 ---
-<div class="tags" style="margin-top:0">{labels.map(label=><span class="tagWrapper engine" aria-label={label} data-tooltip={label}><div class="Label-root-tagLabel">{label}</div></span>)}</div>
+<div class="tags" style="margin-top:0">{labels.map(label=><span class="tagWrapper engine" aria-label={label} data-tooltip={explanations[label]} tabindex={explanations[label]?0:undefined}><div class="Label-root-tagLabel">{label}</div></span>)}</div>

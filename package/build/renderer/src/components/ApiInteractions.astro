@@ -112,6 +112,11 @@
     active?.removeAttribute('aria-describedby');
     active=el;
     el.setAttribute('aria-describedby',card.id);
+    card.classList.toggle('api-tag-tooltip',Boolean(el.dataset.tooltip));
+    if(el.dataset.tooltip){
+      card.textContent=el.dataset.tooltip;
+      card.hidden=false;position();return;
+    }
     const title=document.createElement('strong'); title.textContent=el.dataset.apiType||'';
     const category=document.createElement('div'); category.className='api-type-category'; category.textContent=el.dataset.category||'';
     const desc=document.createElement('div'); desc.textContent=el.dataset.description||'';
@@ -125,6 +130,12 @@
     el.addEventListener('focus',()=>show(el));
     el.addEventListener('blur',delayHide);
     if(el instanceof HTMLButtonElement)el.addEventListener('click',()=>show(el));
+  }
+  for(const el of document.querySelectorAll<HTMLElement>('.tagWrapper[data-tooltip]')){
+    el.addEventListener('pointerenter',()=>{clearTimeout(timeout);timeout=setTimeout(()=>show(el),100);});
+    el.addEventListener('pointerleave',delayHide);
+    el.addEventListener('focus',()=>show(el));
+    el.addEventListener('blur',delayHide);
   }
   // The narrow summary is a name-only list, not a horizontally compressed
   // signature. Detach the desktop fragments without recreating their listeners.

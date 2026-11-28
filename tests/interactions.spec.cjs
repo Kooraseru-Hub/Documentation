@@ -471,3 +471,11 @@ test('guide navigation uses the experience hierarchy rather than engine classes'
  await expect(rail.getByRole('link',{name:'Bindable',exact:true})).toBeVisible();
  await expect(rail.getByRole('link',{name:'Remote',exact:true})).toBeVisible();
 });
+
+test('thread safety metadata has a hover and keyboard explanation',async({page})=>{
+ test.skip(reference,'Candidate metadata tooltip regression');
+ await page.setViewportSize({width:1920,height:982});await page.goto(candidateBase+'/base-part/');
+ const tag=page.locator('[data-api-member="anchored"] .tagWrapper').filter({hasText:'Read Parallel'});
+ await tag.hover();const tip=page.getByRole('tooltip').filter({hasText:'unsynchronized threads'});
+ await expect(tip).toBeVisible();await page.keyboard.press('Escape');await expect(tip).toBeHidden();await tag.focus();await expect(tip).toBeVisible();
+});

@@ -450,3 +450,5 @@ main > .api-intro + .docs-article.root{margin-top:0;}
 .api-intro .api-class-status{padding:0;}
 .api-intro .tags{gap:4px 8px;}
 .api-intro .Label-root-tagLabel{font:400 14px/20px var(--sl-font);}
+
+.api-type-card.api-tag-tooltip {width:min(300px,calc(100vw - 16px));padding:16px;background:#d5d7dd;color:#18191c;border-radius:4px;font:400 14px/1.4 var(--sl-font);box-shadow:none;--docs-tooltip-bg:#d5d7dd;}
