@@ -397,9 +397,9 @@ test('inherited members mount, retain their links, and unmount after collapse',a
  await expect(panel).toHaveCount(0);
 });
 
-test('inheritance row pins during scroll without obscuring the initial title', async({page})=>{
- test.skip(reference,'Candidate title visibility regression');
- for(const [width,height] of [[1920,982],[390,844]]){
+test('inheritance row scrolls away with the article without obscuring the title', async({page})=>{
+ test.skip(reference,'Intentional non-sticky inheritance navigation');
+ for(const [width,height] of [[1920,982],[1440,900],[390,844]]){
   await page.setViewportSize({width,height});
   await page.goto(candidateBase+'/base-part/');
   const title=page.locator('#_top');
@@ -410,10 +410,14 @@ test('inheritance row pins during scroll without obscuring the initial title', a
    return el===hit||el.contains(hit);
   });
   await expect.poll(visibleTitle).toBe(true);
+  const initial=await bar.boundingBox();
+  expect(initial.y).toBeGreaterThanOrEqual(64);
   await frame.evaluate(el=>el.scrollTop=1600);
-  await expect.poll(async()=>Math.round((await bar.boundingBox()).y)).toBe(72);
+  await expect.poll(async()=>Math.round((await bar.boundingBox()).y)).toBeLessThan(-1000);
+  await expect.poll(()=>bar.evaluate(el=>getComputedStyle(el).transform)).toBe('none');
   await frame.evaluate(el=>el.scrollTop=0);
   await expect.poll(visibleTitle).toBe(true);
+  await expect.poll(async()=>Math.round((await bar.boundingBox()).y)).toBe(Math.round(initial.y));
  }
 });
 

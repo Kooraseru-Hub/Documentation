@@ -43,9 +43,6 @@ const page=Astro.locals.docsPage;
   const mobile = matchMedia('(max-width: 599px)');
   const sticky = document.querySelector<HTMLElement>('.docs-api-sticky-bar');
   if (sticky) {
-    const content = sticky.querySelector<HTMLElement>('.docs-api-sticky-content');
-    const frame = document.querySelector<HTMLElement>('.main-frame');
-    const header = document.querySelector<HTMLElement>('.docs-header');
     const list = sticky.querySelector<HTMLOListElement>('.docs-api-breadcrumb ol');
     const pageCrumb = list?.querySelector<HTMLElement>('[data-api-breadcrumb-page]');
     const groupSeparator = document.createElement('li');
@@ -80,30 +77,7 @@ const page=Astro.locals.docsPage;
         pageCrumb.setAttribute('aria-current','page');
       }
     });
-    if (content && frame && header) {
-      let scheduled = false;
-      const sync = () => {
-        scheduled = false;
-        const pinnedTop = header.getBoundingClientRect().bottom + 8;
-        const naturalTop = sticky.getBoundingClientRect().top + parseFloat(getComputedStyle(sticky).paddingTop);
-        const shift = Math.max(0, pinnedTop - naturalTop);
-        // Keep the original layout box in flow and pin only the visible row.
-        // Native sticky boxes in a nested scroller can be displaced by CDP's
-        // full-page capture. A scroll-derived translation preserves both layouts.
-        content.style.transform = shift ? 'translateY('+shift+'px)' : '';
-        document.documentElement.style.setProperty('--docs-reference-anchor-offset', Math.ceil(pinnedTop + content.offsetHeight + 8) + 'px');
-      };
-      const schedule = () => { if (!scheduled) { scheduled=true; requestAnimationFrame(sync); } };
-      frame.addEventListener('scroll',schedule,{passive:true});
-      new ResizeObserver(schedule).observe(sticky);
-      window.addEventListener('resize',schedule);
-      sync();
-      window.addEventListener('load', () => {
-        sync();
-        const target = document.querySelector<HTMLElement>(':target');
-        if (target && target.getBoundingClientRect().top < content.getBoundingClientRect().bottom && target.id !== '_top') target.scrollIntoView({block:'start'});
-      }, {once:true});
-    }
+
   }
   const actions = document.querySelector<HTMLElement>('main > .titleRow > .docs-title-actions');
   const titleRow = actions?.parentElement;

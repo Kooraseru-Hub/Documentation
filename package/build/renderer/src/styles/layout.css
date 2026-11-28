@@ -143,7 +143,7 @@ main>.titleRow{justify-content:space-between;align-items:center;gap:12px;flex-wr
   html:not([data-docs-layout=index]) .right-sidebar{flex:0 1 313px;}
 }
 main{font-size:14px;line-height:1.4;color:var(--docs-title);}
-.docs-api-sticky-bar{position:sticky;top:var(--sl-nav-height);z-index:20;background:var(--docs-surface);margin:-16px 0 0;padding:8px 0 32px;min-height:64px;align-items:flex-start;}
+.docs-api-sticky-bar{position:relative;z-index:20;background:transparent;margin:-16px 0 0;padding:8px 0 32px;min-height:64px;align-items:flex-start;}
 .docs-api-breadcrumb{line-height:24px;gap:0 8px;}
 @media(min-width:600px) and (max-width:1759px){.docs-api-sticky-bar{min-height:68px;}}
 @media(max-width:599px){.docs-api-sticky-bar{margin:-8px 0 -8px;padding:8px 52px 36px 0;min-height:68px;}}
@@ -153,7 +153,8 @@ main{font-size:14px;line-height:1.4;color:var(--docs-title);}
 @media(max-width:599px){html:not([data-docs-layout=reference]) main>.titleRow{gap:0;}html:not([data-docs-layout=reference]) .docs-article{margin-top:24px;}}
 
 /* The reference outline is anchored to the inheritance bar, not the viewport. */
-html[data-docs-layout="reference"] .main-frame{scroll-padding-top:var(--docs-reference-anchor-offset,var(--docs-anchor-offset));}
+html[data-docs-layout="reference"] .main-frame{scroll-padding-top:calc(var(--sl-nav-height) + 16px);}
+@media(max-width:599px){html[data-docs-layout="reference"] .main-frame{scroll-padding-top:var(--docs-mobile-content-offset);}}
 .docs-api-inheritance{flex:1;min-width:0;}
 .docs-api-breadcrumb ol{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0;padding:0;gap:0;}
 .docs-api-breadcrumb li{white-space:nowrap;line-height:24px;}
@@ -169,7 +170,7 @@ html[data-docs-layout="reference"] .main-frame{scroll-padding-top:var(--docs-ref
 @media(max-width:109.999rem){.docs-api-sticky-bar{align-items:flex-start;}}
 @media(max-width:599px){.docs-api-sticky-bar{padding:8px 0 32px;align-items:flex-start;min-height:68px;}.docs-api-inheritance{align-self:flex-start;min-height:28px;display:flex;align-items:center;}.docs-reference-mobile-toc{align-self:center;}}
 
-/* The visible inheritance row is pinned independently of its article spacing. */
+/* Inheritance is ordinary article content; the row scrolls away with the title. */
 .docs-api-sticky-bar{position:relative;top:auto;background:transparent;display:block;}
-.docs-api-sticky-content{display:flex;align-items:flex-start;gap:24px;position:relative;background:var(--docs-surface);width:100%;}
+.docs-api-sticky-content{display:flex;align-items:flex-start;gap:24px;position:relative;background:transparent;width:100%;}
 @media(max-width:599px){.docs-api-sticky-content{align-items:center;}}
