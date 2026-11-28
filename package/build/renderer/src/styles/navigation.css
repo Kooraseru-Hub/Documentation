@@ -154,3 +154,12 @@ html[data-docs-layout=reference] .sidebar-content .docs-search{margin-block-end:
   docs-mobile-toc:not(.docs-reference-mobile-toc) .docs-mobile-toc-dropdown{position:absolute;inset:calc(100% + 4px) 0 auto auto;width:min(329px,calc(100vw - 40px));border:1px solid var(--docs-border);border-radius:4px;}
   html[data-docs-layout=article]:has(docs-mobile-toc) main>.titleRow>.titleContainer{max-width:calc(100% - 40px);}
 }
+
+/* Captured reference rail header, input rule, and nested class text geometry. */
+.sidebar-content{padding-block-start:0;}
+.sidebar-content .docs-reference-rail-header{min-height:65px;gap:8px;border-bottom-color:#313339;}
+html[data-docs-layout=reference] .sidebar-content .docs-reference-rail-header{min-height:49px;}
+.docs-search-field::before{border-bottom-color:#757577;}
+.sidebar-content .docs-nav-flat .docs-nav-flat>a{padding-inline-end:32px;}
+.sidebar-content details>summary>.docs-nav-label{flex:1;min-width:0;padding:4px 8px;line-height:21px;font-size:14px;color:var(--docs-text);}
+html[data-docs-layout=article] .sidebar-content:not(:has(.docs-search))>nav{padding-block-start:20px;}

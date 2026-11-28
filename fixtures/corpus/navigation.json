@@ -6349,20 +6349,10 @@
             }
           ]
         }
-      ]
-    },
-    {
-      "label": "Guides",
-      "children": [
-        {
-          "page": "events"
-        },
-        {
-          "page": "materials"
-        }
       ],
       "layouts": [
-        "article"
+        "index",
+        "reference"
       ]
     },
     {
@@ -6375,8 +6365,2231 @@
       ],
       "layouts": [
         "index",
-        "reference",
+        "reference"
+      ]
+    },
+    {
+      "label": "Overview",
+      "group": true,
+      "layouts": [
         "article"
+      ],
+      "children": [
+        {
+          "label": "Get started",
+          "group": false,
+          "href": "https://create.roblox.com/docs/experiences"
+        },
+        {
+          "label": "AI accelerated workflows",
+          "group": false,
+          "href": "https://create.roblox.com/docs/ai/accelerated-workflows",
+          "children": [
+            {
+              "label": "Build on the Roblox App",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ai/build"
+            },
+            {
+              "label": "Build with Assistant",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ai/build-with-assistant"
+            },
+            {
+              "label": "Build with a coding harness",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ai/coding-harness"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Create",
+      "group": true,
+      "layouts": [
+        "article"
+      ],
+      "children": [
+        {
+          "label": "Overview",
+          "group": false,
+          "href": "https://create.roblox.com/docs/creation"
+        },
+        {
+          "label": "Projects",
+          "group": false,
+          "href": "https://create.roblox.com/docs/projects",
+          "children": [
+            {
+              "label": "Overview",
+              "group": false,
+              "href": "https://create.roblox.com/docs/projects/"
+            },
+            {
+              "label": "Games and places",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/publishing/publish-games-and-places",
+              "children": [
+                {
+                  "label": "Create and publish",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/publishing/publish-games-and-places"
+                },
+                {
+                  "label": "Configure",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/projects/configure-games"
+                },
+                {
+                  "label": "Release updates",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/projects/update-games"
+                },
+                {
+                  "label": "Ownership transfer",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/projects/game-ownership-transfer"
+                },
+                {
+                  "label": "Place files",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/projects/place-files"
+                }
+              ]
+            },
+            {
+              "label": "Cross-platform development",
+              "group": false,
+              "href": "https://create.roblox.com/docs/projects/cross-platform"
+            },
+            {
+              "label": "Architecture",
+              "group": false,
+              "href": "https://create.roblox.com/docs/projects/data-model",
+              "children": [
+                {
+                  "label": "Data model",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/projects/data-model"
+                },
+                {
+                  "label": "Client-server runtime",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/projects/client-server"
+                },
+                {
+                  "label": "Instance streaming",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/workspace/streaming/",
+                  "children": [
+                    {
+                      "label": "Overview",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/workspace/streaming/"
+                    },
+                    {
+                      "label": "Techniques",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/workspace/streaming/techniques"
+                    },
+                    {
+                      "label": "SLIM",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/workspace/streaming/slim"
+                    },
+                    {
+                      "label": "Frustum streaming",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/workspace/streaming/frustum"
+                    }
+                  ]
+                },
+                {
+                  "label": "Server authority",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/projects/server-authority/",
+                  "children": [
+                    {
+                      "label": "Overview",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/projects/server-authority/"
+                    },
+                    {
+                      "label": "Techniques",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/projects/server-authority/techniques"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Work in teams",
+              "group": false,
+              "href": "https://create.roblox.com/docs/projects/groups",
+              "children": [
+                {
+                  "label": "Groups",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/projects/groups"
+                },
+                {
+                  "label": "Collaboration",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/projects/collaboration"
+                },
+                {
+                  "label": "Activity History",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/projects/activity-history"
+                },
+                {
+                  "label": "Version History",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/projects/version-history"
+                }
+              ]
+            },
+            {
+              "label": "File-based workflows",
+              "group": false,
+              "href": "https://create.roblox.com/docs/projects/file-based-workflows",
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/projects/file-based-workflows"
+                },
+                {
+                  "label": "Script Sync",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/sync"
+                },
+                {
+                  "label": "Rojo",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/projects/rojo/",
+                  "children": [
+                    {
+                      "label": "Overview",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/projects/rojo/"
+                    },
+                    {
+                      "label": "Partially managed",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/projects/rojo/partially-managed"
+                    },
+                    {
+                      "label": "Fully managed",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/projects/rojo/fully-managed"
+                    }
+                  ]
+                },
+                {
+                  "label": "Third-party tools",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/projects/external-tools"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "3D workspace",
+          "group": false,
+          "href": "https://create.roblox.com/docs/workspace/",
+          "children": [
+            {
+              "label": "Overview",
+              "group": false,
+              "href": "https://create.roblox.com/docs/workspace/"
+            },
+            {
+              "label": "Parts",
+              "group": false,
+              "href": "https://create.roblox.com/docs/parts/",
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/parts/"
+                },
+                {
+                  "label": "Solid modeling",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/parts/solid-modeling"
+                },
+                {
+                  "label": "Textures and decals",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/parts/textures-decals"
+                }
+              ]
+            },
+            {
+              "label": "Meshes",
+              "group": false,
+              "href": "https://create.roblox.com/docs/parts/meshes"
+            },
+            {
+              "label": "Models",
+              "group": false,
+              "href": "https://create.roblox.com/docs/parts/models"
+            },
+            {
+              "label": "Procedural models",
+              "group": false,
+              "href": "https://create.roblox.com/docs/parts/procedural-models"
+            },
+            {
+              "label": "Materials",
+              "group": false,
+              "page": "materials"
+            },
+            {
+              "label": "Terrain",
+              "group": false,
+              "href": "https://create.roblox.com/docs/parts/terrain"
+            },
+            {
+              "label": "Custom terrain materials",
+              "group": false,
+              "href": "https://create.roblox.com/docs/parts/custom-terrain-materials"
+            },
+            {
+              "label": "Physics",
+              "group": false,
+              "href": "https://create.roblox.com/docs/physics/",
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/physics/"
+                },
+                {
+                  "label": "Assemblies",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/physics/assemblies"
+                },
+                {
+                  "label": "Network ownership",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/physics/network-ownership"
+                },
+                {
+                  "label": "Mechanical constraints",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/physics/mechanical-constraints",
+                  "children": [
+                    {
+                      "label": "Overview",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/mechanical-constraints"
+                    },
+                    {
+                      "label": "BallSocket",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/ball-socket"
+                    },
+                    {
+                      "label": "Hinge",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/hinge"
+                    },
+                    {
+                      "label": "Prismatic",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/prismatic"
+                    },
+                    {
+                      "label": "Cylindrical",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/cylindrical"
+                    },
+                    {
+                      "label": "Spring",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/spring"
+                    },
+                    {
+                      "label": "TorsionSpring",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/torsion-spring"
+                    },
+                    {
+                      "label": "Universal",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/universal"
+                    },
+                    {
+                      "label": "Rope",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/rope"
+                    },
+                    {
+                      "label": "Rod",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/rod"
+                    },
+                    {
+                      "label": "Plane",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/plane"
+                    },
+                    {
+                      "label": "Weld",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/weld"
+                    },
+                    {
+                      "label": "Rigid",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/rigid"
+                    },
+                    {
+                      "label": "NoCollision",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/no-collision"
+                    }
+                  ]
+                },
+                {
+                  "label": "Mover constraints",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/physics/mover-constraints",
+                  "children": [
+                    {
+                      "label": "Overview",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/mover-constraints"
+                    },
+                    {
+                      "label": "LinearVelocity",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/linear-velocity"
+                    },
+                    {
+                      "label": "AngularVelocity",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/angular-velocity"
+                    },
+                    {
+                      "label": "AlignPosition",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/align-position"
+                    },
+                    {
+                      "label": "AlignOrientation",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/align-orientation"
+                    },
+                    {
+                      "label": "VectorForce",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/vector-force"
+                    },
+                    {
+                      "label": "Torque",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/torque"
+                    },
+                    {
+                      "label": "LineForce",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/line-force"
+                    },
+                    {
+                      "label": "Animation",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/physics/constraints/animation"
+                    }
+                  ]
+                },
+                {
+                  "label": "Sleep system",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/physics/sleep-system"
+                },
+                {
+                  "label": "Adaptive timestepping",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/physics/adaptive-timestepping"
+                },
+                {
+                  "label": "Roblox units",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/physics/units"
+                }
+              ]
+            },
+            {
+              "label": "Effects",
+              "group": false,
+              "href": "https://create.roblox.com/docs/effects/",
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/effects/"
+                },
+                {
+                  "label": "Light sources",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/effects/light-sources"
+                },
+                {
+                  "label": "Particle emitters",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/effects/particle-emitters"
+                },
+                {
+                  "label": "Beams",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/effects/beams"
+                },
+                {
+                  "label": "Trails",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/effects/trails"
+                },
+                {
+                  "label": "Highlighting",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/effects/highlighting"
+                }
+              ]
+            },
+            {
+              "label": "Camera",
+              "group": false,
+              "href": "https://create.roblox.com/docs/workspace/camera/",
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/workspace/camera/"
+                },
+                {
+                  "label": "Free camera mode",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/workspace/camera/free-camera"
+                }
+              ]
+            },
+            {
+              "label": "Spatial data",
+              "group": false,
+              "children": [
+                {
+                  "label": "CFrames",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/workspace/cframes"
+                },
+                {
+                  "label": "Collisions",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/workspace/collisions"
+                },
+                {
+                  "label": "Raycasting",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/workspace/raycasting"
+                }
+              ]
+            },
+            {
+              "label": "Model generation",
+              "group": false,
+              "href": "https://create.roblox.com/docs/parts/model-generation"
+            }
+          ]
+        },
+        {
+          "label": "Scripting",
+          "group": false,
+          "href": "https://create.roblox.com/docs/scripting/",
+          "children": [
+            {
+              "label": "Overview",
+              "group": false,
+              "href": "https://create.roblox.com/docs/scripting/"
+            },
+            {
+              "label": "Types and locations",
+              "group": false,
+              "href": "https://create.roblox.com/docs/scripting/locations"
+            },
+            {
+              "label": "Reuse code",
+              "group": false,
+              "href": "https://create.roblox.com/docs/scripting/module"
+            },
+            {
+              "label": "Services",
+              "group": false,
+              "href": "https://create.roblox.com/docs/scripting/services"
+            },
+            {
+              "label": "Properties and attributes",
+              "group": false,
+              "href": "https://create.roblox.com/docs/scripting/attributes"
+            },
+            {
+              "label": "Events",
+              "group": false,
+              "href": "/events/",
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "page": "events"
+                },
+                {
+                  "label": "Deferred",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/events/deferred"
+                },
+                {
+                  "label": "Bindable",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/events/bindable"
+                },
+                {
+                  "label": "Remote",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/events/remote"
+                }
+              ]
+            },
+            {
+              "label": "Advanced",
+              "group": false,
+              "children": [
+                {
+                  "label": "Scheduler",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/scheduler"
+                },
+                {
+                  "label": "Multi-threading",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/multithreading"
+                },
+                {
+                  "label": "Transparent batching",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/transparent-batching"
+                },
+                {
+                  "label": "Native code generation",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/luau/native-code-gen"
+                },
+                {
+                  "label": "Script capabilities",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/capabilities"
+                }
+              ]
+            },
+            {
+              "label": "Security",
+              "group": false,
+              "children": [
+                {
+                  "label": "General principles",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/security/security-tactics"
+                },
+                {
+                  "label": "Defensive design tactics",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/security/defensive-design"
+                },
+                {
+                  "label": "Securing the client-server boundary",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/security/client-server-boundary"
+                },
+                {
+                  "label": "Network ownership",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/security/network-ownership"
+                },
+                {
+                  "label": "Access control and confidentiality",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/security/access-control"
+                },
+                {
+                  "label": "Third-party asset vulnerability",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/security/third-party-vulnerabilities"
+                },
+                {
+                  "label": "Server-side detection and consequencing",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/security/server-side-detection"
+                },
+                {
+                  "label": "Device trust",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/scripting/security/device-trust"
+                }
+              ]
+            },
+            {
+              "label": "Luau reference",
+              "group": false,
+              "href": "https://create.roblox.com/docs/luau/",
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/luau/"
+                },
+                {
+                  "label": "Types",
+                  "group": false,
+                  "children": [
+                    {
+                      "label": "Nil",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/nil"
+                    },
+                    {
+                      "label": "Booleans",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/booleans"
+                    },
+                    {
+                      "label": "Numbers",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/numbers"
+                    },
+                    {
+                      "label": "Strings",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/strings"
+                    },
+                    {
+                      "label": "Tables",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/tables"
+                    },
+                    {
+                      "label": "Enums",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/enums"
+                    },
+                    {
+                      "label": "Tuples",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/tuples"
+                    },
+                    {
+                      "label": "Userdata",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/userdata"
+                    }
+                  ]
+                },
+                {
+                  "label": "Data structures",
+                  "group": false,
+                  "children": [
+                    {
+                      "label": "Queues",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/queues"
+                    },
+                    {
+                      "label": "Stacks",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/stacks"
+                    },
+                    {
+                      "label": "Metatables",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/metatables"
+                    }
+                  ]
+                },
+                {
+                  "label": "Features",
+                  "group": false,
+                  "children": [
+                    {
+                      "label": "Comments",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/comments"
+                    },
+                    {
+                      "label": "Variables",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/variables"
+                    },
+                    {
+                      "label": "Scope",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/scope"
+                    },
+                    {
+                      "label": "Operators",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/operators"
+                    },
+                    {
+                      "label": "Control structures",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/control-structures"
+                    },
+                    {
+                      "label": "Functions",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/functions"
+                    },
+                    {
+                      "label": "Type coercion",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/type-coercion"
+                    },
+                    {
+                      "label": "Type checking",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/luau/type-checking"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Environment",
+          "group": false,
+          "href": "https://create.roblox.com/docs/environment/",
+          "children": [
+            {
+              "label": "Overview",
+              "group": false,
+              "href": "https://create.roblox.com/docs/environment/"
+            },
+            {
+              "label": "Global lighting",
+              "group": false,
+              "href": "https://create.roblox.com/docs/environment/lighting"
+            },
+            {
+              "label": "Atmosphere",
+              "group": false,
+              "href": "https://create.roblox.com/docs/environment/atmosphere"
+            },
+            {
+              "label": "Clouds",
+              "group": false,
+              "href": "https://create.roblox.com/docs/environment/clouds"
+            },
+            {
+              "label": "Global wind",
+              "group": false,
+              "href": "https://create.roblox.com/docs/environment/global-wind"
+            },
+            {
+              "label": "Post-processing effects",
+              "group": false,
+              "href": "https://create.roblox.com/docs/environment/post-processing-effects"
+            },
+            {
+              "label": "Skyboxes",
+              "group": false,
+              "href": "https://create.roblox.com/docs/environment/skybox"
+            }
+          ]
+        },
+        {
+          "label": "Players",
+          "group": false,
+          "href": "https://create.roblox.com/docs/players/",
+          "children": [
+            {
+              "label": "Overview",
+              "group": false,
+              "href": "https://create.roblox.com/docs/players/"
+            },
+            {
+              "label": "Users and domain-scoped user IDs",
+              "group": false,
+              "href": "https://create.roblox.com/docs/players/users"
+            },
+            {
+              "label": "Teleport players",
+              "group": false,
+              "href": "https://create.roblox.com/docs/projects/teleport"
+            },
+            {
+              "label": "Teleport players to private servers",
+              "group": false,
+              "href": "https://create.roblox.com/docs/projects/teleport-private-servers"
+            },
+            {
+              "label": "Teams",
+              "group": false,
+              "href": "https://create.roblox.com/docs/players/teams"
+            },
+            {
+              "label": "In-game tools",
+              "group": false,
+              "href": "https://create.roblox.com/docs/players/tools"
+            },
+            {
+              "label": "Leaderboards",
+              "group": false,
+              "href": "https://create.roblox.com/docs/players/leaderboards"
+            },
+            {
+              "label": "Loading screens",
+              "group": false,
+              "href": "https://create.roblox.com/docs/players/loading-screens"
+            },
+            {
+              "label": "Player UI",
+              "group": false,
+              "children": [
+                {
+                  "label": "Avatar Editor",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/players/avatar-editor"
+                },
+                {
+                  "label": "Avatar Inspect Menu",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/players/avatar-inspect-menu"
+                },
+                {
+                  "label": "Avatar Context Menu",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/players/avatar-context-menu"
+                },
+                {
+                  "label": "Disable default UI",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/players/disable-ui"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Characters",
+          "group": false,
+          "href": "https://create.roblox.com/docs/characters/",
+          "children": [
+            {
+              "label": "Overview",
+              "group": false,
+              "href": "https://create.roblox.com/docs/characters/"
+            },
+            {
+              "label": "Appearance",
+              "group": false,
+              "href": "https://create.roblox.com/docs/characters/appearance"
+            },
+            {
+              "label": "Character Controller Library",
+              "group": false,
+              "href": "https://create.roblox.com/docs/characters/character-controller-library/",
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/characters/character-controller-library/"
+                },
+                {
+                  "label": "Quick start",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/characters/character-controller-library/quick-start"
+                },
+                {
+                  "label": "Custom abilities",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/characters/character-controller-library/custom-abilities"
+                }
+              ]
+            },
+            {
+              "label": "Name and health display",
+              "group": false,
+              "href": "https://create.roblox.com/docs/characters/name-health-display"
+            },
+            {
+              "label": "Adaptive Animation",
+              "group": false,
+              "href": "https://create.roblox.com/docs/characters/adaptive-animation"
+            },
+            {
+              "label": "Emotes",
+              "group": false,
+              "href": "https://create.roblox.com/docs/characters/emotes"
+            },
+            {
+              "label": "Moods",
+              "group": false,
+              "href": "https://create.roblox.com/docs/art/characters/facial-animation/moods"
+            },
+            {
+              "label": "Pathfinding",
+              "group": false,
+              "href": "https://create.roblox.com/docs/characters/pathfinding"
+            },
+            {
+              "label": "Convert games from R6 Only to R15 Only",
+              "group": false,
+              "href": "https://create.roblox.com/docs/characters/r6-only-to-r15-only"
+            }
+          ]
+        },
+        {
+          "label": "Input",
+          "group": false,
+          "href": "https://create.roblox.com/docs/input/",
+          "children": [
+            {
+              "label": "Overview",
+              "group": false,
+              "href": "https://create.roblox.com/docs/input/"
+            },
+            {
+              "label": "Input Action System",
+              "group": false,
+              "href": "https://create.roblox.com/docs/input/input-action-system"
+            },
+            {
+              "label": "Mouse & keyboard",
+              "group": false,
+              "href": "https://create.roblox.com/docs/input/mouse-and-keyboard"
+            },
+            {
+              "label": "Mobile",
+              "group": false,
+              "href": "https://create.roblox.com/docs/input/mobile"
+            },
+            {
+              "label": "Gamepad",
+              "group": false,
+              "href": "https://create.roblox.com/docs/input/gamepad"
+            },
+            {
+              "label": "Micro gamepad",
+              "group": false,
+              "href": "https://create.roblox.com/docs/input/micro-gamepad"
+            }
+          ]
+        },
+        {
+          "label": "Audio",
+          "group": false,
+          "href": "https://create.roblox.com/docs/audio/",
+          "children": [
+            {
+              "label": "Overview",
+              "group": false,
+              "href": "https://create.roblox.com/docs/audio/"
+            },
+            {
+              "label": "Assets",
+              "group": false,
+              "href": "https://create.roblox.com/docs/audio/assets"
+            },
+            {
+              "label": "Objects",
+              "group": false,
+              "href": "https://create.roblox.com/docs/audio/objects"
+            },
+            {
+              "label": "Effects",
+              "group": false,
+              "href": "https://create.roblox.com/docs/audio/effects"
+            },
+            {
+              "label": "Legacy",
+              "group": false,
+              "children": [
+                {
+                  "label": "Sound",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/sound/index"
+                },
+                {
+                  "label": "Objects",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/sound/objects"
+                },
+                {
+                  "label": "Groups",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/sound/groups"
+                },
+                {
+                  "label": "Dynamic effects",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/sound/dynamic-effects"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "User interface",
+          "group": false,
+          "href": "https://create.roblox.com/docs/ui/",
+          "children": [
+            {
+              "label": "Overview",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ui/"
+            },
+            {
+              "label": "On-screen UI",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ui/on-screen-containers"
+            },
+            {
+              "label": "In-experience UI",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ui/in-experience-containers"
+            },
+            {
+              "label": "UI objects",
+              "group": false,
+              "children": [
+                {
+                  "label": "Labels",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/labels"
+                },
+                {
+                  "label": "Buttons",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/buttons"
+                },
+                {
+                  "label": "Frames",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/frames"
+                },
+                {
+                  "label": "Scrolling frames",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/scrolling-frames"
+                },
+                {
+                  "label": "Viewport frames",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/viewport-frames"
+                },
+                {
+                  "label": "Video frames",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/video-frames"
+                },
+                {
+                  "label": "Text input fields",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/text-input"
+                },
+                {
+                  "label": "2D paths",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/2D-paths"
+                },
+                {
+                  "label": "Proximity prompts",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/proximity-prompts"
+                },
+                {
+                  "label": "UI drag detectors",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/ui-drag-detectors"
+                },
+                {
+                  "label": "3D drag detectors",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/3D-drag-detectors"
+                },
+                {
+                  "label": "2D particle emitters",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/2D-particle-emitters"
+                }
+              ]
+            },
+            {
+              "label": "Position and size",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ui/position-and-size"
+            },
+            {
+              "label": "Layout structures",
+              "group": false,
+              "children": [
+                {
+                  "label": "List and flex layouts",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/list-flex-layouts"
+                },
+                {
+                  "label": "Grids and tables",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/grid-table-layouts"
+                },
+                {
+                  "label": "Page layouts",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/page-layouts"
+                }
+              ]
+            },
+            {
+              "label": "Appearance modifiers",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ui/appearance-modifiers"
+            },
+            {
+              "label": "Size modifiers and constraints",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ui/size-modifiers"
+            },
+            {
+              "label": "UI animation/tweens",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ui/animation"
+            },
+            {
+              "label": "UI styling",
+              "group": false,
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/styling/"
+                },
+                {
+                  "label": "Style Editor",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/styling/editor"
+                },
+                {
+                  "label": "Compatibility",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/styling/compatibility"
+                },
+                {
+                  "label": "CSS comparisons",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/styling/css-comparisons"
+                }
+              ]
+            },
+            {
+              "label": "9-slice design",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ui/9-slice"
+            },
+            {
+              "label": "Rich text markup",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ui/rich-text"
+            },
+            {
+              "label": "Text filtering",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ui/text-filtering",
+              "children": [
+                {
+                  "label": "Temporary text limits",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ui/temporary-limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Animation",
+          "group": false,
+          "href": "https://create.roblox.com/docs/animation/",
+          "children": [
+            {
+              "label": "Overview",
+              "group": false,
+              "href": "https://create.roblox.com/docs/animation/"
+            },
+            {
+              "label": "Create animations",
+              "group": false,
+              "children": [
+                {
+                  "label": "Animation Editor",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/animation/editor",
+                  "children": [
+                    {
+                      "label": "Overview",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/animation/editor"
+                    },
+                    {
+                      "label": "Curve Editor",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/animation/curve-editor"
+                    },
+                    {
+                      "label": "Animation events",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/animation/events"
+                    },
+                    {
+                      "label": "Animation capture",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/animation/capture"
+                    }
+                  ]
+                },
+                {
+                  "label": "Graph Editor",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/animation/graph-editor",
+                  "children": [
+                    {
+                      "label": "Overview",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/animation/graph-editor"
+                    },
+                    {
+                      "label": "State machine",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/animation/graph-editor-state-machine"
+                    },
+                    {
+                      "label": "Expression",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/animation/expressions"
+                    }
+                  ]
+                },
+                {
+                  "label": "Inverse kinematics",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/animation/inverse-kinematics"
+                }
+              ]
+            },
+            {
+              "label": "Use animations",
+              "group": false,
+              "href": "https://create.roblox.com/docs/animation/using"
+            }
+          ]
+        },
+        {
+          "label": "Chat",
+          "group": false,
+          "children": [
+            {
+              "label": "Voice chat",
+              "group": false,
+              "href": "https://create.roblox.com/docs/chat/voice-chat"
+            },
+            {
+              "label": "Text chat",
+              "group": false,
+              "href": "https://create.roblox.com/docs/chat/in-experience-text-chat",
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/chat/in-experience-text-chat"
+                },
+                {
+                  "label": "Chat system guidelines",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/chat/guidelines"
+                },
+                {
+                  "label": "Preset system guidelines",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/chat/preset-system-guidelines"
+                },
+                {
+                  "label": "Quick Words",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/chat/quick-words"
+                },
+                {
+                  "label": "Chat window",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/chat/chat-window"
+                },
+                {
+                  "label": "Cross-server chat",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/chat/cross-server-chat"
+                },
+                {
+                  "label": "Platform-integrated chat",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/chat/platform-integrated-chat"
+                },
+                {
+                  "label": "Bubble chat",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/chat/bubble-chat"
+                },
+                {
+                  "label": "Examples",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/chat/examples/simple-custom-frontend-ui",
+                  "children": [
+                    {
+                      "label": "Chat tags",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/chat/examples/group-chat-tags"
+                    },
+                    {
+                      "label": "Proximity chat",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/chat/examples/proximity-chat"
+                    },
+                    {
+                      "label": "Custom UI",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/chat/examples/simple-custom-frontend-ui"
+                    },
+                    {
+                      "label": "Custom chat commands",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/chat/examples/custom-text-chat-commands"
+                    },
+                    {
+                      "label": "Rate-limited text inputs",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/chat/examples/rate-limit-public-text-inputs"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Matchmaking",
+          "group": false,
+          "href": "https://create.roblox.com/docs/matchmaking/",
+          "children": [
+            {
+              "label": "Overview",
+              "group": false,
+              "href": "https://create.roblox.com/docs/matchmaking/"
+            },
+            {
+              "label": "Server scoring",
+              "group": false,
+              "href": "https://create.roblox.com/docs/matchmaking/scoring"
+            },
+            {
+              "label": "Attributes and signals",
+              "group": false,
+              "href": "https://create.roblox.com/docs/matchmaking/attributes-and-signals"
+            },
+            {
+              "label": "Customize your matchmaking configuration",
+              "group": false,
+              "href": "https://create.roblox.com/docs/matchmaking/customize-matchmaking"
+            },
+            {
+              "label": "Analytics",
+              "group": false,
+              "href": "https://create.roblox.com/docs/matchmaking/analytics"
+            },
+            {
+              "label": "Glossary",
+              "group": false,
+              "href": "https://create.roblox.com/docs/matchmaking/glossary"
+            }
+          ]
+        },
+        {
+          "label": "Performance optimization",
+          "group": false,
+          "href": "https://create.roblox.com/docs/performance-optimization/",
+          "children": [
+            {
+              "label": "Overview",
+              "group": false,
+              "href": "https://create.roblox.com/docs/performance-optimization/"
+            },
+            {
+              "label": "Design for performance",
+              "group": false,
+              "href": "https://create.roblox.com/docs/performance-optimization/design"
+            },
+            {
+              "label": "Test on hardware",
+              "group": false,
+              "href": "https://create.roblox.com/docs/performance-optimization/test-on-hardware"
+            },
+            {
+              "label": "Identify issues",
+              "group": false,
+              "href": "https://create.roblox.com/docs/performance-optimization/identify"
+            },
+            {
+              "label": "MicroProfiler",
+              "group": false,
+              "href": "https://create.roblox.com/docs/performance-optimization/microprofiler/",
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/performance-optimization/microprofiler/"
+                },
+                {
+                  "label": "Modes",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/performance-optimization/microprofiler/modes"
+                },
+                {
+                  "label": "Task scheduler",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/performance-optimization/microprofiler/task-scheduler"
+                },
+                {
+                  "label": "Tag reference",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/performance-optimization/microprofiler/tag-table"
+                },
+                {
+                  "label": "Network usage",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/performance-optimization/microprofiler/network"
+                },
+                {
+                  "label": "Walkthrough",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/performance-optimization/microprofiler/use-microprofiler"
+                }
+              ]
+            },
+            {
+              "label": "Scene Analysis",
+              "group": false,
+              "href": "https://create.roblox.com/docs/performance-optimization/scene-analysis"
+            },
+            {
+              "label": "Improve performance",
+              "group": false,
+              "href": "https://create.roblox.com/docs/performance-optimization/improve"
+            },
+            {
+              "label": "Monitor performance",
+              "group": false,
+              "href": "https://create.roblox.com/docs/performance-optimization/monitor"
+            }
+          ]
+        },
+        {
+          "label": "Cloud services",
+          "group": false,
+          "href": "https://create.roblox.com/docs/cloud-services/data-stores-vs-memory-stores",
+          "children": [
+            {
+              "label": "Choose between cloud services",
+              "group": false,
+              "href": "https://create.roblox.com/docs/cloud-services/data-stores-vs-memory-stores"
+            },
+            {
+              "label": "Data stores",
+              "group": false,
+              "href": "https://create.roblox.com/docs/cloud-services/data-stores/",
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/data-stores/"
+                },
+                {
+                  "label": "Data Stores Manager",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/data-stores/data-stores-manager"
+                },
+                {
+                  "label": "Versioning, listing, and caching",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/data-stores/versioning-listing-and-caching"
+                },
+                {
+                  "label": "Error codes and limits",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits"
+                },
+                {
+                  "label": "Observability",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/data-stores/observability"
+                },
+                {
+                  "label": "Best practices",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/data-stores/best-practices"
+                },
+                {
+                  "label": "Right to be forgotten (RTBF)",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/data-stores/right-to-be-forgotten"
+                },
+                {
+                  "label": "Implement player data and purchase systems",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing"
+                }
+              ]
+            },
+            {
+              "label": "Memory stores",
+              "group": false,
+              "href": "https://create.roblox.com/docs/cloud-services/memory-stores/",
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/memory-stores/"
+                },
+                {
+                  "label": "Sorted map",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/memory-stores/sorted-map"
+                },
+                {
+                  "label": "Queue",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/memory-stores/queue"
+                },
+                {
+                  "label": "Hash map",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/memory-stores/hash-map"
+                },
+                {
+                  "label": "Observability",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/memory-stores/observability"
+                },
+                {
+                  "label": "Partitions and data distribution",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/memory-stores/per-partition-limits"
+                },
+                {
+                  "label": "Best practices",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/cloud-services/memory-stores/best-practices"
+                }
+              ]
+            },
+            {
+              "label": "Secrets stores",
+              "group": false,
+              "href": "https://create.roblox.com/docs/cloud-services/secrets"
+            },
+            {
+              "label": "In-experience HTTP requests",
+              "group": false,
+              "href": "https://create.roblox.com/docs/cloud-services/http-service"
+            },
+            {
+              "label": "Extended Services",
+              "group": false,
+              "href": "https://create.roblox.com/docs/cloud-services/extended-services"
+            },
+            {
+              "label": "Video playback",
+              "group": false,
+              "href": "https://create.roblox.com/docs/cloud-services/video-service"
+            },
+            {
+              "label": "Cross-server communication",
+              "group": false,
+              "href": "https://create.roblox.com/docs/cloud-services/cross-server-messaging"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Scale",
+      "group": true,
+      "layouts": [
+        "article"
+      ],
+      "children": [
+        {
+          "label": "Discovery",
+          "group": false,
+          "href": "https://create.roblox.com/docs/discovery",
+          "children": [
+            {
+              "label": "Charts page",
+              "group": false,
+              "children": [
+                {
+                  "label": "Genres",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/publishing/experience-genres"
+                },
+                {
+                  "label": "Icons",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/publishing/experience-icons"
+                },
+                {
+                  "label": "Thumbnails",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/publishing/thumbnails"
+                },
+                {
+                  "label": "Badges",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/publishing/badges"
+                }
+              ]
+            },
+            {
+              "label": "Events",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/promotion/experience-events"
+            },
+            {
+              "label": "Recommendation systems",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/recommendation"
+            },
+            {
+              "label": "Player invite prompts",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/promotion/invite-prompts"
+            },
+            {
+              "label": "Friend referral system",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/promotion/referral-system"
+            },
+            {
+              "label": "Notifications",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/promotion/experience-notifications"
+            },
+            {
+              "label": "Social media links",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/promotion/social-media-links"
+            },
+            {
+              "label": "Share links",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/promotion/share-links"
+            },
+            {
+              "label": "Discovery FAQ",
+              "group": false,
+              "href": "https://create.roblox.com/docs/discovery-faq"
+            }
+          ]
+        },
+        {
+          "label": "Localization",
+          "group": false,
+          "children": [
+            {
+              "label": "Overview",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/localization/"
+            },
+            {
+              "label": "Automatic translation",
+              "group": false,
+              "children": [
+                {
+                  "label": "Enable automatic translations",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/localization/automatic-translations"
+                },
+                {
+                  "label": "Translate dynamic content",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/localization/auto-translate-dynamic-content"
+                },
+                {
+                  "label": "Image translations",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/localization/image-translations"
+                }
+              ]
+            },
+            {
+              "label": "Manual translations",
+              "group": false,
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/localization/manual-translations"
+                },
+                {
+                  "label": "Add source content",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/localization/add-source-content"
+                },
+                {
+                  "label": "Remove content",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/localization/remove-content"
+                },
+                {
+                  "label": "Add translations",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/localization/add-translations"
+                },
+                {
+                  "label": "Dynamic content",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/localization/translate-dynamic-content"
+                }
+              ]
+            },
+            {
+              "label": "Scripting",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/localization/localize-with-scripting"
+            },
+            {
+              "label": "Work with translators",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/localization/work-with-translators"
+            },
+            {
+              "label": "Language codes",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/localization/language-codes"
+            }
+          ]
+        },
+        {
+          "label": "Game design",
+          "group": false,
+          "href": "https://create.roblox.com/docs/production/game-design/",
+          "children": [
+            {
+              "label": "Design your experience",
+              "group": false,
+              "children": [
+                {
+                  "label": "Design for Roblox",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/design-for-roblox"
+                },
+                {
+                  "label": "Roblox user base",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/roblox-user-base"
+                },
+                {
+                  "label": "Core loops",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/core-loops"
+                },
+                {
+                  "label": "Prototyping",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/prototyping"
+                }
+              ]
+            },
+            {
+              "label": "Build your experience",
+              "group": false,
+              "children": [
+                {
+                  "label": "Onboarding",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/onboarding"
+                },
+                {
+                  "label": "Onboarding techniques",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/onboarding-techniques"
+                },
+                {
+                  "label": "Quest design",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/introduction-to-quest-design"
+                },
+                {
+                  "label": "UI and UX",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/ui-ux-design"
+                },
+                {
+                  "label": "Accessibility guidelines",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/publishing/accessibility"
+                },
+                {
+                  "label": "Adaptive design guidelines",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/publishing/adaptive-design",
+                  "children": [
+                    {
+                      "label": "Overview",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/production/publishing/adaptive-design"
+                    },
+                    {
+                      "label": "Console",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/production/publishing/console-guidelines"
+                    },
+                    {
+                      "label": "VR",
+                      "group": false,
+                      "href": "https://create.roblox.com/docs/production/publishing/vr-guidelines"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Monetize your experience",
+              "group": false,
+              "children": [
+                {
+                  "label": "Monetization",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/monetization-foundations"
+                },
+                {
+                  "label": "Season passes",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/season-pass-design"
+                },
+                {
+                  "label": "Subscriptions",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/subscription-design"
+                },
+                {
+                  "label": "Contextual purchases",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/contextual-purchases"
+                },
+                {
+                  "label": "Virtual economies",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/balance-virtual-economies"
+                }
+              ]
+            },
+            {
+              "label": "Support your experience",
+              "group": false,
+              "children": [
+                {
+                  "label": "LiveOps essentials",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/liveops-essentials"
+                },
+                {
+                  "label": "LiveOps planning",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/liveops-planning"
+                },
+                {
+                  "label": "Analyze and experiment",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/analytics-essentials"
+                },
+                {
+                  "label": "Content updates",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/game-design/content-updates"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Monetize",
+      "group": true,
+      "layouts": [
+        "article"
+      ],
+      "children": [
+        {
+          "label": "Overview",
+          "group": false,
+          "href": "https://create.roblox.com/docs/monetize-experiences"
+        },
+        {
+          "label": "Earn",
+          "group": false,
+          "href": "https://create.roblox.com/docs/production/monetization/",
+          "children": [
+            {
+              "label": "Developer Exchange Program",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/monetization/developer-exchange",
+              "children": [
+                {
+                  "label": "U.S. 18+ exchange rate",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/monetization/18-plus-devex-rate"
+                },
+                {
+                  "label": "DevEx Portal",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/monetization/devex-portal"
+                },
+                {
+                  "label": "Tax information",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/monetization/tax-information"
+                }
+              ]
+            },
+            {
+              "label": "Creator Rewards",
+              "group": false,
+              "href": "https://create.roblox.com/docs/creator-rewards"
+            },
+            {
+              "label": "Roblox Plus",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/monetization/roblox-plus"
+            },
+            {
+              "label": "Robux transfers",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/monetization/robux-transfers"
+            },
+            {
+              "label": "Private servers",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/monetization/private-servers"
+            },
+            {
+              "label": "Subscriptions",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/monetization/subscriptions"
+            },
+            {
+              "label": "Passes",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/monetization/passes"
+            },
+            {
+              "label": "Developer products",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/monetization/developer-products"
+            },
+            {
+              "label": "Commerce products",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/monetization/commerce-products"
+            },
+            {
+              "label": "Shop",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/monetization/shop"
+            },
+            {
+              "label": "Paid access in Robux",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/monetization/paid-access-robux"
+            },
+            {
+              "label": "Paid access in local currency",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/monetization/paid-access-local-currency"
+            },
+            {
+              "label": "Managed pricing",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/monetization/managed-pricing",
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/monetization/managed-pricing"
+                },
+                {
+                  "label": "Price optimization",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/monetization/price-optimization"
+                },
+                {
+                  "label": "Regional pricing",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/monetization/regional-pricing"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "License",
+          "group": false,
+          "href": "https://create.roblox.com/docs/ip-licensing/",
+          "children": [
+            {
+              "label": "Tools for rights holders",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ip-licensing/get-started",
+              "children": [
+                {
+                  "label": "Get started",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ip-licensing/get-started"
+                },
+                {
+                  "label": "License Manager",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/ip-licensing/license-manager"
+                },
+                {
+                  "label": "Rights Manager",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/publishing/rights-manager"
+                }
+              ]
+            },
+            {
+              "label": "IP licensing for creators",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ip-licensing/creators"
+            },
+            {
+              "label": "FAQ and guidelines",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ip-licensing/faq"
+            },
+            {
+              "label": "Glossary",
+              "group": false,
+              "href": "https://create.roblox.com/docs/ip-licensing/glossary"
+            }
+          ]
+        },
+        {
+          "label": "Advertise",
+          "group": false,
+          "href": "https://create.roblox.com/docs/production/promotion/advertise",
+          "children": [
+            {
+              "label": "Ads Manager",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/promotion/ads-manager"
+            },
+            {
+              "label": "Ad integrations",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/promotion/ad-integrations"
+            },
+            {
+              "label": "Immersive ads",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/monetization/immersive-ads"
+            },
+            {
+              "label": "Rewarded video ads",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/promotion/rewarded-video-ads"
+            }
+          ]
+        },
+        {
+          "label": "Best practices and playbooks",
+          "group": false,
+          "children": [
+            {
+              "label": "Discover ad placements",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/ad-placements/"
+            },
+            {
+              "label": "Rewarded video guides",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/rewarded-video-guides",
+              "children": [
+                {
+                  "label": "Overview",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/rewarded-video-guides"
+                },
+                {
+                  "label": "Incremental sim",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/promotion/rewarded-video-playbooks/incremental-sim"
+                },
+                {
+                  "label": "Obbies",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/promotion/rewarded-video-playbooks/obby"
+                },
+                {
+                  "label": "RPG",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/promotion/rewarded-video-playbooks/rpg"
+                },
+                {
+                  "label": "Tycoon",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/promotion/rewarded-video-playbooks/tycoon"
+                },
+                {
+                  "label": "Sports",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/promotion/rewarded-video-playbooks/sports"
+                },
+                {
+                  "label": "Survival",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/promotion/rewarded-video-playbooks/survival"
+                },
+                {
+                  "label": "Shooter",
+                  "group": false,
+                  "href": "https://create.roblox.com/docs/production/promotion/rewarded-video-playbooks/shooter"
+                }
+              ]
+            },
+            {
+              "label": "Rewarded video playbook",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/promotion/rewarded-video-playbook"
+            },
+            {
+              "label": "Rewarded video optimization",
+              "group": false,
+              "href": "https://create.roblox.com/docs/production/promotion/rewarded-video-optimization"
+            }
+          ]
+        }
       ]
     }
   ],
@@ -6386,5 +8599,29 @@
     "path": "content/common/navigation/engine/reference.yaml",
     "blob": "e8905e55d8b610c0bfa40d4448fb3aa6c23aad3d",
     "license": "CC-BY-4.0; see fixtures/corpus/images/reference-sources/ATTRIBUTION.txt"
-  }
+  },
+  "titleByLayout": {
+    "article": "Experiences"
+  },
+  "searchLayouts": [
+    "index",
+    "reference"
+  ],
+  "upstreamGuides": [
+    {
+      "repository": "Roblox/creator-docs",
+      "path": "content/common/navigation/engine/guides.yaml",
+      "blob": "54debe4903a1b96b009e15affbcba7ed4991e0cf"
+    },
+    {
+      "repository": "Roblox/creator-docs",
+      "path": "content/common/navigation/scale.yaml",
+      "blob": "8130e62a0774af179b749dc8929530fbf1eb4986"
+    },
+    {
+      "repository": "Roblox/creator-docs",
+      "path": "content/common/navigation/monetize.yaml",
+      "blob": "f6bef6e65c6a8b33c2d44de47555406452107467"
+    }
+  ]
 }

@@ -21,7 +21,7 @@ function node(item){
   if(item.page&&!entry)throw Error('Unknown documentation navigation page: '+item.page);
   if(entry)used.add(entry.id);
   const children=(item.children||[]).map(node);
-  return {label:item.label||entry?.data.sidebar?.label||entry?.data.title,href:entry?pageHref(entry):item.href,entry,searchCategory:item.searchCategory,active:entry?.id===current,children,group:!entry&&!item.href,flat:item.flat,layouts:item.layouts};
+  return {label:item.label||entry?.data.sidebar?.label||entry?.data.title,href:entry?pageHref(entry):item.href?indexHref(item.href):undefined,entry,searchCategory:item.searchCategory,active:entry?.id===current,children,group:item.group??(!entry&&!item.href),flat:item.flat,layouts:item.layouts};
 }
 const nodes=(config?.items||[]).map(node);
 for(const entry of visible.filter(x=>!used.has(x.id)))nodes.push(node({page:entry.data.translationKey||entry.id}));
@@ -69,8 +69,8 @@ for (const category of Object.keys(extra)) {
 
 ---
 <div class="sidebar-content">
-  <div class="docs-reference-rail-header"><a href={Astro.locals.docsPage?.localRoutes?.["/"]||base} aria-label="Documentation overview"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M10.3 4.7 7 8l3.3 3.3-1 1L5 8l4.3-4.3Z"/></svg></a><span>{config?.title||'Documentation'}</span></div>
-  <DocsSearch groups={searchGroups}/>
+  <div class="docs-reference-rail-header"><a href={Astro.locals.docsPage?.localRoutes?.["/"]||base} aria-label="Documentation overview"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M10.3 4.7 7 8l3.3 3.3-1 1L5 8l4.3-4.3Z"/></svg></a><span>{config?.titleByLayout?.[layout]||config?.title||'Documentation'}</span></div>
+  {(!config?.searchLayouts||config.searchLayouts.includes(layout))&&<DocsSearch groups={searchGroups}/>}
   <nav aria-label="Documentation pages">
     <SidebarTree nodes={shown}/>
     <div id="docs-reference-results" hidden><ul class="docs-nav-tree" aria-label="Search results"></ul></div>
@@ -95,7 +95,7 @@ for (const category of Object.keys(extra)) {
     if(document.documentElement.dataset.docsLayout==='reference'){
       const active=rail.querySelector<HTMLElement>('a[aria-current="page"]');
       if(active){
-        const reveal=()=>{if(!rail.clientHeight)return;const offset=active.getBoundingClientRect().top-rail.getBoundingClientRect().top;rail.scrollTop+=offset-8;};
+        const reveal=()=>{if(!rail.clientHeight)return;const offset=active.getBoundingClientRect().top-(rail.closest('.sidebar-pane')?.getBoundingClientRect().top||0);rail.scrollTop+=offset-8;};
         requestAnimationFrame(reveal);
         document.fonts.ready.then(reveal);
       }

@@ -9,7 +9,7 @@ const active=node=>node.active||node.children.some(active);
     return <li class:list={{'docs-nav-group':node.group,'docs-nav-branch':branch,'docs-nav-active':active(node),'docs-nav-flat':node.flat}}>
       {node.group?<><span class="group-label">{node.label}</span><Astro.self nodes={node.children}/></>:node.flat?
         <><a href={node.href} aria-current={node.active?'page':undefined}>{node.label}</a>{branch&&<Astro.self nodes={node.children}/>}</>:
-        branch?<details open={open}><summary><a href={node.href} aria-current={node.active?'page':undefined}>{node.label}</a><span class="docs-nav-chevron" aria-hidden="true">›</span></summary>{open&&<Astro.self nodes={node.children}/>}<template data-nav-children>{!open&&<Astro.self nodes={node.children}/>}</template></details>:
+        branch?<details open={open}><summary>{node.href?<a href={node.href} aria-current={node.active?'page':undefined}>{node.label}</a>:<span class="docs-nav-label">{node.label}</span>}<span class="docs-nav-chevron" aria-hidden="true">›</span></summary>{open&&<Astro.self nodes={node.children}/>}<template data-nav-children>{!open&&<Astro.self nodes={node.children}/>}</template></details>:
         <a href={node.href} aria-current={node.active?'page':undefined}>{node.label}</a>}
     </li>;
   })}

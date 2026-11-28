@@ -456,3 +456,18 @@ test('API breadcrumb reflects the active reference group',async({page})=>{
  await breadcrumb.getByRole('link',{name:'BasePart',exact:true}).click();
  await expect(breadcrumb.locator('[aria-current="page"]')).toHaveText('BasePart');
 });
+
+test('guide navigation uses the experience hierarchy rather than engine classes',async({page})=>{
+ test.skip(reference,'Candidate guide navigation data');
+ await page.setViewportSize({width:1920,height:982});
+ await page.goto(candidateBase+'/events/');
+ const rail=page.locator('#docs-sidebar');
+ await expect(rail.locator('.docs-reference-rail-header')).toContainText('Experiences');
+ await expect(rail.getByRole('textbox',{name:'Search reference'})).toHaveCount(0);
+ const active=rail.locator('a[aria-current="page"]');
+ await expect(active).toHaveText('Overview');
+ await expect(active).toHaveAttribute('href','/events/');
+ await expect(rail.getByRole('link',{name:'Deferred',exact:true})).toBeVisible();
+ await expect(rail.getByRole('link',{name:'Bindable',exact:true})).toBeVisible();
+ await expect(rail.getByRole('link',{name:'Remote',exact:true})).toBeVisible();
+});
