@@ -93,6 +93,11 @@ jobs:
         env:
           PARITY_SIDE: candidate
         run: npx --no-install playwright test tests/parity.spec.cjs
+      - name: Preserve ordinary viewport captures
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p parity-visual/viewports
+          cp -R test-results/. parity-visual/viewports/
       - name: Report static visual parity
         id: visual
         continue-on-error: true

@@ -441,3 +441,12 @@ main > .api-intro + .docs-article.root{margin-top:0;}
 .docs-article .api-enum-table .MuiTableCell-root-headerCell,.docs-article .api-enum-table .TableCell-root-headerCell{padding:14px 16px;}
 .docs-article .api-enum-table .Typography-body2-Typography-root-nameText,.docs-article .api-enum-table .Typography-body2-Typography-root-valueText{font:400 14px/1.4 'Builder Mono',monospace;}
 .docs-article .api-enum-table .MuiTypography-paragraph{font-size:16px;color:var(--docs-text);margin:0;}
+
+/* The captured 69-row BasePart summary is 2938.84px tall at every measured
+ * viewport. Use the measured line box and row minimum instead of a 25px icon
+ * plus integer padding that rounds every row down. */
+.docs-article .api-summary-section > [data-api-summary] .cellContent{min-height:25.6px;}
+/* Intro tags moved outside the article during structural normalization. */
+.api-intro .api-class-status{padding:0;}
+.api-intro .tags{gap:4px 8px;}
+.api-intro .Label-root-tagLabel{font:400 14px/20px var(--sl-font);}

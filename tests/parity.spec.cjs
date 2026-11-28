@@ -16,7 +16,19 @@ for(const source of sources){
    await expect(page).toHaveURL(url);
    await expect(page.locator(side==='reference'?'main#main':'main')).toBeVisible({timeout:30000});
    await settlePage(page,side);
+   // Preserve an ordinary viewport capture alongside the independent witness,
+   // including actual hit-testing rather than merely checking bounding boxes.
+   const title = page.locator(side==='reference'?'main [class*="Typography-h1"]':'main #_top').first();
+   await expect(title).toBeVisible();
+   const unobscured = () => title.evaluate(element=>{
+    const r=element.getBoundingClientRect();
+    const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+    return hit===element||element.contains(hit);
+   });
+   await expect.poll(unobscured).toBe(true);
+   await page.screenshot({path:info.outputPath('viewport.png'),fullPage:false});
    await capture(page,info,source.id+'-'+device);
+   await expect.poll(unobscured).toBe(true);
    await captureStructure(page,side,source.id+'-'+device);
   });
  }

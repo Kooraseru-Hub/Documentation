@@ -168,3 +168,8 @@ html[data-docs-layout="reference"] .main-frame{scroll-padding-top:var(--docs-ref
 .docs-reference-mobile-toc .docs-mobile-toc-dropdown{position:absolute;top:calc(100% + 4px);inset-inline-end:0;width:min(329px,calc(100vw - 40px));border:1px solid var(--docs-border);border-radius:4px;z-index:var(--sl-z-index-toc);}
 @media(max-width:109.999rem){.docs-api-sticky-bar{align-items:flex-start;}}
 @media(max-width:599px){.docs-api-sticky-bar{padding:8px 0 32px;align-items:flex-start;min-height:68px;}.docs-api-inheritance{align-self:flex-start;min-height:28px;display:flex;align-items:center;}.docs-reference-mobile-toc{align-self:center;}}
+
+/* The visible inheritance row is pinned independently of its article spacing. */
+.docs-api-sticky-bar{position:relative;top:auto;background:transparent;display:block;}
+.docs-api-sticky-content{display:flex;align-items:flex-start;gap:24px;position:relative;background:var(--docs-surface);width:100%;}
+@media(max-width:599px){.docs-api-sticky-content{align-items:center;}}

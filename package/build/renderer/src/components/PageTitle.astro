@@ -7,7 +7,7 @@ const titleParts=title.split(/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/);
 const page=Astro.locals.docsPage;
 ---
 {reference && <div class="stickyBar docs-api-sticky-bar">
-  <div class="docs-api-inheritance">
+  <div class="docs-api-sticky-content"><div class="docs-api-inheritance">
     <nav class="docs-api-breadcrumb" aria-label="API inheritance">
       <ol>
         {inheritance.map(ancestor=><><li>{ancestor.href?<a href={ancestor.href}>{ancestor.name}</a>:ancestor.name}</li><li class="docs-api-breadcrumb-separator" aria-hidden="true">/</li></>)}
@@ -15,7 +15,7 @@ const page=Astro.locals.docsPage;
       </ol>
     </nav>
   </div>
-  <MobileTableOfContents toc={toc} reference={true}/>
+  <MobileTableOfContents toc={toc} reference={true}/></div>
 </div>}
 <div class="titleRow">
   <div class="titleContainer">
@@ -42,17 +42,33 @@ const page=Astro.locals.docsPage;
   const mobile = matchMedia('(max-width: 599px)');
   const sticky = document.querySelector<HTMLElement>('.docs-api-sticky-bar');
   if (sticky) {
-    const syncOffset = () => {
-      const top = parseFloat(getComputedStyle(sticky).top) || 0;
-      document.documentElement.style.setProperty('--docs-reference-anchor-offset', (top + sticky.offsetHeight) + 'px');
-    };
-    new ResizeObserver(syncOffset).observe(sticky);
-    syncOffset();
-    window.addEventListener('load', () => {
-      syncOffset();
-      const target = document.querySelector<HTMLElement>(':target');
-      if (target && target.getBoundingClientRect().top < sticky.getBoundingClientRect().bottom && target.id !== '_top') target.scrollIntoView({block:'start'});
-    }, {once:true});
+    const content = sticky.querySelector<HTMLElement>('.docs-api-sticky-content');
+    const frame = document.querySelector<HTMLElement>('.main-frame');
+    const header = document.querySelector<HTMLElement>('.docs-header');
+    if (content && frame && header) {
+      let scheduled = false;
+      const sync = () => {
+        scheduled = false;
+        const pinnedTop = header.getBoundingClientRect().bottom + 8;
+        const naturalTop = sticky.getBoundingClientRect().top + parseFloat(getComputedStyle(sticky).paddingTop);
+        const shift = Math.max(0, pinnedTop - naturalTop);
+        // Keep the original layout box in flow and pin only the visible row.
+        // Native sticky boxes in a nested scroller can be displaced by CDP's
+        // full-page capture. A scroll-derived translation preserves both layouts.
+        content.style.transform = shift ? 'translateY('+shift+'px)' : '';
+        document.documentElement.style.setProperty('--docs-reference-anchor-offset', Math.ceil(pinnedTop + content.offsetHeight + 8) + 'px');
+      };
+      const schedule = () => { if (!scheduled) { scheduled=true; requestAnimationFrame(sync); } };
+      frame.addEventListener('scroll',schedule,{passive:true});
+      new ResizeObserver(schedule).observe(sticky);
+      window.addEventListener('resize',schedule);
+      sync();
+      window.addEventListener('load', () => {
+        sync();
+        const target = document.querySelector<HTMLElement>(':target');
+        if (target && target.getBoundingClientRect().top < content.getBoundingClientRect().bottom && target.id !== '_top') target.scrollIntoView({block:'start'});
+      }, {once:true});
+    }
   }
   const actions = document.querySelector<HTMLElement>('main > .titleRow > .docs-title-actions');
   const titleRow = actions?.parentElement;

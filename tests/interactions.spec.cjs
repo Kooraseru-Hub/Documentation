@@ -396,3 +396,23 @@ test('inherited members mount, retain their links, and unmount after collapse',a
  await button.press('Space');
  await expect(panel).toHaveCount(0);
 });
+
+test('inheritance row pins during scroll without obscuring the initial title', async({page})=>{
+ test.skip(reference,'Candidate title visibility regression');
+ for(const [width,height] of [[1920,982],[390,844]]){
+  await page.setViewportSize({width,height});
+  await page.goto(candidateBase+'/base-part/');
+  const title=page.locator('#_top');
+  const bar=page.locator('.docs-api-sticky-content');
+  const frame=page.locator('.main-frame');
+  const visibleTitle=()=>title.evaluate(el=>{
+   const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+   return el===hit||el.contains(hit);
+  });
+  await expect.poll(visibleTitle).toBe(true);
+  await frame.evaluate(el=>el.scrollTop=1600);
+  await expect.poll(async()=>Math.round((await bar.boundingBox()).y)).toBe(72);
+  await frame.evaluate(el=>el.scrollTop=0);
+  await expect.poll(visibleTitle).toBe(true);
+ }
+});
