@@ -45,12 +45,12 @@ function compileReference(data,componentPrefix="../../components/",options={}){
     if(!data||typeof data.name!=="string"||!data.name.trim())throw Error("API source requires a name");
     const title=data.name,summary=markdown(data.summary,data.sourceUrl),description=markdown(data.description,data.sourceUrl),types=data.typeReferences||{};
     const definitions=data.sampleDefinitions||{},missing=new Set();
-    const lines=["---","title: "+json(title),"description: "+json(text(data.summary).replace(/\s+/g," ").slice(0,500)||title),"---","", "import ApiSummary from "+json(componentPrefix+"ApiSummary.astro")+";","import ApiMember from "+json(componentPrefix+"ApiMember.astro")+";","import ApiInteractions from "+json(componentPrefix+"ApiInteractions.astro")+";","","export const types = "+json(types)+";","",summary,""];
-    lines.splice(7,0,"import LuauPlayground from "+json(componentPrefix+"LuauPlayground.astro")+";");
-    if(data.tags?.length){lines.splice(7,0,"import ApiTags from "+json(componentPrefix+"ApiTags.astro")+";");lines.push('<div className="api-class-status" aria-label="Class tags"><ApiTags labels={'+json(data.tags.map(x=>String(x).replace(/([a-z])([A-Z])/g,"$1 $2")))+'} /></div>',"");}
+    const lines=["---","title: "+json(title),"description: "+json(text(data.summary).replace(/\s+/g," ").slice(0,500)||title),"docsLayout: reference","inheritance: "+json(data.inheritance || (data.inherits||[]).map(name=>({name}))),"---","", "import ApiSummary from "+json(componentPrefix+"ApiSummary.astro")+";","import ApiMember from "+json(componentPrefix+"ApiMember.astro")+";","import ApiInteractions from "+json(componentPrefix+"ApiInteractions.astro")+";","","export const types = "+json(types)+";","",summary,""];
+    lines.splice(lines.findIndex(line=>line.startsWith("import ")),0,"import LuauPlayground from "+json(componentPrefix+"LuauPlayground.astro")+";");
+    if(data.tags?.length){lines.splice(lines.findIndex(line=>line.startsWith("import ")),0,"import ApiTags from "+json(componentPrefix+"ApiTags.astro")+";");lines.push('<div className="api-class-status" aria-label="Class tags"><ApiTags labels={'+json(data.tags.map(x=>String(x).replace(/([a-z])([A-Z])/g,"$1 $2")))+'} /></div>',"");}
     if(data.items?.length){
         lines.push("## Summary","","### Items","","<ApiEnumTable items={"+json(data.items.map(x=>({name:x.name,value:x.value,description:text(x.summary),deprecated:(x.tags||[]).includes("Deprecated")})))+"} />","","## Usage","",description,"");
-        lines.splice(7,0,"import ApiEnumTable from "+json(componentPrefix+"ApiEnumTable.astro")+";");
+        lines.splice(lines.findIndex(line=>line.startsWith("import ")),0,"import ApiEnumTable from "+json(componentPrefix+"ApiEnumTable.astro")+";");
     }else{
         const ordering=data.type==="library"?[["functions","function"],...groups.filter(([k])=>k!=="functions")]:groups;
         const constants=new Set((data.constants||[]).map(x=>x.name));

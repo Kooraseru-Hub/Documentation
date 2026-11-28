@@ -103,6 +103,8 @@ jobs:
         run: |
           mkdir -p parity-visual
           mv .testivai parity-visual/static-witness
+          mkdir .testivai
+          cp parity-visual/static-witness/config.json .testivai/config.json
           if [ -d visual-report ]; then mv visual-report parity-visual/static-report; fi
       - name: Capture reference interactions
         id: reference_interactions

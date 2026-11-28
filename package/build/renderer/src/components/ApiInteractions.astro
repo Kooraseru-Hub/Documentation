@@ -12,6 +12,15 @@
       row.append(number,tokens);line.replaceWith(row);
     }
     if (!lines.length) continue;
+    const content = document.createElement('div');
+    content.className = 'contentShrunk';
+    const codeElement = pre.querySelector('code');
+    if (codeElement) {
+      content.append(...codeElement.childNodes);
+      codeElement.append(content);
+      const language = pre.dataset.language;
+      if (language) codeElement.classList.add('language-'+language);
+    }
     sample.setAttribute('data-collapsed', '');
 
     if (!pre.id) pre.id = 'docs-code-sample-' + ++sampleId;
@@ -53,6 +62,7 @@
       const wasCollapsed = sample.hasAttribute('data-collapsed');
       if (wasCollapsed) scrollTop = pre.scrollTop;
       sample.toggleAttribute('data-collapsed', !wasCollapsed);
+      content.classList.toggle('contentShrunk', !wasCollapsed);
       setToggleLabel(wasCollapsed);
       if (!wasCollapsed) pre.scrollTop = scrollTop;
     });
@@ -107,6 +117,30 @@
     el.addEventListener('blur',delayHide);
     if(el instanceof HTMLButtonElement)el.addEventListener('click',()=>show(el));
   }
+  // The narrow summary is a name-only list, not a horizontally compressed
+  // signature. Detach the desktop fragments without recreating their listeners.
+  const summaryMedia = matchMedia('(max-width: 599px)');
+  const summaryRows = [...document.querySelectorAll<HTMLElement>('[data-api-summary] [data-summary-signature]')].map(label => {
+    const link = label.querySelector('a');
+    const fragments = [...label.childNodes].filter(node => node !== link);
+    const compact = document.createElement('span');
+    compact.textContent = '()';
+    return {label, fragments, compact, callable: label.dataset.summarySignature === 'callable'};
+  });
+  function updateSummaryRows() {
+    hide();
+    for (const {label,fragments,compact,callable} of summaryRows) {
+      if (summaryMedia.matches) {
+        for (const fragment of fragments) fragment.remove();
+        if (callable) label.append(compact);
+      } else {
+        compact.remove();
+        label.append(...fragments);
+      }
+    }
+  }
+  summaryMedia.addEventListener('change', updateSummaryRows);
+  updateSummaryRows();
   card.addEventListener('pointerenter',()=>clearTimeout(timeout));
   card.addEventListener('pointerleave',delayHide);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});

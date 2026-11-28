@@ -26,6 +26,7 @@ test('measure article, headings and API components independently',async({page},i
      return [key,{tag:element.localName,rect:Object.fromEntries(['x','y','width','height'].map(k=>[k,Math.round(rect[k]*100)/100])),style:Object.fromEntries(properties.map(k=>[k,style[k]]))}];
     }));
    },{reference,properties,heading});
+   result.summaryRows=await page.locator(reference?'main table':'[data-api-summary] table').evaluateAll(tables=>tables.slice(0,3).map(t=>t.querySelector('tr')?.textContent));
    measurements[side][width]=result;
   }
  }
@@ -33,7 +34,8 @@ test('measure article, headings and API components independently',async({page},i
  for(const width of [1440,1920,390]){
   const reference=measurements.reference[width],candidate=measurements.candidate[width];
   const differences={};
-  for(const [key,expected] of Object.entries(reference)){
+  console.log('Summary text '+width+': '+JSON.stringify({reference:reference.summaryRows,candidate:candidate.summaryRows}));
+  for(const [key,expected] of Object.entries(reference).filter(([key])=>key!=='summaryRows')){
    const actual=candidate[key];
    if(!expected||!actual){differences[key]={reference:expected,candidate:actual};continue;}
    differences[key]={rect:[expected.rect,actual.rect],style:Object.fromEntries(properties.filter(p=>expected.style[p]!==actual.style[p]).map(p=>[p,[expected.style[p],actual.style[p]]]))};

@@ -364,3 +364,20 @@ test('code samples inside initially hidden API members receive overflow controls
  await expect(sample.getByRole('button', {name:'Collapse code block'})).toBeVisible();
  await expect.poll(async () => (await pre.boundingBox()).height).toBeGreaterThan(400);
 });
+
+test('API summary compacts on a narrow viewport and restores the full signature',async({page})=>{
+ const url=reference?sources.find(s=>s.id==='base-part').url:candidateBase+'/base-part/';
+ await page.setViewportSize({width:390,height:844});
+ await page.goto(url,{waitUntil:'load'});
+ const row=page.locator(reference?'main table tbody tr':'[data-api-summary] tbody tr').first();
+ await expect(row).toContainText('Anchored');
+ await expect(row).not.toContainText('boolean');
+ await page.setViewportSize({width:1920,height:982});
+ await expect(row).toContainText('boolean');
+ if(!reference){
+  await expect(page.getByRole('navigation',{name:'API inheritance'})).toContainText('PVInstance');
+  await expect(page.locator('main > .titleRow [data-docs-language]')).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  await expect(page.locator('main > .docs-mobile-article-actions [data-docs-language]')).toBeVisible();
+ }
+});

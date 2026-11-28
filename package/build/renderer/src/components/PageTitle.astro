@@ -1,10 +1,16 @@
 ---
 import DocumentationUtilities from './DocumentationUtilities.astro';
 import EditLink from './EditLink.astro';
-const {title}=Astro.props;
+const {title,reference=false,inheritance=[]}=Astro.props;
 const titleParts=title.split(/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/);
 const page=Astro.locals.docsPage;
 ---
+{reference && <div class="stickyBar docs-api-sticky-bar">
+  <nav class="docs-api-breadcrumb" aria-label="API inheritance">
+    {inheritance.map(ancestor=><span>{ancestor.href?<a href={ancestor.href}>{ancestor.name}</a>:ancestor.name}<span aria-hidden="true">/</span></span>)}
+    <span aria-current="page">{title}</span>
+  </nav>
+</div>}
 <div class="titleRow">
   <div class="titleContainer">
     <span class="MuiTypography-root Typography-h1-Typography-root-title MuiTypography-inherit" id="_top" lang={page?.contentLocale} role="heading" aria-level="1">{titleParts.map((part,index)=><>{index>0&&<wbr/>}{part}</>)}</span>
@@ -27,6 +33,22 @@ const page=Astro.locals.docsPage;
 </style>
 
 <script>
+  const mobile = matchMedia('(max-width: 599px)');
+  const actions = document.querySelector<HTMLElement>('main > .titleRow > .docs-title-actions');
+  const titleRow = actions?.parentElement;
+  const article = document.querySelector('main > .docs-article');
+  function placeActions() {
+    if (!actions || !titleRow || !article) return;
+    if (mobile.matches) {
+      actions.classList.add('docs-mobile-article-actions');
+      article.after(actions);
+    } else {
+      actions.classList.remove('docs-mobile-article-actions');
+      titleRow.append(actions);
+    }
+  }
+  mobile.addEventListener('change',placeActions);
+  placeActions();
   for (const table of document.querySelectorAll('.docs-article table:not(.api-enum-table):not(.MuiTable-root)')) {
     if (table.parentElement?.classList.contains('docs-table-scroll')) continue;
     const wrapper = document.createElement('div');

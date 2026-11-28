@@ -4,6 +4,9 @@
 
 name: UserInputService
 type: class
+inheritance:
+  - {name: Object, href: 'https://create.roblox.com/docs/reference/engine/classes/Object'}
+  - {name: Instance, href: 'https://create.roblox.com/docs/reference/engine/classes/Instance'}
 memory_category: Instances
 summary: |
   `UserInputService` is primarily used to detect the input types available on a

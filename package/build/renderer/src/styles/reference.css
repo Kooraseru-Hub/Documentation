@@ -395,3 +395,9 @@ a.api-type { cursor:pointer; }
 .api-reference-page .docs-article h2#summary{margin-top:36px;margin-bottom:24px;}
 .api-reference-page .docs-article h3.api-summary-heading{margin-top:0;margin-bottom:12px;}
 .docs-article [data-api-summary] .MuiTableCell-root{padding-block:8px;}
+
+/* API sample rows share the reference's content wrapper. */
+.docs-article .expressive-code pre code > .contentShrunk { min-width:max-content; }
+@media(max-width:599px) {
+  [data-api-summary] [data-summary-signature] > a { margin-inline-end:0; }
+}
