@@ -120,6 +120,11 @@ const base = import.meta.env.BASE_URL;
       input.focus();
     });
     dialog.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        dialog.close();
+        return;
+      }
       const links = Array.from(results.querySelectorAll('a'));
       if (event.target === input && (event.key === 'ArrowDown' || event.key === 'Enter') && links[0]) {
         event.preventDefault();
@@ -170,6 +175,7 @@ const base = import.meta.env.BASE_URL;
   label { display: block; margin-bottom: 6px; color: var(--docs-text); }
   .query-field { display: flex; gap: 8px; }
   input { min-width: 0; width: 100%; background: var(--docs-surface); border: 1px solid var(--docs-border); border-radius: 8px; padding: 9px 12px; }
+  input::-webkit-search-cancel-button { display: none; }
   ol { margin: 0; padding-inline-start: 1.4rem; }
   ol :global(li + li) { margin-top: 12px; }
   ol :global(p), p { color: var(--docs-muted); margin: 4px 0 0; }

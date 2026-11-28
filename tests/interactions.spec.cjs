@@ -200,6 +200,12 @@ test('mobile site search queries article text and follows a result', async ({ pa
  await expect(dialog.getByRole('link').first()).toBeFocused();
  await page.keyboard.press('ArrowUp');
  await expect(query).toBeFocused();
+ await query.press('Escape');
+ await expect(dialog).toBeHidden();
+ await expect(trigger).toBeFocused();
+ await trigger.click();
+ await expect(query).toBeEmpty();
+ await query.fill('anchored');
  await link.click();
  await expect(page).toHaveURL(candidateBase + '/base-part/');
 });
