@@ -1,0 +1,80 @@
+{
+  "title": "Engine",
+  "items": [
+    {
+      "label": "Engine API",
+      "children": [
+        {
+          "page": "engine-overview",
+          "label": "Overview"
+        },
+        {
+          "page": "engine-classes",
+          "label": "Classes",
+          "children": [
+            {
+              "page": "base-part"
+            },
+            {
+              "page": "tween-service"
+            },
+            {
+              "page": "user-input-service"
+            }
+          ]
+        },
+        {
+          "page": "engine-datatypes",
+          "label": "Data types",
+          "children": [
+            {
+              "page": "vector3"
+            }
+          ]
+        },
+        {
+          "page": "engine-enums",
+          "label": "Enums",
+          "children": [
+            {
+              "page": "material"
+            }
+          ]
+        },
+        {
+          "page": "engine-globals",
+          "label": "Globals"
+        },
+        {
+          "page": "engine-libraries",
+          "label": "Libraries",
+          "children": [
+            {
+              "page": "vector-library"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Guides",
+      "children": [
+        {
+          "page": "events"
+        },
+        {
+          "page": "materials"
+        }
+      ]
+    },
+    {
+      "label": "Release notes",
+      "children": [
+        {
+          "label": "Overview",
+          "href": "https://create.roblox.com/docs/release-notes"
+        }
+      ]
+    }
+  ]
+}

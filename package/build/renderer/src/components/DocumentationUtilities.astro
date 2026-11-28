@@ -2,25 +2,19 @@
 import DocumentationFeedback from './DocumentationFeedback.astro';
 const language=Astro.locals.docsPage?.locale||'en';
 const variants=Astro.locals.docsPage?.variants||[{locale:language,href:Astro.url.pathname}];
-const languageLabel=(code:string)=>new Intl.DisplayNames([code],{type:'language'}).of(code)||code;
-const configured=(process.env.DOCS_TRANSLATION_LANGUAGES||'de,es,fr,id,it,ja,ko,pl,pt-BR,ru,th,tr,vi,zh-Hans,zh-Hant').split(',').map(x=>x.trim()).filter(Boolean);
-const automatic=Intl.getCanonicalLocales(configured).filter(code=>!variants.some(v=>v.locale===code));
+const order=(process.env.DOCS_LOCALES||'en').split(',').map(x=>x.trim()).filter(Boolean);
+const languageLabel=code=>{const name=new Intl.DisplayNames([code],{type:'language'}).of(code)||code;return name.charAt(0).toLocaleUpperCase(code)+name.slice(1);};
 ---
 <div class="docs-outline-utilities" data-docs-language={language}>
   <details>
-    <summary aria-label="Documentation language"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M9 3v2M5 8c2 4 4 6 8 8M13 5C12 11 8 15 3 17M13 21l4-10 4 10m-6-4h4"/></svg><span data-language-label>{languageLabel(language)}</span></summary>
-    <div class="docs-language-options">
-      {variants.map(variant=><a lang={variant.locale} hreflang={variant.locale} href={variant.href} aria-current={variant.locale===language?'page':undefined}>{languageLabel(variant.locale)}</a>)}
-      <div data-machine-languages hidden>
-        <span class="docs-language-caption">Automatic translation</span>
-        {automatic.map(code=><button type="button" data-translate-to={code} lang={code} disabled>{languageLabel(code)}</button>)}
-      </div>
-      <p data-language-status role="status" hidden></p>
-    </div>
+    <summary aria-label="Documentation language"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M9 3v2M5 8c2 4 4 6 8 8M13 5C12 11 8 15 3 17M13 21l4-10 4 10m-6-4h4"/></svg><span>{languageLabel(language)}</span></summary>
+    <div class="docs-language-options"><span class="docs-language-caption">Select language</span>{order.map(code=>{const variant=variants.find(v=>v.locale===code);return variant?<a lang={code} hreflang={code} href={variant.href} aria-current={code===language?'page':undefined}>{languageLabel(code)}</a>:<span class="docs-language-unavailable" lang={code} aria-disabled="true" title="Translation not yet published for this page">{languageLabel(code)}</span>;})}</div>
   </details>
   <DocumentationFeedback/>
 </div>
 <script>
-  import { bindTranslation } from '../data/translation.mjs';
-  for(const element of document.querySelectorAll<HTMLElement>('[data-docs-language]'))bindTranslation(element);
+  for(const details of document.querySelectorAll<HTMLDetailsElement>('[data-docs-language] details')){
+    document.addEventListener('pointerdown',event=>{if(!details.contains(event.target as Node))details.open=false;});
+    details.addEventListener('keydown',event=>{if(event.key==='Escape'){details.open=false;details.querySelector('summary')?.focus();}});
+  }
 </script>

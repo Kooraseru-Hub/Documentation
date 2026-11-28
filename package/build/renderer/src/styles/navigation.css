@@ -87,3 +87,29 @@ docs-mobile-toc .api-toc-member:not(:has(.api-icon)) { padding-inline-start:41px
 .right-sidebar-panel{padding-inline:12px 12px;}
 docs-toc a{margin:0 0 4px;min-height:28px;padding:4px 8px;}
 docs-toc a[href='#_top'][aria-current=true]{background:transparent;font-weight:700;}
+
+/* Sidebar groups and nested category navigation. */
+.sidebar-content{padding:8px 16px 16px;}
+.sidebar-content .docs-reference-rail-header{min-height:54px;padding:0 8px;}
+.sidebar-content .docs-search{margin:12px 0 28px;}
+.sidebar-content .docs-search-open{width:100%;padding:8px 0;min-height:36px;border:0;border-bottom:1px solid var(--docs-border);border-radius:0;color:var(--docs-muted);font-size:16px;text-align:start;}
+.sidebar-content .docs-search-open:hover{color:var(--docs-heading);border-bottom-color:var(--docs-text);}
+.sidebar-content .docs-nav-tree li{margin:0;}
+.sidebar-content .docs-nav-tree a{padding:4px 8px;border-radius:8px;line-height:21px;font-size:14px;font-weight:400;}
+.sidebar-content .docs-nav-tree a[aria-current=page]{font-weight:500;}
+.sidebar-content .group-label{display:block;padding:0 0 12px;color:var(--docs-text);font-weight:600;}
+.sidebar-content .docs-nav-group+.docs-nav-group{margin-top:24px;}
+.sidebar-content .docs-nav-group>ul{margin:0;}
+.sidebar-content details>summary{display:flex;align-items:center;gap:4px;padding:0 6px 0 0;list-style:none;cursor:pointer;border-radius:8px;}
+.sidebar-content details>summary::-webkit-details-marker{display:none;}
+.sidebar-content details>summary:hover,.sidebar-content .docs-nav-active>details>summary{background:var(--docs-hover);}
+.sidebar-content details>summary>a{flex:1;min-width:0;background:transparent!important;}
+.sidebar-content .docs-nav-chevron{display:block;width:20px;text-align:center;font-size:20px;line-height:24px;}
+.sidebar-content details[open]>summary>.docs-nav-chevron{transform:rotate(90deg);}
+.sidebar-content details>ul{margin:4px 0 6px 12px;padding-inline-start:8px;border-inline-start:1px solid var(--docs-border);}
+.titleRow .docs-language-options{min-width:190px;max-height:min(75dvh,660px);padding:6px 0;border-radius:8px;}
+.titleRow .docs-language-options a,.titleRow .docs-language-options .docs-language-unavailable{display:block;padding:9px 16px;color:var(--docs-text);line-height:20px;white-space:nowrap;font-weight:400;}
+.titleRow .docs-language-options .docs-language-unavailable{opacity:.45;cursor:not-allowed;}
+.titleRow .docs-language-options .docs-language-caption{padding:10px 16px;color:var(--docs-muted);}
+
+.docs-title-actions .docs-edit-link{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:4px;white-space:nowrap;}.docs-title-actions .docs-edit-link:hover{background:var(--docs-hover);}

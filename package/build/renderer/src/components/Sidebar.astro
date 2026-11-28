@@ -1,7 +1,28 @@
 ---
 import {routeFor} from '../data/navigation.mjs';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import DocsSearch from './DocsSearch.astro';
+import SidebarTree from './SidebarTree.astro';
 const {entries,current}=Astro.props;
+const base=import.meta.env.BASE_URL;
+const configPath=process.env.DOCS_NAVIGATION;
+const config=configPath?JSON.parse(readFileSync(resolve(process.env.DOCS_ROOT||process.cwd(),configPath),'utf8')):null;
 const visible=entries.filter(entry=>!entry.data.sidebar?.hidden).sort((a,b)=>(a.data.sidebar?.order??0)-(b.data.sidebar?.order??0)||a.data.title.localeCompare(b.data.title));
+const byKey=new Map(visible.map(entry=>[entry.data.translationKey||entry.id,entry]));
+const used=new Set();
+function node(item){
+  const entry=item.page?byKey.get(item.page):null;
+  if(item.page&&!entry)throw Error('Unknown documentation navigation page: '+item.page);
+  if(entry)used.add(entry.id);
+  const children=(item.children||[]).map(node);
+  return {label:item.label||entry?.data.sidebar?.label||entry?.data.title,href:entry?base+(routeFor(entry.id)?routeFor(entry.id)+'/':''):item.href,active:entry?.id===current,children,group:!entry&&!item.href};
+}
+const nodes=(config?.items||[]).map(node);
+for(const entry of visible.filter(x=>!used.has(x.id)))nodes.push(node({page:entry.data.translationKey||entry.id}));
 ---
-<div class="sidebar-content"><div class="docs-reference-rail-header"><span>Documentation</span></div>
-<nav aria-label="Documentation pages"><ul>{visible.map(entry=><li><a href={import.meta.env.BASE_URL+(routeFor(entry.id)?routeFor(entry.id)+'/':'')} aria-current={entry.id===current?'page':undefined}>{entry.data.sidebar?.label||entry.data.title}</a></li>)}</ul></nav></div>
+<div class="sidebar-content">
+  <div class="docs-reference-rail-header"><span>{config?.title||'Documentation'}</span></div>
+  <DocsSearch/>
+  <nav aria-label="Documentation pages"><SidebarTree nodes={nodes}/></nav>
+</div>

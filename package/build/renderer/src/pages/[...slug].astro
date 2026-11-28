@@ -1,5 +1,6 @@
 ---
 import {getCollection,render} from 'astro:content';
+import {getRelativeLocaleUrl} from 'astro:i18n';
 import PageFrame from '../components/PageFrame.astro';
 import PageTitle from '../components/PageTitle.astro';
 import EditLink from '../components/EditLink.astro';
@@ -19,12 +20,15 @@ const {entry,entries}=Astro.props;
 const {Content,headings}=await render(entry);
 const locale=entry.data.locale||'en';
 const translationKey=entry.data.translationKey||entry.id;
-const variants=entries.filter(x=>(x.data.translationKey||x.id)===translationKey).map(x=>({locale:x.data.locale||'en',href:import.meta.env.BASE_URL+(routeFor(x.id)?routeFor(x.id)+'/':'')}));
+const defaultLocale=process.env.DOCS_DEFAULT_LOCALE||'en';
+const variantPath=x=>{const route=routeFor(x.id);return x.data.locale===defaultLocale?route:route.replace(new RegExp('^'+x.data.locale.toLowerCase()+'(?:/|$)'),'');};
+const variants=entries.filter(x=>(x.data.translationKey||x.id)===translationKey).map(x=>({locale:x.data.locale||defaultLocale,href:getRelativeLocaleUrl(x.data.locale||defaultLocale,variantPath(x))}));
 if(new Set(variants.map(x=>x.locale)).size!==variants.length)throw Error('Duplicate localized page: '+translationKey);
 const localized=new Map(entries.filter(x=>x.data.locale==='en').map(x=>[x.data.translationKey||x.id,x]));
 for(const x of entries.filter(x=>x.data.locale===locale))localized.set(x.data.translationKey||x.id,x);
+const localRoutes=Object.fromEntries(entries.filter(x=>x.data.locale===defaultLocale).map(x=>{const target=localized.get(x.data.translationKey||x.id)||x;return ['/'+(routeFor(x.id)?routeFor(x.id)+'/':''),getRelativeLocaleUrl(target.data.locale||defaultLocale,variantPath(target))];}));
 const layout=entry.data.docsLayout||(headings.some(h=>h.slug.endsWith('-reference'))?'reference':'article');
-Astro.locals.docsPage={title:entry.data.title,id:entry.id,filePath:entry.filePath,locale,variants,layout};
+Astro.locals.docsPage={title:entry.data.title,id:entry.id,filePath:entry.filePath,locale,variants,layout,localRoutes};
 const items=buildOutline(headings);
 if(layout!=='reference')items.shift();
 const toc=items.length?{items}:null;
@@ -32,6 +36,5 @@ const toc=items.length?{items}:null;
 <PageFrame title={entry.data.title} description={entry.data.description} entries={[...localized.values()]} current={entry.id} toc={toc}>
   <PageTitle title={entry.data.title}/>
   <div class="docs-article"><Content/></div>
-  <footer class="docs-article-footer"><EditLink/></footer>
   <ApiInteractions/>
 </PageFrame>

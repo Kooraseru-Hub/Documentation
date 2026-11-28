@@ -6,4 +6,4 @@ const base=process.env.DOCS_EDIT_URL||(/^\w[\w.-]*\/[\w.-]+$/.test(repository)?'
 const relative=page?.filePath?.split('/src/content/docs/').at(-1)?.replace(/^src\/content\/docs\//,'');
 const href=base&&relative&&!relative.startsWith('/')?new URL(relative,base).href:undefined;
 ---
-{href&&<a class="docs-edit-link" href={href}>Edit page</a>}
+{href&&<a class="docs-edit-link" href={href}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L20 8l-4-4L5 15z"/></svg> Edit</a>}

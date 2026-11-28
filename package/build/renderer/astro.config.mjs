@@ -28,6 +28,11 @@ export default defineConfig({
   cacheDir: resolve(repositoryRoot, process.env.DOCS_CACHE || 'build/cache/astro'),
   site,
   base,
+  i18n: {
+    defaultLocale: process.env.DOCS_DEFAULT_LOCALE || 'en',
+    locales: Intl.getCanonicalLocales((process.env.DOCS_LOCALES || 'en').split(',').map(x=>x.trim()).filter(Boolean)),
+    routing: { prefixDefaultLocale: false }
+  },
   markdown: { processor: unified({ rehypePlugins: [documentationTypography] }) },
   integrations: [
     expressiveCode({
