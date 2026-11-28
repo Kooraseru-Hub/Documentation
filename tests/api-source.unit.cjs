@@ -18,3 +18,8 @@ test('reference YAML emits rich member parameter and enum item slots',()=>{
  assert.match(result,/\*\*Important\*\*/);
  assert.match(compileReference({name:'Enum',items:[{name:'X',value:1,summary:'Item'}]}),/<ApiEnumItem name=\{"X"\}/);
 });
+
+test('inherited-only classes have a summary and descendants',()=>{
+ const result=compileReference({name:'Child',inherits:['Parent'],descendants:['Grandchild'],inheritedMembers:[{name:'Parent',href:'/parent/',members:[{kind:'property',signature:'Value: number',href:'/parent/#value'}]}]});
+ assert.match(result,/## Summary/);assert.match(result,/### Inherited members/);assert.match(result,/### Inherited by/);assert.match(result,/<ApiDescendants names=\{\["Grandchild"\]\}/);
+});

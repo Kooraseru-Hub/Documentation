@@ -169,7 +169,7 @@
   // Keep the generated heading anchors and our shared scrollspy. Mark actual
   // summary groups and member headings, including their heading wrappers.
   const members = [...document.querySelectorAll<HTMLElement>('[data-api-member]')];
-  if(members.length){
+  if(document.documentElement.dataset.docsLayout==='reference'){
     document.documentElement.classList.add('api-reference-page');
     const tocLinks=[...document.querySelectorAll<HTMLAnchorElement>('docs-toc a[href^="#"], docs-mobile-toc a[href^="#"]')];
     const headingFor=(id:string)=>document.getElementById(id);

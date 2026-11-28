@@ -1,0 +1,5 @@
+---
+import {resolveDocHref} from '../data/navigation.mjs';
+const {names,types={}}=Astro.props;
+---
+<p>{names.map((name,index)=><>{index>0&&', '}{types[name]?.href?<a href={resolveDocHref(types[name].href,import.meta.env.BASE_URL,Astro.locals.docsPage?.localRoutes)}>{name}</a>:name}</>)}</p>

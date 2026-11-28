@@ -10,3 +10,9 @@ export function buildOutline(headings){
   }
   return root;
 }
+
+export function resolveDocHref(href,base,localRoutes={}){
+  if(!href.startsWith('/')||href.startsWith('//'))return href;
+  const url=new URL(href,'https://docs.invalid');
+  return (localRoutes[url.pathname]||base+url.pathname.slice(1))+url.search+url.hash;
+}

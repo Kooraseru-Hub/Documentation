@@ -55,7 +55,7 @@ function compileReference(data,componentPrefix="../../components/",options={}){
     if(!data||typeof data.name!=="string"||!data.name.trim())throw Error("API source requires a name");
     const title=data.name,summary=markdown(data.summary,data.sourceUrl),description=markdown(data.description,data.sourceUrl),types=data.typeReferences||{};
     const definitions=data.sampleDefinitions||{},missing=new Set();
-    const lines=["---","title: "+json(title),"description: "+json(text(data.summary).replace(/\s+/g," ").slice(0,500)||title),"docsLayout: reference","inheritance: "+json(data.inheritance || (data.inherits||[]).map(name=>({name}))),"---","", "import ApiSummary from "+json(componentPrefix+"ApiSummary.astro")+";","import ApiMember from "+json(componentPrefix+"ApiMember.astro")+";","import ApiInteractions from "+json(componentPrefix+"ApiInteractions.astro")+";","","export const types = "+json(types)+";","",summary,""];
+    const lines=["---","title: "+json(title),"description: "+json(text(data.summary).replace(/\s+/g," ").slice(0,500)||title),"docsLayout: reference","inheritance: "+json(data.inheritance || (data.inherits||[]).map(name=>({name,href:types[name]?.href}))),"---","", "import ApiSummary from "+json(componentPrefix+"ApiSummary.astro")+";","import ApiMember from "+json(componentPrefix+"ApiMember.astro")+";","import ApiInteractions from "+json(componentPrefix+"ApiInteractions.astro")+";","","export const types = "+json(types)+";","",summary,""];
     lines.splice(lines.findIndex(line=>line.startsWith("import ")),0,"import LuauPlayground from "+json(componentPrefix+"LuauPlayground.astro")+";");
     for(const component of ["ApiParameterTable","ApiParameter","ApiReturns","ApiReturn","ApiInheritedGroup"])lines.splice(lines.findIndex(line=>line.startsWith("import ")),0,"import "+component+" from "+json(componentPrefix+component+".astro")+";");
     if(data.tags?.length){lines.splice(lines.findIndex(line=>line.startsWith("import ")),0,"import ApiTags from "+json(componentPrefix+"ApiTags.astro")+";");lines.push('<div className="api-class-status" aria-label="Class tags"><ApiTags labels={'+json(data.tags.map(x=>String(x).replace(/([a-z])([A-Z])/g,"$1 $2")))+'} /></div>',"");}
@@ -74,7 +74,7 @@ function compileReference(data,componentPrefix="../../components/",options={}){
             const m=entry(x,kind,data.sourceUrl);const slug=kind==="operator"?"operator":m.name.toLowerCase().replace(/[^a-z0-9_-]+/g,"-").replace(/^-|-$/g,"")||kind;
             const occurrence=(used.get(slug)||0)+1;used.set(slug,occurrence);m.id=slug+(occurrence>1?"-"+occurrence:"");return m;
         })]);
-        if(sections.length)lines.push("## Summary","");
+        if(sections.length||data.inheritedMembers?.length||data.descendants?.length)lines.push("## Summary","");
         for(const [key,members] of sections)lines.push("### "+label(key),"","<ApiSummary types={types} members={"+json(members.map(m=>({kind:m.kind,signature:m.summarySignature,href:"#"+m.id,deprecated:m.deprecated,description:m.summary})))+"} />","");
         if(data.inheritedMembers?.length){
             lines.push("### Inherited members","");
@@ -82,6 +82,10 @@ function compileReference(data,componentPrefix="../../components/",options={}){
                 const props={id:"inherited-"+group.name.toLowerCase(),name:group.name,href:group.href,count:group.members.length};
                 lines.push("<ApiInheritedGroup "+Object.entries(props).map(([key,value])=>key+"={"+json(value)+"}").join(" ")+">","<ApiSummary types={types} members={"+json(group.members)+"} />","</ApiInheritedGroup>","");
             }
+        }
+        if(data.descendants?.length){
+            lines.splice(lines.findIndex(line=>line.startsWith("import ")),0,"import ApiDescendants from "+json(componentPrefix+"ApiDescendants.astro")+";");
+            lines.push("### Inherited by","","<ApiDescendants names={"+json(data.descendants)+"} types={types} />","");
         }
         if(description&&description!==summary)lines.push(description,"");
         const pageSamples=[];appendSamples(pageSamples,data.code_samples,definitions,missing);

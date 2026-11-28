@@ -1,4 +1,5 @@
 ---
+import {resolveDocHref} from '../data/navigation.mjs';
 import DocumentationUtilities from './DocumentationUtilities.astro';
 import EditLink from './EditLink.astro';
 import MobileTableOfContents from './MobileTableOfContents.astro';
@@ -10,7 +11,7 @@ const page=Astro.locals.docsPage;
   <div class="docs-api-sticky-content"><div class="docs-api-inheritance">
     <nav class="docs-api-breadcrumb" aria-label="API inheritance">
       <ol>
-        {inheritance.map(ancestor=><><li>{ancestor.href?<a href={ancestor.href}>{ancestor.name}</a>:ancestor.name}</li><li class="docs-api-breadcrumb-separator" aria-hidden="true">/</li></>)}
+        {inheritance.map(ancestor=><><li>{ancestor.href?<a href={resolveDocHref(ancestor.href,import.meta.env.BASE_URL,Astro.locals.docsPage?.localRoutes)}>{ancestor.name}</a>:ancestor.name}</li><li class="docs-api-breadcrumb-separator" aria-hidden="true">/</li></>)}
         <li aria-current="page" data-api-breadcrumb-page>{title}</li>
       </ol>
     </nav>
