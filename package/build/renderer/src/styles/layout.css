@@ -151,3 +151,20 @@ main{font-size:14px;line-height:1.4;color:var(--docs-title);}
 @media(max-width:599px){.docs-api-sticky-bar{padding-block-end:40px;}.docs-api-breadcrumb{line-height:20px;}}
 /* Guides retain their utility controls below the title at narrow widths. */
 @media(max-width:599px){html:not([data-docs-layout=reference]) main>.titleRow{gap:0;}html:not([data-docs-layout=reference]) .docs-article{margin-top:24px;}}
+
+/* The reference outline is anchored to the inheritance bar, not the viewport. */
+html[data-docs-layout="reference"] .main-frame{scroll-padding-top:var(--docs-reference-anchor-offset,var(--docs-anchor-offset));}
+.docs-api-inheritance{flex:1;min-width:0;}
+.docs-api-breadcrumb ol{display:flex;flex-wrap:wrap;align-items:center;list-style:none;margin:0;padding:0;gap:0;}
+.docs-api-breadcrumb li{white-space:nowrap;line-height:24px;}
+.docs-api-breadcrumb-separator{display:flex;justify-content:center;width:24px;flex:none;}
+.docs-api-sticky-bar{gap:24px;}
+.docs-reference-mobile-toc{flex:none;align-self:flex-start;position:relative;}
+.docs-reference-mobile-toc > nav{position:relative;inset:auto;width:auto;background:transparent;z-index:auto;}
+.docs-reference-mobile-toc > nav > details > summary{height:28px;width:28px;padding:4px;border:0;border-radius:4px;justify-content:center;background:transparent;}
+.docs-reference-mobile-toc > nav > details > summary:hover{background:var(--docs-hover);}
+.docs-reference-mobile-toc .docs-mobile-toc-label,.docs-reference-mobile-toc .docs-mobile-toc-current{display:none;}
+.docs-reference-mobile-toc .docs-compact-toc-icon{display:block;}
+.docs-reference-mobile-toc .docs-mobile-toc-dropdown{position:absolute;top:calc(100% + 4px);inset-inline-end:0;width:min(329px,calc(100vw - 40px));border:1px solid var(--docs-border);border-radius:4px;z-index:var(--sl-z-index-toc);}
+@media(max-width:109.999rem){.docs-api-sticky-bar{align-items:flex-start;}}
+@media(max-width:599px){.docs-api-sticky-bar{padding:8px 0 32px;align-items:flex-start;min-height:68px;}.docs-api-inheritance{align-self:flex-start;min-height:28px;display:flex;align-items:center;}.docs-reference-mobile-toc{align-self:center;}}

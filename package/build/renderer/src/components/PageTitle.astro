@@ -1,15 +1,21 @@
 ---
 import DocumentationUtilities from './DocumentationUtilities.astro';
 import EditLink from './EditLink.astro';
-const {title,reference=false,inheritance=[]}=Astro.props;
+import MobileTableOfContents from './MobileTableOfContents.astro';
+const {title,reference=false,inheritance=[],toc}=Astro.props;
 const titleParts=title.split(/(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/);
 const page=Astro.locals.docsPage;
 ---
 {reference && <div class="stickyBar docs-api-sticky-bar">
-  <nav class="docs-api-breadcrumb" aria-label="API inheritance">
-    {inheritance.map(ancestor=><span>{ancestor.href?<a href={ancestor.href}>{ancestor.name}</a>:ancestor.name}<span aria-hidden="true">/</span></span>)}
-    <span aria-current="page">{title}</span>
-  </nav>
+  <div class="docs-api-inheritance">
+    <nav class="docs-api-breadcrumb" aria-label="API inheritance">
+      <ol>
+        {inheritance.map(ancestor=><><li>{ancestor.href?<a href={ancestor.href}>{ancestor.name}</a>:ancestor.name}</li><li class="docs-api-breadcrumb-separator" aria-hidden="true">/</li></>)}
+        <li aria-current="page">{title}</li>
+      </ol>
+    </nav>
+  </div>
+  <MobileTableOfContents toc={toc} reference={true}/>
 </div>}
 <div class="titleRow">
   <div class="titleContainer">
@@ -34,6 +40,20 @@ const page=Astro.locals.docsPage;
 
 <script>
   const mobile = matchMedia('(max-width: 599px)');
+  const sticky = document.querySelector<HTMLElement>('.docs-api-sticky-bar');
+  if (sticky) {
+    const syncOffset = () => {
+      const top = parseFloat(getComputedStyle(sticky).top) || 0;
+      document.documentElement.style.setProperty('--docs-reference-anchor-offset', (top + sticky.offsetHeight) + 'px');
+    };
+    new ResizeObserver(syncOffset).observe(sticky);
+    syncOffset();
+    window.addEventListener('load', () => {
+      syncOffset();
+      const target = document.querySelector<HTMLElement>(':target');
+      if (target && target.getBoundingClientRect().top < sticky.getBoundingClientRect().bottom && target.id !== '_top') target.scrollIntoView({block:'start'});
+    }, {once:true});
+  }
   const actions = document.querySelector<HTMLElement>('main > .titleRow > .docs-title-actions');
   const titleRow = actions?.parentElement;
   const article = document.querySelector('main > .docs-article');

@@ -1,15 +1,15 @@
 ---
 import TocList from './TocList.astro';
 import TocController from './TocController.astro';
-const {toc}=Astro.props;
+const {toc,reference=false}=Astro.props;
 ---
-{toc && <docs-mobile-toc>
+{toc && <docs-mobile-toc class:list={{"docs-reference-mobile-toc":reference}}>
   <nav aria-label="On this page">
     <details>
-      <summary aria-label="On this page">
+      <summary aria-label={reference?"Table of Contents":"On this page"}>
         <span class="docs-mobile-toc-label">On this page <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></span>
         <span class="docs-mobile-toc-current"></span>
-        <svg class="docs-compact-toc-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6h12M9 12h12M9 18h12M3 6h2M3 12h2M3 18h2"/></svg>
+        <svg class="docs-compact-toc-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M17.5 5.8335H5.8333V7.5002H17.5ZM17.5 9.1668H5.8333V10.8335H17.5ZM17.5 12.5002H5.8333V14.1668H17.5ZM2.5 5.8335H4.1667V7.5002H2.5ZM2.5 9.1668H4.1667V10.8335H2.5ZM2.5 12.5002H4.1667V14.1668H2.5Z"/></svg>
       </summary>
       <div class="docs-mobile-toc-dropdown"><TocList items={toc.items}/></div>
     </details>
