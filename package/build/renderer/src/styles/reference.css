@@ -312,6 +312,9 @@ a.api-type { cursor:pointer; }
 [data-api-member] .toggleIcon svg {width:20px;height:20px;fill:currentColor;transform:translateY(1px);}
 [data-api-member] .toggleIcon:hover {color:var(--docs-heading);}
 [data-api-member] .MuiCollapse-root[hidden] {display:none!important;}
+[data-api-member][data-deprecated] > .MuiCollapse-root {
+  transition: height 0ms cubic-bezier(.4, 0, .2, 1);
+}
 [data-api-member] .MuiCollapse-wrapperInner > .section {margin:0 0 24px;}
 .docs-article [data-api-member] .section > p:first-child {margin-top:0;}
 .docs-article [data-api-member] .section > :last-child {margin-bottom:0;}

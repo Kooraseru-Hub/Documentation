@@ -21,7 +21,8 @@ for(const scenario of scenarios){
   const source=sources.find(x=>x.id===scenario.id),candidate=candidates.find(x=>x.id===scenario.id);
   const url=reference?source.url:new URL(candidate.route,candidateBase).href;
   expect((await page.goto(url,{waitUntil:'load',timeout:60000}))?.ok()).toBeTruthy();
-  await expect(page.locator('main').first()).toBeVisible({timeout:30000});
+  await expect(page.locator(reference?'main#main':'main')).toBeVisible({timeout:30000});
+  await expect(page).toHaveURL(url);
   await page.evaluate(()=>document.fonts.ready);
   let target=page.locator(reference?scenario.reference:scenario.candidate);
   if(scenario.text)target=target.filter({hasText:new RegExp('^'+scenario.text.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&')+'$')});
@@ -80,6 +81,58 @@ test('reference search filters in place and clears explicitly', async ({ page })
  await expect(clear).toBeHidden();
  await expect(page.getByText('No results found', { exact: true })).toBeHidden();
  await expect(page.locator('main').first()).toBeVisible();
+});
+
+test('deprecated API members animate their measured content height', async ({ page }) => {
+ const source = sources.find(item => item.id === 'base-part');
+ const candidate = candidates.find(item => item.id === source.id);
+ const url = reference ? source.url : new URL(candidate.route, candidateBase).href;
+ await page.setViewportSize({ width: 1920, height: 982 });
+ expect((await page.goto(url, { waitUntil: 'load', timeout: 60000 }))?.ok()).toBeTruthy();
+ await expect(page).toHaveURL(url);
+
+ for (const id of ['BackParamA', 'BreakJoints']) {
+  const member = page.locator(reference
+   ? `div:has(> div[class*="-titleSection"] #${id})`
+   : `[data-api-member="${id.toLowerCase()}"]`);
+  const toggle = member.getByRole('button', { name: /^(Show|Hide) details$/i });
+  const details = member.locator(':scope > .MuiCollapse-root');
+  await expect(toggle).toHaveAccessibleName('Show details');
+  await expect(details).toBeHidden();
+  await member.evaluate(element => {
+   let height = 0;
+   element.addEventListener('transitionrun', event => {
+    const body = event.target;
+    if (event.propertyName === 'height' && body.parentElement === element) {
+     height = parseFloat(body.style.height);
+    }
+   });
+   element.addEventListener('transitionend', event => {
+    const body = event.target;
+    if (event.propertyName !== 'height' || body.parentElement !== element) return;
+    const style = getComputedStyle(body);
+    element.setAttribute('data-transition-probe', JSON.stringify({
+     height,
+     duration: event.elapsedTime * 1000,
+     easing: style.transitionTimingFunction,
+    }));
+   }, { capture: true });
+  });
+  await toggle.press('Enter');
+  await expect(toggle).toHaveAccessibleName('Hide details');
+  await expect(toggle).toBeFocused();
+  await expect(details).toBeVisible();
+  await expect(member).toHaveAttribute('data-transition-probe', /./);
+  const transition = JSON.parse(await member.getAttribute('data-transition-probe'));
+  expect(transition.height).toBeGreaterThan(0);
+  const units = transition.height / 36;
+  expect(transition.duration).toBeCloseTo(Math.min(3000, Math.round(40 + 150 * units ** 0.25 + 2 * units)), 5);
+  expect(transition.easing).toBe('cubic-bezier(0.4, 0, 0.2, 1)');
+  await toggle.press('Space');
+  await expect(toggle).toHaveAccessibleName('Show details');
+  await expect(toggle).toBeFocused();
+  await expect(details).toBeHidden();
+ }
 });
 
 test('local navigation and published locale links',async({page})=>{
