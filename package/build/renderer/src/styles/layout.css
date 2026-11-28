@@ -47,6 +47,27 @@ main{min-width:0;max-inline-size:100%;overflow-wrap:break-word;flex:1;max-width:
 .docs-project-link,.docs-project-toggle{display:flex;align-items:center;gap:12px;white-space:nowrap;overflow:hidden;color:var(--docs-heading);font:600 14px/1.4 var(--sl-font);padding:10px 12px;border:0;border-radius:8px;background:none;text-decoration:none;}
 .docs-project-link svg,.docs-project-toggle svg{flex-shrink:0;}
 .docs-project-link[aria-current],.docs-project-link:hover,.docs-project-toggle:hover{background:var(--docs-hover);}
+.docs-project-tooltip {
+  position: fixed;
+  z-index: 1;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--docs-tooltip-bg);
+  color: var(--docs-tooltip-text);
+  font: 400 12px/1.4 var(--sl-font);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+  transform-origin: left center;
+  transition: opacity 100ms cubic-bezier(.4, 0, .2, 1), transform 67ms cubic-bezier(.4, 0, .2, 1);
+}
+@starting-style {
+  .docs-project-tooltip { opacity: 0; transform: translateY(-50%) scale(.75); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-project-tooltip { transition: none; }
+}
 .docs-project-toggle{margin-top:auto;}
 [data-project-rail-collapsed] .docs-project-rail{padding-inline:8px;}
 [data-project-rail-collapsed] .docs-project-rail :is(a,button)>span{display:none;}

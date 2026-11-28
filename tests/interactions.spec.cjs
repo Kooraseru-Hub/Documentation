@@ -249,3 +249,72 @@ test('regional language selection survives reopening and untranslated pages', as
   await restored.close();
  }
 });
+
+test('code sample keeps its scroll position after expanding and collapsing', async ({ page }) => {
+ const source = sources.find(item => item.id === 'base-part');
+ const candidate = candidates.find(item => item.id === source.id);
+ const url = reference ? source.url : new URL(candidate.route, candidateBase).href;
+ await page.setViewportSize({ width: 1920, height: 982 });
+ expect((await page.goto(url, { waitUntil: 'load', timeout: 60000 }))?.ok()).toBeTruthy();
+ const member = page.locator(reference
+  ? 'div:has(> div[class*="-titleSection"] #Anchored)'
+  : '[data-api-member="anchored"]');
+ const pre = member.locator('pre');
+ const toggle = member.getByRole('button', { name: /^(Expand|Collapse) code block$/ });
+ await expect(toggle).toHaveAccessibleName('Expand code block');
+ const block = await pre.boundingBox();
+ const initialHeight = block.height;
+ expect(initialHeight).toBe(400);
+ const copy = member.getByRole('button', { name: 'Copy code to clipboard' });
+ for (const [control, inset] of [[toggle, 48], [copy, 20]]) {
+  const box = await control.boundingBox();
+  expect([box.width, box.height]).toEqual([24, 24]);
+  expect(box.y - block.y).toBe(8);
+  expect(block.x + block.width - box.x - box.width).toBe(inset);
+ }
+ const scrollPosition = (position) => pre.evaluate((block, position) => {
+  const scroller = [block, ...block.querySelectorAll('*')].find(el => el.scrollHeight > el.clientHeight && getComputedStyle(el).overflowY === 'auto');
+  if (!scroller) return null;
+  if (position !== null) scroller.scrollTop = position;
+  return scroller.scrollTop;
+ }, position);
+ expect(await scrollPosition(130)).toBe(130);
+ await toggle.click();
+ await expect(toggle).toHaveAccessibleName('Collapse code block');
+ expect((await pre.boundingBox()).height).toBeGreaterThan(initialHeight);
+ expect(await scrollPosition(null)).toBeNull();
+ await toggle.click();
+ await expect(toggle).toHaveAccessibleName('Expand code block');
+ expect((await pre.boundingBox()).height).toBe(initialHeight);
+ expect(await scrollPosition(null)).toBe(130);
+});
+
+test('collapsed project rail exposes the navigation tooltip', async ({ page }) => {
+ const source = sources.find(item => item.id === 'base-part');
+ const candidate = candidates.find(item => item.id === source.id);
+ const url = reference ? source.url : new URL(candidate.route, candidateBase).href;
+ await page.setViewportSize({ width: 1920, height: 982 });
+ expect((await page.goto(url, { waitUntil: 'load', timeout: 60000 }))?.ok()).toBeTruthy();
+ const label = reference ? 'Learn' : 'Documentation';
+ const link = reference
+  ? page.getByRole('link', { name: label, exact: true }).first()
+  : page.getByRole('navigation', { name: 'Project sections' }).getByRole('link', { name: label, exact: true });
+ const tip = page.getByRole('tooltip').filter({ hasText: label });
+ await link.hover();
+ await expect(tip).toBeHidden();
+ await page.getByRole('button', { name: reference ? 'Hide sidebar' : 'Hide project sidebar', exact: true }).click();
+ await link.hover();
+ await expect(tip).toBeVisible();
+ const linkBox = await link.boundingBox();
+ expect((await tip.boundingBox()).x).toBeGreaterThanOrEqual(linkBox.x + linkBox.width);
+ await page.mouse.move(750, 40);
+ await expect(tip).toBeHidden();
+ if (!reference) {
+  await page.locator('.docs-project-brand').press('Tab');
+  await expect(link).toBeFocused();
+  await expect(tip).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(tip).toBeHidden();
+  await expect(link).toBeFocused();
+ }
+});

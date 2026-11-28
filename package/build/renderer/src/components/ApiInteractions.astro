@@ -11,15 +11,20 @@
       const tokens=document.createElement('span');tokens.append(...body.childNodes);
       row.append(number,tokens);line.replaceWith(row);
     }
-    if (lines.length <= 19) continue;
-    if (!pre.id) pre.id = 'docs-code-sample-' + ++sampleId;
+    if (!lines.length) continue;
     sample.setAttribute('data-collapsed', '');
+    if (pre.scrollHeight <= pre.clientHeight) {
+      sample.removeAttribute('data-collapsed');
+      continue;
+    }
+
+    if (!pre.id) pre.id = 'docs-code-sample-' + ++sampleId;
+    let scrollTop = 0;
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'docs-code-toggle';
     const setToggleLabel = (expanded: boolean) => {
-      const label = expanded ? 'Collapse code' : 'Expand code';
-      toggle.title = label;
+      const label = expanded ? 'Collapse code block' : 'Expand code block';
       toggle.setAttribute('aria-label', label);
       toggle.setAttribute('aria-expanded', String(expanded));
     };
@@ -27,14 +32,17 @@
     toggle.setAttribute('aria-controls', pre.id);
     sample.append(toggle);
     toggle.addEventListener('click', () => {
-      const collapsed = sample.toggleAttribute('data-collapsed');
-      setToggleLabel(!collapsed);
-      if (collapsed) pre.scrollTop = 0;
+      const wasCollapsed = sample.hasAttribute('data-collapsed');
+      if (wasCollapsed) scrollTop = pre.scrollTop;
+      sample.toggleAttribute('data-collapsed', !wasCollapsed);
+      setToggleLabel(wasCollapsed);
+      if (!wasCollapsed) pre.scrollTop = scrollTop;
     });
   }
 
   for (const button of document.querySelectorAll<HTMLButtonElement>('.expressive-code .copy button[data-copied]')) {
     button.dataset.copied = 'Text copied to clipboard';
+    button.setAttribute('aria-label', 'Copy code to clipboard');
   }
 
   // One viewport-positioned card avoids clipping inside summary rows and code signatures.
