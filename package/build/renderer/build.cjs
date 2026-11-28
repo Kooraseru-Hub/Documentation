@@ -48,7 +48,7 @@ function stageDocs(source, destination, skipRepository = false, depth = 0) {
       if (fs.existsSync(target) || fs.existsSync(from.replace(/\.api\.yaml$/, '.mdx'))) throw Error('Conflicting API source: ' + from);
       fs.writeFileSync(target, compileReference(data, '../'.repeat(depth + 2) + 'components/'));
     }
-    else if (entry.isFile() && /\.(?:md|mdx)$/.test(entry.name)) fs.copyFileSync(from, to);
+    else if (entry.isFile() && /\.(?:md|mdx|json)$/.test(entry.name)) fs.copyFileSync(from, to);
   }
 }
 

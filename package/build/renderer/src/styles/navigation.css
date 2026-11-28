@@ -67,3 +67,12 @@ docs-mobile-toc .api-toc-member:not(:has(.api-icon)) { padding-inline-start:41px
 .docs-search li a{display:block;padding:8px;color:var(--docs-heading);text-decoration:none;}
 .docs-search li a:hover{background:var(--docs-hover);}
 @media(min-width:75rem){docs-mobile-toc nav{inset:auto 32px auto auto;top:80px;background:transparent;}}
+
+/* Language and feedback are page utilities, not outline entries. */
+.titleRow .docs-outline-utilities{display:flex;align-items:center;gap:8px;border:0;margin:0;padding:0;flex:none;}
+.titleRow .docs-outline-utilities :is(summary,a.docs-feedback){padding:4px;min-height:28px;font-size:14px;}
+.titleRow .docs-outline-utilities details{position:relative;}
+.titleRow .docs-language-options{position:absolute;z-index:50;inset-inline-end:0;min-width:160px;max-height:320px;overflow-y:auto;background:var(--docs-surface-raised);border:1px solid var(--docs-border);border-radius:8px;padding:4px;box-shadow:0 6px 16px #0005;}
+.titleRow .docs-language-options a{display:block;color:var(--docs-text);text-decoration:none;padding:8px 12px;border-radius:4px;white-space:nowrap;}
+.titleRow .docs-language-options a:is(:hover,[aria-current]){background:var(--docs-hover);color:var(--docs-heading);}
+@media(max-width:37.499rem){.titleRow .docs-language-options{inset-inline-start:0;inset-inline-end:auto;}}

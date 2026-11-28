@@ -17,11 +17,19 @@ export async function getStaticPaths(){
 }
 const {entry,entries}=Astro.props;
 const {Content,headings}=await render(entry);
-Astro.locals.docsPage={title:entry.data.title,id:entry.id,filePath:entry.filePath};
+const locale=entry.data.locale||'en';
+const translationKey=entry.data.translationKey||entry.id;
+const variants=entries.filter(x=>(x.data.translationKey||x.id)===translationKey).map(x=>({locale:x.data.locale||'en',href:import.meta.env.BASE_URL+(routeFor(x.id)?routeFor(x.id)+'/':'')}));
+if(new Set(variants.map(x=>x.locale)).size!==variants.length)throw Error('Duplicate localized page: '+translationKey);
+const localized=new Map(entries.filter(x=>x.data.locale==='en').map(x=>[x.data.translationKey||x.id,x]));
+for(const x of entries.filter(x=>x.data.locale===locale))localized.set(x.data.translationKey||x.id,x);
+const layout=entry.data.layout||(headings.some(h=>h.slug.endsWith('-reference'))?'reference':'article');
+Astro.locals.docsPage={title:entry.data.title,id:entry.id,filePath:entry.filePath,locale,variants,layout};
 const items=buildOutline(headings);
-const toc={items};
+if(layout!=='reference')items.shift();
+const toc=items.length?{items}:null;
 ---
-<PageFrame title={entry.data.title} description={entry.data.description} entries={entries} current={entry.id} toc={toc}>
+<PageFrame title={entry.data.title} description={entry.data.description} entries={[...localized.values()]} current={entry.id} toc={toc}>
   <PageTitle title={entry.data.title}/>
   <div class="docs-article"><Content/></div>
   <footer class="docs-article-footer"><EditLink/></footer>

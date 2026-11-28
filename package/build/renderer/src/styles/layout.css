@@ -76,3 +76,27 @@ main{min-width:0;max-inline-size:100%;overflow-wrap:break-word;flex:1;max-width:
 
 /* Mobile title starts 144px below the viewport top in the captured layout. */
 @media(max-width:37.499rem){.main-frame{padding-block-start:calc(var(--sl-nav-height) + var(--sl-mobile-toc-height) + 24px);}}
+
+/* Index and guide titles share the top utility row. Reference members retain their breadcrumb. */
+.docs-header-breadcrumb{display:flex;gap:8px;align-items:center;min-width:0;font-size:14px;white-space:nowrap;overflow:hidden;}
+.docs-header-breadcrumb a{color:var(--docs-text);text-decoration:none;}
+.docs-header-breadcrumb [aria-current]{overflow:hidden;text-overflow:ellipsis;color:var(--docs-heading);font-weight:600;}
+html:not([data-docs-layout=reference]) .docs-header .docs-search{margin-inline-start:auto;}
+html:not([data-docs-layout=reference]) .docs-header-source{margin-inline-start:0;}
+html[data-docs-layout=index] main{max-width:none;}
+html[data-docs-layout=index] .main-frame{justify-content:stretch;}
+html:not([data-docs-layout=reference]) main>.titleRow{margin-top:0;}
+html:not([data-docs-layout=reference]) .right-sidebar{top:88px;max-height:calc(100dvh - 112px);}
+main>.titleRow{justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+@media(max-width:74.999rem){.docs-header-breadcrumb{display:none;}}
+@media(max-width:37.499rem){
+  .main-frame{padding-block-start:76px;}
+  .docs-breadcrumb{display:none!important;}
+  main>.titleRow{align-items:flex-start;flex-direction:column;gap:8px;}
+  docs-mobile-toc nav{inset:72px 20px auto auto;width:auto;background:transparent;}
+  docs-mobile-toc>nav>details>summary{width:32px;height:32px;padding:4px;border:0;}
+  .docs-mobile-toc-label,.docs-mobile-toc-current{display:none;}
+  .docs-compact-toc-icon{display:block;}
+  .docs-mobile-toc-dropdown{position:absolute;right:0;width:min(329px,calc(100vw - 40px));border:1px solid var(--docs-border);border-radius:4px;}
+  :root{--docs-anchor-offset:76px;}
+}

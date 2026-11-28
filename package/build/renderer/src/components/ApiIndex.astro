@@ -16,12 +16,12 @@ for(const entry of entries){const initial=entry.name[0].toUpperCase();if(!groups
 .MuiTabs-root {display:flex;gap:24px;overflow-x:auto;border-bottom:1px solid var(--docs-border);margin-bottom:24px;}
 .MuiTabs-root a {white-space:nowrap;color:var(--docs-muted);padding:12px 0;text-decoration:none;}
 .MuiTabs-root a[aria-current] {color:var(--docs-heading);border-bottom:2px solid var(--docs-heading);}
-.docs-index-group {margin-top:32px;}
-.docs-index-group .header {display:flex;align-items:center;gap:16px;background:transparent;}
+.docs-index-group {margin-top:24px;}
+.docs-index-group .header {display:flex;align-items:center;gap:16px;justify-content:space-between;background:transparent;}
 .docs-index-group .header span:first-child {font-size:24px;font-weight:700;}
 .docs-index-group .header span:last-child {color:var(--docs-muted);}
 .docs-index-group hr {border:0;border-top:1px solid var(--docs-border);margin:8px 0 16px;}
-.docs-index-group .grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;}
+.docs-index-group .grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;}
 .docs-index-group .container {display:flex;gap:8px;align-items:center;min-width:0;}
 .docs-index-group .container a {overflow-wrap:anywhere;color:var(--docs-heading);text-decoration:none;}
 .docs-index-group .container a:hover {text-decoration:underline;}

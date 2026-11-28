@@ -1,5 +1,4 @@
 ---
-import DocumentationUtilities from './DocumentationUtilities.astro';
 import TocList from './TocList.astro';
 import TocController from './TocController.astro';
 const {toc}=Astro.props;
@@ -9,6 +8,6 @@ const {toc}=Astro.props;
     <h2 id="docs-toc-title">On this page</h2>
     <TocList items={toc.items}/>
   </nav>
-  <DocumentationUtilities/>
+  
   <TocController/>
 </docs-toc>}
