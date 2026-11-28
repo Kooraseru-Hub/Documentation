@@ -30,7 +30,7 @@
     icon.append(chevrons);
     toggle.append(icon);
     const setToggleLabel = (expanded: boolean) => {
-      chevrons.setAttribute('d', expanded ? 'M8 2 4.94 5.06l.94.94L8 3.887 10.113 6l.94-.94L8 2ZM8 14l3.06-3.06-.94-.94L8 12.113 5.887 10l-.94.94L8 14Z' : 'M8 3.887 10.113 6l.94-.94L8 2 4.94 5.06l.94.94L8 3.887ZM8 12.113 5.887 10l-.94.94L8 14l3.06-3.06-.94-.94L8 12.113Z');
+      chevrons.setAttribute('d', expanded ? 'M4.94 2.94l.94-.94L8 4.113 10.12 2l.94.94L8 6 4.94 2.94ZM4.94 13.06l.94.94L8 11.887 10.12 14l.94-.94L8 10l-3.06 3.06Z' : 'M8 3.887 10.113 6l.94-.94L8 2 4.94 5.06l.94.94L8 3.887ZM8 12.113 5.887 10l-.94.94L8 14l3.06-3.06-.94-.94L8 12.113Z');
       const label = expanded ? 'Collapse code block' : 'Expand code block';
       toggle.setAttribute('aria-label', label);
       toggle.setAttribute('aria-expanded', String(expanded));

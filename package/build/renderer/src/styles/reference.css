@@ -137,6 +137,8 @@ a.api-type { cursor:pointer; }
 .docs-article .expressive-code .copy button > div { display: none; }
 .docs-article .expressive-code .copy button::before { content: none; }
 .docs-article .expressive-code .copy button::after {
+  width: 16px;
+  height: 16px;
   margin: 4px;
   mask-size: contain;
 }
@@ -188,14 +190,15 @@ a.api-type { cursor:pointer; }
   background: transparent;
   color: var(--docs-muted);
   cursor: pointer;
+  display: grid;
+  place-items: center;
 }
 .docs-article .docs-code-toggle svg {
+  display: block;
   width: 16px;
   height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linejoin: round;
+  fill: currentColor;
+  stroke: none;
 }
 
 .docs-article .expressive-code:has(> .docs-code-toggle) { position: relative; }

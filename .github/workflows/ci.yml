@@ -70,7 +70,9 @@ jobs:
           DOCS_BASE: /
           DOCS_OUTPUT: build/site
         run: node package/build/renderer/build.cjs
-      - run: npx --no-install playwright install --with-deps chromium
+      - name: Install Chromium
+        id: chromium
+        run: npx --no-install playwright install --with-deps chromium
       - name: Capture independent reference pages
         env:
           PARITY_SIDE: reference
@@ -91,6 +93,17 @@ jobs:
         run: npx --no-install playwright test
       - name: Enforce visual parity
         run: npx --no-install testivai report --fail-on-diff
+      - name: Compare code controls independently
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        env:
+          PARITY_SIDE: controls
+        run: npx --no-install playwright test tests/code-controls.spec.cjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        with:
+          name: code-control-evidence
+          path: test-results/code-controls*/
+          if-no-files-found: warn
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: ${{ !cancelled() }}
         with:
