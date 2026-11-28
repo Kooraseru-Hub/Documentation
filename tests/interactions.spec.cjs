@@ -497,3 +497,25 @@ test('Capture family has navigable inherited-only classes',async({page})=>{
  await group.getByRole('button').click();
  await expect(group.getByRole('link',{name:'CaptureTime',exact:true})).toBeVisible();
 });
+
+test('intro metadata badges retain their horizontal spacing',async({page})=>{
+ test.skip(reference,'Candidate class metadata layout');
+ for(const [width,height] of [[1920,982],[390,844]]){
+  await page.setViewportSize({width,height});await page.goto(candidateBase+'/base-part/');
+  const tags=page.locator('.api-intro .api-class-status .tags');
+  await expect(tags).toBeVisible();
+  const geometry=await tags.evaluate(el=>{
+   const [a,b]=[...el.querySelectorAll('.Label-root-tagLabel')].map(node=>node.getBoundingClientRect());
+   return {gap:b.left-a.right,top:b.top-a.top,display:getComputedStyle(el).display};
+  });
+  expect(geometry).toEqual({gap:8,top:0,display:'flex'});
+ }
+});
+test('fresh class reference keeps the engine navigation at its beginning',async({page})=>{
+ test.skip(reference,'Candidate initial rail position');
+ await page.setViewportSize({width:1920,height:982});await page.goto(candidateBase+'/base-part/');
+ const rail=page.locator('#docs-sidebar nav[aria-label="Documentation pages"]');
+ await page.evaluate(()=>document.fonts.ready);
+ await expect(rail.getByRole('link',{name:'Object',exact:true})).toBeInViewport();
+ expect(await rail.evaluate(el=>el.scrollTop)).toBe(0);
+});

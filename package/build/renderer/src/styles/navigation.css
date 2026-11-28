@@ -160,6 +160,7 @@ html[data-docs-layout=reference] .sidebar-content .docs-search{margin-block-end:
 .sidebar-content .docs-reference-rail-header{min-height:65px;gap:8px;border-bottom-color:#313339;}
 html[data-docs-layout=reference] .sidebar-content .docs-reference-rail-header{min-height:49px;}
 .docs-search-field::before{border-bottom-color:#757577;}
-.sidebar-content .docs-nav-flat .docs-nav-flat>a{padding-inline-end:32px;}
+.sidebar-content .docs-nav-flat .docs-nav-flat>a{padding-inline-end:8px;}
+.sidebar-content .docs-nav-flat>a{overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .sidebar-content details>summary>.docs-nav-label{flex:1;min-width:0;padding:4px 8px;line-height:21px;font-size:14px;color:var(--docs-text);}
 html[data-docs-layout=article] .sidebar-content:not(:has(.docs-search))>nav{padding-block-start:20px;}

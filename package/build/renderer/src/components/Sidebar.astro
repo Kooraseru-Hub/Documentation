@@ -92,13 +92,7 @@ for (const category of Object.keys(extra)) {
       if(details.open&&!children)details.append(template.content);
       else if(!details.open&&children)template.content.append(children);
     },true);
-    if(document.documentElement.dataset.docsLayout==='reference'){
-      const active=rail.querySelector<HTMLElement>('a[aria-current="page"]');
-      if(active){
-        const reveal=()=>{if(!rail.clientHeight)return;const offset=active.getBoundingClientRect().top-(rail.closest('.sidebar-pane')?.getBoundingClientRect().top||0);rail.scrollTop+=offset-8;};
-        requestAnimationFrame(reveal);
-        document.fonts.ready.then(reveal);
-      }
-    }
+    // A fresh page starts at the beginning of the expanded navigation.
+    // Do not move the entire class tree to the selected class on load.
   }
 </script>
