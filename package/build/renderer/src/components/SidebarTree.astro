@@ -3,9 +3,14 @@ const {nodes}=Astro.props;
 const active=node=>node.active||node.children.some(active);
 ---
 <ul class="docs-nav-tree">
-  {nodes.map(node=><li class:list={{'docs-nav-group':node.group,'docs-nav-branch':node.children.length>0,'docs-nav-active':active(node)}}>
-    {node.group?<><span class="group-label">{node.label}</span><Astro.self nodes={node.children}/></>:node.children.length?
-      <details open={active(node)}><summary><a href={node.href} aria-current={node.active?'page':undefined}>{node.label}</a><span class="docs-nav-chevron" aria-hidden="true">›</span></summary><Astro.self nodes={node.children}/></details>:
-      <a href={node.href} aria-current={node.active?'page':undefined}>{node.label}</a>}
-  </li>)}
+  {nodes.map(node=>{
+    const branch=node.children.length>0;
+    const open=node.searchCategory?node.children.some(active):active(node);
+    return <li class:list={{'docs-nav-group':node.group,'docs-nav-branch':branch,'docs-nav-active':active(node),'docs-nav-flat':node.flat}}>
+      {node.group?<><span class="group-label">{node.label}</span><Astro.self nodes={node.children}/></>:node.flat?
+        <><a href={node.href} aria-current={node.active?'page':undefined}>{node.label}</a>{branch&&<Astro.self nodes={node.children}/>}</>:
+        branch?<details open={open}><summary><a href={node.href} aria-current={node.active?'page':undefined}>{node.label}</a><span class="docs-nav-chevron" aria-hidden="true">›</span></summary>{open&&<Astro.self nodes={node.children}/>}<template data-nav-children>{!open&&<Astro.self nodes={node.children}/>}</template></details>:
+        <a href={node.href} aria-current={node.active?'page':undefined}>{node.label}</a>}
+    </li>;
+  })}
 </ul>

@@ -416,3 +416,22 @@ test('inheritance row pins during scroll without obscuring the initial title', a
   await expect.poll(visibleTitle).toBe(true);
  }
 });
+
+test('engine class navigation exposes real inheritance and local routes',async({page})=>{
+ test.skip(reference,'Candidate navigation data integration');
+ await page.setViewportSize({width:1920,height:982});
+ await page.goto(candidateBase+'/engine-classes/');
+ const rail=page.locator('#docs-sidebar nav[aria-label="Documentation pages"]');
+ const classes=rail.locator('details').filter({has:rail.getByRole('link',{name:'Classes',exact:true})}).first();
+ await expect(classes).not.toHaveAttribute('open','');
+ await classes.locator('summary').click({position:{x:classes.locator('summary')?235:235,y:12}});
+ await expect(classes).toHaveAttribute('open','');
+ const base=classes.getByRole('link',{name:'BasePart',exact:true});
+ await expect(base).toBeAttached();
+ await expect(base).toHaveAttribute('href','/base-part/');
+ await base.click();
+ await expect(page).toHaveURL(candidateBase+'/base-part/');
+ await expect(rail.getByRole('link',{name:'BasePart',exact:true})).toHaveAttribute('aria-current','page');
+ const ancestors=await rail.getByRole('link',{name:'BasePart',exact:true}).evaluate(el=>{const result=[];let node=el.closest('li');while(node){const link=node.querySelector(':scope > a');if(link)result.push(link.textContent);node=node.parentElement?.closest('li')||null;}return result;});
+ expect(ancestors).toEqual(expect.arrayContaining(['BasePart','PVInstance','Instance','Object']));
+});

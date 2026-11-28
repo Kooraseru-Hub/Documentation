@@ -21,22 +21,26 @@ function node(item){
   if(item.page&&!entry)throw Error('Unknown documentation navigation page: '+item.page);
   if(entry)used.add(entry.id);
   const children=(item.children||[]).map(node);
-  return {label:item.label||entry?.data.sidebar?.label||entry?.data.title,href:entry?pageHref(entry):item.href,entry,searchCategory:item.searchCategory,active:entry?.id===current,children,group:!entry&&!item.href};
+  return {label:item.label||entry?.data.sidebar?.label||entry?.data.title,href:entry?pageHref(entry):item.href,entry,searchCategory:item.searchCategory,active:entry?.id===current,children,group:!entry&&!item.href,flat:item.flat,layouts:item.layouts};
 }
 const nodes=(config?.items||[]).map(node);
 for(const entry of visible.filter(x=>!used.has(x.id)))nodes.push(node({page:entry.data.translationKey||entry.id}));
+const layout=Astro.locals.docsPage?.layout||'article';
+const shown=nodes.filter(item=>!item.layouts||item.layouts.includes(layout));
 const searchGroups = [];
 const seenCategories = new Set();
 const seenLinks = new Set();
 function addGroup(branch, category) {
   const items = [];
+  const localByName = new Map();
   function add(item) {
     if (seenLinks.has(item.href)) return;
     seenLinks.add(item.href);
     items.push(item);
   }
   function addPages(item) {
-    if (item.entry) add(pageItem(item.entry));
+    if (item.entry) { const local=pageItem(item.entry); localByName.set(local.name,local); add(local); }
+    else if (item.href && item.flat) add({name:item.label,href:indexHref(item.href)});
     for (const child of item.children) {
       if (!child.searchCategory) addPages(child);
     }
@@ -44,7 +48,7 @@ function addGroup(branch, category) {
   for (const item of branch) addPages(item);
   if (category) {
     seenCategories.add(category);
-    for (const item of extra[category] || []) add({ name: item.name, href: indexHref(item.href) });
+    for (const item of extra[category] || []) add(localByName.get(item.name)||{ name: item.name, href: indexHref(item.href) });
   }
   items.sort((a, b) => a.name.localeCompare(b.name, Astro.locals.docsPage?.locale));
   return items;
@@ -54,22 +58,47 @@ function registerGroups(branch) {
     if (item.group || item.searchCategory) {
       searchGroups.push({ label: item.label, items: addGroup([item], item.searchCategory) });
     }
-    registerGroups(item.children);
+    if (!item.searchCategory) registerGroups(item.children);
   }
 }
-registerGroups(nodes);
-searchGroups.push({ label: '', items: addGroup(nodes) });
+registerGroups(shown);
+searchGroups.push({ label: '', items: addGroup(shown) });
 for (const category of Object.keys(extra)) {
   if (!seenCategories.has(category)) searchGroups.push({ label: category, items: addGroup([], category) });
 }
 
 ---
 <div class="sidebar-content">
-  <div class="docs-reference-rail-header"><span>{config?.title||'Documentation'}</span></div>
+  <div class="docs-reference-rail-header"><a href={Astro.locals.docsPage?.localRoutes?.["/"]||base} aria-label="Documentation overview"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M10.3 4.7 7 8l3.3 3.3-1 1L5 8l4.3-4.3Z"/></svg></a><span>{config?.title||'Documentation'}</span></div>
   <DocsSearch groups={searchGroups}/>
   <nav aria-label="Documentation pages">
-    <SidebarTree nodes={nodes}/>
+    <SidebarTree nodes={shown}/>
     <div id="docs-reference-results" hidden><ul class="docs-nav-tree" aria-label="Search results"></ul></div>
     <p class="docs-search-status" role="status"></p>
   </nav>
 </div>
+
+<script>
+  const rail=document.querySelector<HTMLElement>('#docs-sidebar nav[aria-label="Documentation pages"]');
+  if(rail){
+    // Closed categories are absent from the interactive tree. Mount their
+    // authored subtree when opened and preserve its disclosure state on close.
+    rail.addEventListener('toggle',event=>{
+      const details=event.target;
+      if(!(details instanceof HTMLDetailsElement))return;
+      const template=details.querySelector<HTMLTemplateElement>(':scope > template[data-nav-children]');
+      const children=details.querySelector<HTMLElement>(':scope > ul');
+      if(!template)return;
+      if(details.open&&!children)details.append(template.content);
+      else if(!details.open&&children)template.content.append(children);
+    },true);
+    if(document.documentElement.dataset.docsLayout==='reference'){
+      const active=rail.querySelector<HTMLElement>('a[aria-current="page"]');
+      if(active){
+        const reveal=()=>{if(!rail.clientHeight)return;const offset=active.getBoundingClientRect().top-rail.getBoundingClientRect().top;rail.scrollTop+=offset-8;};
+        requestAnimationFrame(reveal);
+        document.fonts.ready.then(reveal);
+      }
+    }
+  }
+</script>

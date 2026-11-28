@@ -79,6 +79,10 @@ jobs:
         env:
           PARITY_SIDE: reference
         run: npx --no-install playwright test tests/parity.spec.cjs
+      - name: Preserve reference viewport captures
+        run: |
+          mkdir -p parity-visual/viewports/reference
+          cp -R test-results/. parity-visual/viewports/reference/
       - name: Establish static reference-only baseline
         run: |
           npx --no-install testivai approve --all
@@ -96,8 +100,8 @@ jobs:
       - name: Preserve ordinary viewport captures
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p parity-visual/viewports
-          cp -R test-results/. parity-visual/viewports/
+          mkdir -p parity-visual/viewports/candidate
+          cp -R test-results/. parity-visual/viewports/candidate/
       - name: Report static visual parity
         id: visual
         continue-on-error: true

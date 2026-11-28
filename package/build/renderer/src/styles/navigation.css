@@ -124,3 +124,21 @@ docs-toc a[href='#_top'][aria-current=true]{background:transparent;font-weight:7
 #docs-reference-results .group-label{padding:8px 0 4px;}
 .sidebar-content .docs-nav-group+.docs-nav-group{margin-top:28px;}
 .titleRow .docs-outline-utilities :is(summary,a.docs-feedback),.docs-title-actions .docs-edit-link{padding:6px 10px;min-height:36px;border-radius:8px;}
+
+/* Reference categories have a fixed header/search and independently scrolling
+ * navigation. Engine inheritance is one indented list, not an accordion at
+ * every class. The category landing page itself does not expand the tree. */
+#docs-sidebar{overflow:hidden;}
+.sidebar-content{display:flex;flex-direction:column;height:100%;min-height:0;padding-block-end:0;}
+.sidebar-content .docs-reference-rail-header{flex:none;min-height:64px;gap:12px;padding:0 8px;}
+html[data-docs-layout=reference] .sidebar-content .docs-reference-rail-header{min-height:48px;}
+.sidebar-content .docs-reference-rail-header>a{padding:0;display:grid;place-items:center;width:24px;height:24px;}
+.sidebar-content .docs-search{flex:none;margin:12px 0 32px;}
+html[data-docs-layout=reference] .sidebar-content .docs-search{margin-block-end:16px;}
+.sidebar-content>nav{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:transparent transparent;padding-block-end:16px;}
+.sidebar-content>nav:hover{scrollbar-color:var(--docs-scroll-thumb) transparent;}
+.sidebar-content .docs-nav-tree .docs-nav-flat>ul{margin:0 0 0 12px;padding:0;border:0;}
+.sidebar-content .docs-nav-tree .docs-nav-flat>a{overflow-wrap:anywhere;}
+.sidebar-content details>ul:has(>.docs-nav-flat){padding:0;border:0;margin:0 0 0 12px;}
+.sidebar-content details>summary:has(>a[aria-current=page]){background:var(--docs-selected);}
+.sidebar-content .docs-nav-active>details>summary:not(:has(>a[aria-current=page])){background:transparent;}
