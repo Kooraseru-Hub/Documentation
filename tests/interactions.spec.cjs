@@ -273,6 +273,12 @@ test('code sample keeps its scroll position after expanding and collapsing', asy
   expect([box.width, box.height]).toEqual([24, 24]);
   expect(box.y - block.y).toBe(8);
   expect(block.x + block.width - box.x - box.width).toBe(inset);
+  await page.mouse.move(block.x + 25, block.y + 10);
+  const background = () => control.evaluate(element => getComputedStyle(element).backgroundColor);
+  const idle = await background();
+  await control.hover();
+  await control.evaluate(element => Promise.allSettled(element.getAnimations().map(animation => animation.finished)));
+  expect(await background()).toBe(idle);
  }
  const scrollPosition = (position) => pre.evaluate((block, position) => {
   const scroller = [block, ...block.querySelectorAll('*')].find(el => el.scrollHeight > el.clientHeight && getComputedStyle(el).overflowY === 'auto');
@@ -280,9 +286,13 @@ test('code sample keeps its scroll position after expanding and collapsing', asy
   if (position !== null) scroller.scrollTop = position;
   return scroller.scrollTop;
  }, position);
+ const icon = toggle.locator('svg');
+ await expect(icon).toBeVisible();
+ const collapsedIcon = await icon.innerHTML();
  expect(await scrollPosition(130)).toBe(130);
  await toggle.click();
  await expect(toggle).toHaveAccessibleName('Collapse code block');
+ expect(await icon.innerHTML()).not.toBe(collapsedIcon);
  expect((await pre.boundingBox()).height).toBeGreaterThan(initialHeight);
  expect(await scrollPosition(null)).toBeNull();
  await toggle.click();

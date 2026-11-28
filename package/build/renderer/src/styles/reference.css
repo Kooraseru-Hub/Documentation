@@ -127,15 +127,12 @@ a.api-type { cursor:pointer; }
 .docs-article .expressive-code .copy button {
   width: 24px;
   height: 24px;
-  border-radius: 50%;
-  transition: background-color 150ms cubic-bezier(.4, 0, .2, 1);
   --ec-frm-inlBtnFg: var(--docs-muted);
   --ec-frm-copyIcon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='12' height='12' rx='2'/%3E%3Cpath d='M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2'/%3E%3C/svg%3E");
-  background: var(--docs-surface);
+  background: transparent;
 }
 .docs-article .expressive-code .copy button:is(:hover, :focus-visible) {
   --ec-frm-inlBtnFg: var(--docs-heading);
-  background: var(--docs-surface-interactive);
 }
 .docs-article .expressive-code .copy button > div { display: none; }
 .docs-article .expressive-code .copy button::before { content: none; }
@@ -186,30 +183,24 @@ a.api-type { cursor:pointer; }
   block-size: 24px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: var(--docs-surface);
+  display: grid;
+  place-items: center;
+  background: transparent;
   color: var(--docs-muted);
   cursor: pointer;
-  transition: background-color 150ms cubic-bezier(.4, 0, .2, 1);
 }
-.docs-article .docs-code-toggle::before {
-  content: '';
-  display: block;
-  inline-size: 7px;
-  block-size: 7px;
-  margin: auto;
-  border-inline-end: 1.5px solid currentColor;
-  border-block-end: 1.5px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
-}
-.docs-article .docs-code-toggle[aria-expanded='true']::before {
-  transform: translateY(2px) rotate(225deg);
+.docs-article .docs-code-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
 }
 
 .docs-article .expressive-code:has(> .docs-code-toggle) { position: relative; }
 
 .docs-article .docs-code-toggle:is(:hover, :focus-visible) {
-  background: var(--docs-surface-interactive);
   color: var(--docs-heading);
 }
 

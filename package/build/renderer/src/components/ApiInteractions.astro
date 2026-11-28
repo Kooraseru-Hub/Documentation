@@ -23,7 +23,14 @@
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'docs-code-toggle';
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox', '0 0 16 16');
+    icon.setAttribute('aria-hidden', 'true');
+    const chevrons = document.createElementNS(icon.namespaceURI, 'path');
+    icon.append(chevrons);
+    toggle.append(icon);
     const setToggleLabel = (expanded: boolean) => {
+      chevrons.setAttribute('d', expanded ? 'M6 3.5 8 5.5l2-2M6 12.5 8 10.5l2 2' : 'M6 5.5 8 3.5l2 2M6 10.5 8 12.5l2-2');
       const label = expanded ? 'Collapse code block' : 'Expand code block';
       toggle.setAttribute('aria-label', label);
       toggle.setAttribute('aria-expanded', String(expanded));
