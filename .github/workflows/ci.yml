@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: '24'
       - name: Verify source compiler
-        run: node --test tests/api-source.unit.cjs
+        run: node --test tests/api-source.unit.cjs tests/auto-translation.unit.cjs
       - name: Configure standalone public preview
         run: |
           mkdir -p build
