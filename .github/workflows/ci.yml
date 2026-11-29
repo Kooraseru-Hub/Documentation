@@ -21,8 +21,13 @@ jobs:
           node-version: '24'
       - name: Verify source compiler
         run: node --test tests/api-source.unit.cjs
+      - name: Configure standalone public preview
+        run: |
+          mkdir -p build
+          node -e 'const fs=require("node:fs");const config=require("./fixtures/corpus/navigation.json");delete config.backLink;fs.writeFileSync("build/preview-navigation.json",JSON.stringify(config))'
       - name: Build preview specimens
         env:
+          DOCS_NAVIGATION: build/preview-navigation.json
           DOCS_DIRECTORY: fixtures/corpus/docs
           DOCS_IMAGES: fixtures/corpus/images
           DOCS_THEME: fixtures/corpus/theme.css
