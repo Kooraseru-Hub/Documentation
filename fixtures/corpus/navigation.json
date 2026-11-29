@@ -8623,5 +8623,9 @@
       "path": "content/common/navigation/monetize.yaml",
       "blob": "f6bef6e65c6a8b33c2d44de47555406452107467"
     }
-  ]
+  ],
+  "backLink": {
+    "href": "/",
+    "label": "Documentation overview"
+  }
 }
