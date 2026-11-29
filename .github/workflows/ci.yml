@@ -31,6 +31,8 @@ jobs:
           DOCS_SITE: https://kooraseru-hub.github.io
           DOCS_OUTPUT: build/preview
         run: node package/build/renderer/build.cjs
+      - name: Verify configured and standalone navigation
+        run: node --test tests/navigation-output.unit.cjs
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

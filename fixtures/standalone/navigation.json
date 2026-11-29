@@ -1,0 +1,11 @@
+{
+  "title": "Standalone",
+  "items": [
+    {
+      "page": "index"
+    },
+    {
+      "page": "guide"
+    }
+  ]
+}

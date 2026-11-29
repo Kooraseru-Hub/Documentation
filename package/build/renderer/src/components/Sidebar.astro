@@ -69,7 +69,7 @@ for (const category of Object.keys(extra)) {
 
 ---
 <div class="sidebar-content">
-  <div class="docs-reference-rail-header"><a href={Astro.locals.docsPage?.localRoutes?.["/"]||base} aria-label="Documentation overview"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M10.3 4.7 7 8l3.3 3.3-1 1L5 8l4.3-4.3Z"/></svg></a><span>{config?.titleByLayout?.[layout]||config?.title||'Documentation'}</span></div>
+  <div class="docs-reference-rail-header">{config?.backLink&&<a href={indexHref(config.backLink.href)} aria-label={config.backLink.label}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M10.3 4.7 7 8l3.3 3.3-1 1L5 8l4.3-4.3Z"/></svg></a>}<span>{config?.titleByLayout?.[layout]||config?.title||'Documentation'}</span></div>
   {(!config?.searchLayouts||config.searchLayouts.includes(layout))&&<DocsSearch groups={searchGroups}/>}
   <nav aria-label="Documentation pages">
     <SidebarTree nodes={shown}/>
