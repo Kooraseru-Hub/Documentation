@@ -8627,5 +8627,7 @@
   "backLink": {
     "href": "/",
     "label": "Documentation overview"
-  }
+  },
+  "sidebarGeometry": "layout",
+  "searchLabel": "Search reference"
 }

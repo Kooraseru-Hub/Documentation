@@ -10,6 +10,8 @@ const config=configPath?JSON.parse(readFileSync(resolve(process.env.DOCS_ROOT||p
 const visible=entries.filter(entry=>!entry.data.sidebar?.hidden).sort((a,b)=>(a.data.sidebar?.order??0)-(b.data.sidebar?.order??0)||a.data.title.localeCompare(b.data.title));
 const byKey=new Map(visible.map(entry=>[entry.data.translationKey||entry.id,entry]));
 const used=new Set();
+const locale=Astro.locals.docsPage?.locale||'en';
+const localized=(value,labels)=>labels?.[locale]||value;
 const extra=config?.searchIndex?JSON.parse(readFileSync(resolve(process.env.DOCS_ROOT||process.cwd(),config.searchIndex),'utf8')):{};
 const pageHref = entry => entry.docsHref;
 const pageItem = entry => ({ name: entry.data.title, href: pageHref(entry), active: entry.id === current });
@@ -21,7 +23,7 @@ function node(item){
   if(item.page&&!entry)throw Error('Unknown documentation navigation page: '+item.page);
   if(entry)used.add(entry.id);
   const children=(item.children||[]).map(node);
-  return {label:item.label||entry?.data.sidebar?.label||entry?.data.title,href:entry?pageHref(entry):item.href?indexHref(item.href):undefined,entry,searchCategory:item.searchCategory,active:entry?.id===current,children,group:item.group??(!entry&&!item.href),flat:item.flat,layouts:item.layouts};
+  return {label:localized(item.label,item.labels)||entry?.data.sidebar?.label||entry?.data.title,href:entry?pageHref(entry):item.href?indexHref(item.href):undefined,entry,searchCategory:item.searchCategory,active:entry?.id===current,children,group:item.group??(!entry&&!item.href),flat:item.flat,layouts:item.layouts};
 }
 const nodes=(config?.items||[]).map(node);
 for(const entry of visible.filter(x=>!used.has(x.id)))nodes.push(node({page:entry.data.translationKey||entry.id}));
@@ -68,9 +70,9 @@ for (const category of Object.keys(extra)) {
 }
 
 ---
-<div class="sidebar-content">
+<div class="sidebar-content" data-consistent-geometry={config?.sidebarGeometry!=='layout'?true:undefined}>
   <div class="docs-reference-rail-header">{config?.backLink&&<a href={indexHref(config.backLink.href)} aria-label={config.backLink.label}><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M10.3 4.7 7 8l3.3 3.3-1 1L5 8l4.3-4.3Z"/></svg></a>}<span>{config?.titleByLayout?.[layout]||config?.title||'Documentation'}</span></div>
-  {(!config?.searchLayouts||config.searchLayouts.includes(layout))&&<DocsSearch groups={searchGroups}/>}
+  {(!config?.searchLayouts||config.searchLayouts.includes(layout))&&<DocsSearch groups={searchGroups} label={localized(config?.searchLabel||'Search documentation',config?.searchLabels)}/>}
   <nav aria-label="Documentation pages">
     <SidebarTree nodes={shown}/>
     <div id="docs-reference-results" hidden><ul class="docs-nav-tree" aria-label="Search results"></ul></div>

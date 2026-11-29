@@ -131,10 +131,10 @@ docs-toc a[href='#_top'][aria-current=true]{background:transparent;font-weight:7
 #docs-sidebar{overflow:hidden;}
 .sidebar-content{display:flex;flex-direction:column;height:100%;min-height:0;padding-block-end:0;}
 .sidebar-content .docs-reference-rail-header{flex:none;min-height:64px;gap:12px;padding:0 8px;}
-html[data-docs-layout=reference] .sidebar-content .docs-reference-rail-header{min-height:48px;}
+html[data-docs-layout=reference] .sidebar-content:not([data-consistent-geometry]) .docs-reference-rail-header{min-height:48px;}
 .sidebar-content .docs-reference-rail-header>a{padding:0;display:grid;place-items:center;width:24px;height:24px;}
 .sidebar-content .docs-search{flex:none;margin:12px 0 32px;}
-html[data-docs-layout=reference] .sidebar-content .docs-search{margin-block-end:16px;}
+html[data-docs-layout=reference] .sidebar-content:not([data-consistent-geometry]) .docs-search{margin-block-end:16px;}
 .sidebar-content>nav{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:transparent transparent;padding-block-end:16px;}
 .sidebar-content>nav:hover{scrollbar-color:var(--docs-scroll-thumb) transparent;}
 .sidebar-content .docs-nav-tree .docs-nav-flat>ul{margin:0 0 0 12px;padding:0;border:0;}
@@ -158,12 +158,12 @@ html[data-docs-layout=reference] .sidebar-content .docs-search{margin-block-end:
 /* Captured reference rail header, input rule, and nested class text geometry. */
 .sidebar-content{padding-block-start:0;}
 .sidebar-content .docs-reference-rail-header{min-height:65px;gap:8px;border-bottom-color:#313339;}
-html[data-docs-layout=reference] .sidebar-content .docs-reference-rail-header{min-height:49px;}
+html[data-docs-layout=reference] .sidebar-content:not([data-consistent-geometry]) .docs-reference-rail-header{min-height:49px;}
 .docs-search-field::before{border-bottom-color:#757577;}
 .sidebar-content .docs-nav-flat .docs-nav-flat>a{padding-inline-end:8px;}
 .sidebar-content .docs-nav-flat>a{overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .sidebar-content details>summary>.docs-nav-label{flex:1;min-width:0;padding:4px 8px;line-height:21px;font-size:14px;color:var(--docs-text);}
-html[data-docs-layout=article] .sidebar-content:not(:has(.docs-search))>nav{padding-block-start:20px;}
+html[data-docs-layout=article] .sidebar-content:not([data-consistent-geometry]):not(:has(.docs-search))>nav{padding-block-start:20px;}
 
 /* The captured outline uses 37px section rows and 33px member rows. The
  * section titles align with the first article heading; member icons are
