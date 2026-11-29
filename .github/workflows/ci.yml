@@ -24,7 +24,7 @@ jobs:
       - name: Configure standalone public preview
         run: |
           mkdir -p build
-          node -e 'const fs=require("node:fs");const config=require("./fixtures/corpus/navigation.json");delete config.backLink;fs.writeFileSync("build/preview-navigation.json",JSON.stringify(config))'
+          node -e 'const fs=require("node:fs");const config=require("./fixtures/corpus/navigation.json");delete config.backLink;delete config.sidebarGeometry;delete config.searchLabel;fs.writeFileSync("build/preview-navigation.json",JSON.stringify(config))'
       - name: Build preview specimens
         env:
           DOCS_NAVIGATION: build/preview-navigation.json

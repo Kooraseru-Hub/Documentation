@@ -12,6 +12,7 @@ function header(file){
 test('public preview has no parent link; the parity fixture retains its explicit link',()=>{
  const html=header('build/preview/index.html');
  assert.doesNotMatch(html,/<(?:a|button|svg)\b/);
+ assert.match(fs.readFileSync('build/preview/index.html','utf8'),/data-consistent-geometry/);
  assert.deepEqual(require('../fixtures/corpus/navigation.json').backLink,{href:'/',label:'Documentation overview'});
 });
 test('standalone documentation renders the title without a back control',()=>{
@@ -39,4 +40,12 @@ test('an explicit parent link is rendered with its accessible label',()=>{
  const result=spawnSync(process.execPath,['package/build/renderer/build.cjs'],{env,stdio:'inherit'});
  assert.ifError(result.error);assert.equal(result.status,0);
  assert.match(header('build/standalone-parent/index.html'),/<a\b[^>]*href="\/Standalone\/"[^>]*aria-label="Documentation overview"/);
+});
+
+test('standalone navigation uses stable geometry and documentation search',()=>{
+ for(const file of ['build/standalone/index.html','build/standalone/guide/index.html']){
+  const html=fs.readFileSync(file,'utf8');
+  assert.match(html,/class="sidebar-content"[^>]*data-consistent-geometry/);
+  assert.match(html,/placeholder="Search documentation"/);
+ }
 });

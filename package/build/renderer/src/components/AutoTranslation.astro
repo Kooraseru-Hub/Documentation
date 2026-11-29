@@ -1,0 +1,49 @@
+---
+const {source,target}=Astro.props;
+const language=new Intl.DisplayNames(['en'],{type:'language'}).of(source);
+---
+<div class="docs-translation-notice" data-auto-translation data-source={source} data-target={target} lang="en">
+  <p role="status" data-translation-status>This page is currently available in {language}.</p>
+  <button type="button" hidden data-translate>Translate this page</button>
+</div>
+<script>
+  import { translateArticle } from '../data/auto-translation.mjs';
+  const notice=document.querySelector<HTMLElement>('[data-auto-translation]');
+  const status=notice?.querySelector<HTMLElement>('[data-translation-status]');
+  const button=notice?.querySelector<HTMLButtonElement>('[data-translate]');
+  const article=document.querySelector<HTMLElement>('.docs-article');
+  const Translator=(globalThis as any).Translator;
+  if(notice&&status&&button&&article&&Translator){
+    const options={sourceLanguage:notice.dataset.source!,targetLanguage:notice.dataset.target!};
+    const original=status.textContent;
+    const run=async()=>{
+      button.disabled=true;
+      status.textContent='Translating on your device…';
+      let translator;
+      try {
+        translator=await Translator.create(options);
+        const count=await translateArticle(article,(value:string)=>translator.translate(value));
+        if(!count)throw Error('No translatable prose');
+        status.textContent='Machine-translated on your device. API signatures and code remain unchanged.';
+        button.hidden=true;
+      }catch{
+        status.textContent=original+' Automatic translation is unavailable; showing original content.';
+        button.hidden=true;
+      }finally{
+        translator?.destroy();
+        button.disabled=false;
+      }
+    };
+    Translator.availability(options).then((availability:string)=>{
+      if(availability==='available')void run();
+      else if(availability==='downloadable'||availability==='downloading'){
+        button.hidden=false;
+        button.addEventListener('click',run,{once:true});
+      }
+    }).catch(()=>{});
+  }
+</script>
+<style>
+[data-translate]{font:inherit;color:var(--docs-heading);background:var(--docs-hover);border:1px solid var(--docs-border);border-radius:6px;padding:6px 12px;cursor:pointer;}
+[data-translate][hidden]{display:none;}
+</style>
