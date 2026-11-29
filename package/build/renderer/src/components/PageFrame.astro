@@ -18,7 +18,7 @@ const page=Astro.locals.docsPage;
 const home=page?.localRoutes?.['/']||base;
 ---
 <!doctype html>
-<html lang={Astro.locals.docsPage?.locale||"en"} data-theme="dark" data-has-sidebar data-has-toc={toc?true:undefined} data-docs-layout={Astro.locals.docsPage?.layout||"article"}>
+<html lang={Astro.locals.docsPage?.locale||"en"} data-theme="dark" data-has-sidebar data-has-toc={toc?true:undefined} data-docs-layout={Astro.locals.docsPage?.layout||"article"} data-article-spacing={process.env.DOCS_ARTICLE_SPACING==='reference'?'reference':undefined}>
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{pageTitle} | {title}</title>

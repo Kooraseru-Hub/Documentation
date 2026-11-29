@@ -72,6 +72,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Build reference specimens with shared renderer
         env:
+          DOCS_ARTICLE_SPACING: reference
           DOCS_DIRECTORY: fixtures/corpus/docs
           DOCS_IMAGES: fixtures/corpus/images
           DOCS_THEME: fixtures/corpus/theme.css

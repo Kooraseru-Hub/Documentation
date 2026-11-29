@@ -49,3 +49,12 @@ test('standalone navigation uses stable geometry and documentation search',()=>{
   assert.match(html,/placeholder="Search documentation"/);
  }
 });
+
+
+test('standalone articles do not inherit reference-specific guide spacing',()=>{
+ const html=fs.readFileSync('build/standalone/guide/index.html','utf8');
+ assert.doesNotMatch(html,/<html\b[^>]*data-article-spacing="reference"/);
+ const css=fs.readFileSync('package/build/renderer/src/styles/typography.css','utf8');
+ assert.match(css,/html\[data-docs-layout=article\] \.docs-article :is\(h2,\.sl-heading-wrapper\.level-h2\):not\(:first-child\)\{margin-block-start:32px;\}/);
+ for(const line of css.split('\n').filter(line=>line.includes('margin-block-start:88px')))assert.match(line,/\[data-article-spacing=reference\]/);
+});
