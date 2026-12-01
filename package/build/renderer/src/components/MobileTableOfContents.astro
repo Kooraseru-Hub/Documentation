@@ -1,12 +1,12 @@
 ---
 import TocList from './TocList.astro';
 import TocController from './TocController.astro';
-const {toc,reference=false}=Astro.props;
+const {toc,reference=false,article=false}=Astro.props;
 ---
-{toc && <docs-mobile-toc class:list={{"docs-reference-mobile-toc":reference}}>
+{toc && <docs-mobile-toc class:list={{"docs-reference-mobile-toc":reference,"docs-article-mobile-toc":article}}>
   <nav aria-label="On this page">
     <details>
-      <summary aria-label={reference?"Table of Contents":"On this page"}>
+      <summary aria-label={reference||article?"Table of Contents":"On this page"}>
         <span class="docs-mobile-toc-label">On this page <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></span>
         <span class="docs-mobile-toc-current"></span>
         <svg class="docs-compact-toc-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M17.5 5.8335H5.8333V7.5002H17.5ZM17.5 9.1668H5.8333V10.8335H17.5ZM17.5 12.5002H5.8333V14.1668H17.5ZM2.5 5.8335H4.1667V7.5002H2.5ZM2.5 9.1668H4.1667V10.8335H2.5ZM2.5 12.5002H4.1667V14.1668H2.5Z"/></svg>

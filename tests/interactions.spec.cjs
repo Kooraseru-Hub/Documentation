@@ -519,3 +519,32 @@ test('fresh class reference keeps the engine navigation at its beginning',async(
  await expect(rail.getByRole('link',{name:'Object',exact:true})).toBeInViewport();
  expect(await rail.evaluate(el=>el.scrollTop)).toBe(0);
 });
+
+test('guide outline is in flow and cannot obscure adjacent title actions at intermediate widths',async({page})=>{
+ test.skip(reference,'Candidate responsive outline regression');
+ for(const width of [390,600,1024,1200,1440,1759,1760,1920]){
+  await page.setViewportSize({width,height:900});
+  await page.goto(candidateBase+'/events/');
+  const compact=page.locator('main .docs-article-mobile-toc');
+  const sidebar=page.locator('.right-sidebar');
+  if(width>=1760){await expect(compact).toBeHidden();await expect(sidebar).toBeVisible();continue;}
+  await expect(sidebar).toBeHidden();
+  const trigger=compact.locator('summary');
+  await expect(trigger).toBeVisible();
+  await expect(compact.locator('.docs-mobile-toc-label')).toBeHidden();
+  const geometry=await trigger.evaluate(el=>{
+   const r=el.getBoundingClientRect(),actions=el.closest('.docs-title-actions');
+   const siblings=[...actions.children].filter(node=>!node.contains(el));
+   const overlaps=siblings.some(node=>{const b=node.getBoundingClientRect();return r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top;});
+   return {position:getComputedStyle(el.closest('nav')).position,overlaps,right:r.right,width:innerWidth};
+  });
+  expect(geometry.position).toBe('relative');expect(geometry.overlaps).toBe(false);expect(geometry.right).toBeLessThanOrEqual(width);
+  await trigger.click();
+  await expect(compact.locator('details')).toHaveAttribute('open','');
+  const dropdown=compact.locator('.docs-mobile-toc-dropdown');
+  await expect(dropdown).toBeVisible();
+  const box=await dropdown.boundingBox();
+  expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(width);
+  await page.keyboard.press('Escape');await expect(compact.locator('details')).not.toHaveAttribute('open','');
+ }
+});
