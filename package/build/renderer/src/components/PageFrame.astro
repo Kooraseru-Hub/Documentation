@@ -2,7 +2,6 @@
 import Sidebar from './Sidebar.astro';
 import SiteSearch from './SiteSearch.astro';
 import TableOfContents from './TableOfContents.astro';
-import MobileTableOfContents from './MobileTableOfContents.astro';
 import '../styles/theme/fallback.css';
 import '../styles/layout.css';
 import '../styles/typography.css';
@@ -66,7 +65,6 @@ const home=page?.localRoutes?.['/']||base;
   <main id="main" class="MuiGrid-root Grid-root-content" data-pagefind-body={page?.locale === page?.contentLocale ? '' : undefined}><slot/></main>
   {toc&&<aside class="right-sidebar"><div class="right-sidebar-panel"><TableOfContents toc={toc}/></div></aside>}
 </div>
-{page?.layout !== 'reference' && <MobileTableOfContents toc={toc}/>}
 </body>
 </html>
 <script>
