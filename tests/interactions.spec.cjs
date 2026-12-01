@@ -548,3 +548,25 @@ test('guide outline is in flow and cannot obscure adjacent title actions at inte
   await page.keyboard.press('Escape');await expect(compact.locator('details')).not.toHaveAttribute('open','');
  }
 });
+
+test('nested sidebar groups have the same separation after a page as after a group',async({page})=>{
+ test.skip(reference,'Candidate mixed navigation group regression');
+ await page.setViewportSize({width:1920,height:982});
+ await page.goto(candidateBase+'/events/');
+ const result=await page.locator('.sidebar-content>nav').evaluate(nav=>{
+  // Reproduce a consumer navigation tree containing both links and nested groups.
+  const tree=document.createElement('ul');
+  tree.className='docs-nav-tree';
+  tree.innerHTML='<li class="docs-nav-group docs-nav-branch"><span class="group-label">API reference</span><ul class="docs-nav-tree"><li><a href="#overview">Overview</a></li><li class="docs-nav-group docs-nav-branch"><span class="group-label">Libraries</span><ul class="docs-nav-tree"><li><a href="#library">Library</a></li></ul></li><li class="docs-nav-group docs-nav-branch"><span class="group-label">Other</span><ul class="docs-nav-tree"><li><a href="#other">Other page</a></li></ul></li></ul></li><li class="docs-nav-group docs-nav-branch"><span class="group-label">Migration</span></li>';
+  nav.replaceChildren(tree);
+  const outer=tree.firstElementChild, nested=outer.querySelector('ul'),[link,libraries,other]=nested.children;
+  const gap=(a,b)=>b.getBoundingClientRect().top-a.getBoundingClientRect().bottom;
+  const margin=el=>parseFloat(getComputedStyle(el).marginBlockStart);
+  return {afterLink:gap(link,libraries),afterGroup:gap(libraries,other),topLevel:gap(outer,tree.lastElementChild),firstMargin:margin(outer),ordinaryLinkMargin:margin(link)};
+ });
+ expect(result.afterLink).toBe(28);
+ expect(result.afterGroup).toBe(result.afterLink);
+ expect(result.topLevel).toBe(result.afterLink);
+ expect(result.firstMargin).toBe(0);
+ expect(result.ordinaryLinkMargin).toBe(0);
+});

@@ -86,7 +86,6 @@ docs-toc a[href='#_top'][aria-current=true]{background:transparent;font-weight:7
 .sidebar-content .docs-nav-tree a{padding:4px 8px;border-radius:8px;line-height:21px;font-size:14px;font-weight:400;}
 .sidebar-content .docs-nav-tree a[aria-current=page]{font-weight:500;}
 .sidebar-content .group-label{display:block;padding:0 0 12px;color:var(--docs-text);font-weight:600;}
-.sidebar-content .docs-nav-group+.docs-nav-group{margin-top:24px;}
 .sidebar-content .docs-nav-group>ul{margin:0;}
 .sidebar-content details>summary{display:flex;align-items:center;gap:4px;padding:0 6px 0 0;list-style:none;cursor:pointer;border-radius:8px;}
 .sidebar-content details>summary::-webkit-details-marker{display:none;}
@@ -122,7 +121,8 @@ docs-toc a[href='#_top'][aria-current=true]{background:transparent;font-weight:7
 .docs-search-status{color:var(--docs-muted);margin:0;}
 #docs-reference-results a{padding:6px 8px;overflow-wrap:anywhere;}
 #docs-reference-results .group-label{padding:8px 0 4px;}
-.sidebar-content .docs-nav-group+.docs-nav-group{margin-top:28px;}
+/* A section following any sibling needs the same separation as adjacent sections. */
+.sidebar-content .docs-nav-tree li+.docs-nav-group{margin-block-start:28px;}
 .titleRow .docs-outline-utilities :is(summary,a.docs-feedback),.docs-title-actions .docs-edit-link{padding:6px 10px;min-height:36px;border-radius:8px;}
 
 /* Reference categories have a fixed header/search and independently scrolling
