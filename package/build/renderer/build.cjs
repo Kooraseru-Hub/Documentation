@@ -105,20 +105,17 @@ async function build() {
     fs.rmSync(output, { recursive: true });
   }
   const astroManifest = path.join(site, 'node_modules/astro/package.json');
-  if (!fs.existsSync(astroManifest)) {
-    // Exact direct versions are declared in the component's package.json.
-    // This install is isolated from the workspace npm dependency loader.
-    let npm = 'npm', args = ['install', '--no-audit', '--no-fund', '--no-package-lock'];
-    if (process.platform === 'win32') {
-      const candidates = [path.dirname(process.execPath), ...(process.env.PATH || '').split(path.delimiter)]
-        .filter(Boolean).map(dir => path.join(dir, 'node_modules/npm/bin/npm-cli.js'));
-      const cli = candidates.find(file => fs.existsSync(file));
-      if (!cli) throw new Error('Cannot locate npm-cli.js');
-      npm = process.execPath;
-      args = [cli, ...args];
-    }
-    run(npm, args, site);
+  // Install the component lock independently of the consuming workspace.
+  let npm = 'npm', args = ['ci', '--no-audit', '--no-fund'];
+  if (process.platform === 'win32') {
+    const candidates = [path.dirname(process.execPath), ...(process.env.PATH || '').split(path.delimiter)]
+      .filter(Boolean).map(dir => path.join(dir, 'node_modules/npm/bin/npm-cli.js'));
+    const cli = candidates.find(file => fs.existsSync(file));
+    if (!cli) throw new Error('Cannot locate npm-cli.js');
+    npm = process.execPath;
+    args = [cli, ...args];
   }
+  run(npm, args, site);
   prepareSite();
   const installed = JSON.parse(fs.readFileSync(astroManifest, 'utf8'));
   const bin = typeof installed.bin === 'string' ? installed.bin : installed.bin?.astro;
