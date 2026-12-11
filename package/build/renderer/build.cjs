@@ -105,41 +105,17 @@ async function build() {
     fs.rmSync(output, { recursive: true });
   }
   const astroManifest = path.join(site, 'node_modules/astro/package.json');
-  if (!fs.existsSync(astroManifest)) {
-    // Recover the dependency graph at the last verified consumer build.
-    // This cutoff is a bootstrap only; commit the generated lock and use npm ci.
-    const lock = path.join(site, 'package-lock.json');
-    let npm = 'npm', args = fs.existsSync(lock)
-      ? ['ci', '--no-audit', '--no-fund']
-      : ['install', '--no-audit', '--no-fund', '--package-lock', '--before=2026-12-10T07:51:45Z'];
-    if (process.platform === 'win32') {
-      const candidates = [path.dirname(process.execPath), ...(process.env.PATH || '').split(path.delimiter)]
-        .filter(Boolean).map(dir => path.join(dir, 'node_modules/npm/bin/npm-cli.js'));
-      const cli = candidates.find(file => fs.existsSync(file));
-      if (!cli) throw new Error('Cannot locate npm-cli.js');
-      npm = process.execPath;
-      args = [cli, ...args];
-    }
-    run(npm, args, site);
-    // Publish only the public registry lock as bootstrap evidence; never emit npm config.
-    if (process.env.GITHUB_ACTIONS === 'true' && !fs.existsSync(path.join(site, 'node_modules/.renderer-lock-recovered'))) {
-      const bytes = fs.readFileSync(lock);
-      const record = JSON.parse(bytes);
-      for (const item of Object.values(record.packages ?? {})) {
-        if (!item.resolved) continue;
-        const url = new URL(item.resolved);
-        if (url.protocol !== 'https:' || url.hostname !== 'registry.npmjs.org' ||
-            url.username || url.password || url.search || url.hash)
-          throw Error('Refusing to emit a non-public renderer dependency resolution');
-      }
-      const encoded = bytes.toString('base64');
-      const digest = require('node:crypto').createHash('sha256').update(bytes).digest('hex');
-      console.log('RENDERER_LOCK_BEGIN ' + digest + ' ' + bytes.length);
-      for (let offset = 0; offset < encoded.length; offset += 512)
-        console.log('RENDERER_LOCK_CHUNK ' + (offset / 512) + ' ' + encoded.slice(offset, offset + 512));
-      console.log('RENDERER_LOCK_END ' + digest);
-    }
+  // Install the component lock independently of the consuming workspace.
+  let npm = 'npm', args = ['ci', '--no-audit', '--no-fund'];
+  if (process.platform === 'win32') {
+    const candidates = [path.dirname(process.execPath), ...(process.env.PATH || '').split(path.delimiter)]
+      .filter(Boolean).map(dir => path.join(dir, 'node_modules/npm/bin/npm-cli.js'));
+    const cli = candidates.find(file => fs.existsSync(file));
+    if (!cli) throw new Error('Cannot locate npm-cli.js');
+    npm = process.execPath;
+    args = [cli, ...args];
   }
+  run(npm, args, site);
   prepareSite();
   const installed = JSON.parse(fs.readFileSync(astroManifest, 'utf8'));
   const bin = typeof installed.bin === 'string' ? installed.bin : installed.bin?.astro;
