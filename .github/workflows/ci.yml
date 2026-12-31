@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: '24'
       - name: Verify source compiler
-        run: node --test tests/api-source.unit.cjs tests/auto-translation.unit.cjs tests/virtual-paths.unit.cjs
+        run: node --test tests/api-source.unit.cjs tests/auto-translation.unit.cjs tests/virtual-paths.unit.cjs tests/build-process.unit.cjs tests/acceptance.unit.cjs
       - name: Configure standalone public preview
         run: |
           mkdir -p build
@@ -83,26 +83,30 @@ jobs:
         id: chromium
         run: npx --no-install playwright install --with-deps chromium
       - name: Capture independent reference pages
+        id: static_reference
+        continue-on-error: true
         env:
           PARITY_SIDE: reference
         run: npx --no-install playwright test tests/parity.spec.cjs
       - name: Preserve reference viewport captures
         run: |
           mkdir -p parity-visual/viewports/reference
-          cp -R test-results/. parity-visual/viewports/reference/
+          if [ -d test-results ]; then cp -R test-results/. parity-visual/viewports/reference/; fi
       - name: Establish static reference-only baseline
+        id: static_baseline
+        continue-on-error: true
         run: |
           npx --no-install testivai approve --all
           test "$(find .testivai/baselines -name '*.png' | wc -l)" -eq 26
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: steps.static_baseline.outcome == 'success'
         with:
           name: independent-reference-baselines
           path: .testivai/baselines
           include-hidden-files: true
           if-no-files-found: error
-      - name: Compare candidate pages
+      - name: Verify candidate routes and capture pages
         id: static_candidate
-        continue-on-error: true
         env:
           PARITY_SIDE: candidate
         run: npx --no-install playwright test tests/parity.spec.cjs
@@ -113,12 +117,16 @@ jobs:
           cp -R test-results/. parity-visual/viewports/candidate/
       - name: Report static visual parity
         id: visual
+        if: ${{ !cancelled() && steps.static_baseline.outcome == 'success' }}
         continue-on-error: true
         run: npx --no-install testivai report --fail-on-diff
+      - name: Verify structural comparison tooling
+        run: node --test tests/structure.unit.cjs
       - name: Report scoped HTML parity
-        run: |
-          node --test tests/structure.unit.cjs
-          node tests/structure-report.cjs
+        id: structure
+        continue-on-error: true
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        run: node tests/structure-report.cjs
       - name: Preserve static evidence and isolate interaction captures
         run: |
           mkdir -p parity-visual
@@ -138,17 +146,15 @@ jobs:
         run: |
           npx --no-install testivai approve --all
           test "$(find .testivai/baselines -name '*.png' | wc -l)" -eq 9
-      - name: Compare candidate interactions
+      - name: Verify candidate interactions and local layout regressions
         id: candidate_interactions
-        continue-on-error: true
-        if: steps.interaction_baseline.outcome == 'success'
         env:
           PARITY_SIDE: candidate
         run: npx --no-install playwright test tests/interactions.spec.cjs
       - name: Report interaction visual parity
         id: interaction_visual
         continue-on-error: true
-        if: steps.interaction_baseline.outcome == 'success'
+        if: ${{ !cancelled() && steps.interaction_baseline.outcome == 'success' }}
         run: npx --no-install testivai report --fail-on-diff
       - name: Preserve interaction evidence
         if: ${{ !cancelled() }}
@@ -171,24 +177,6 @@ jobs:
             test-results/code-controls*/
             test-results/metrics*/
           if-no-files-found: warn
-      - name: Summarize advisory checks
-        if: ${{ !cancelled() }}
-        env:
-          REFERENCE_INTERACTIONS: ${{ steps.reference_interactions.outcome }}
-          CANDIDATE_INTERACTIONS: ${{ steps.candidate_interactions.outcome }}
-          VISUAL: ${{ steps.visual.outcome }}
-          STATIC_CANDIDATE: ${{ steps.static_candidate.outcome }}
-          INTERACTION_BASELINE: ${{ steps.interaction_baseline.outcome }}
-          INTERACTION_VISUAL: ${{ steps.interaction_visual.outcome }}
-          CONTROLS: ${{ steps.controls.outcome }}
-        run: |
-          for check in STATIC_CANDIDATE REFERENCE_INTERACTIONS CANDIDATE_INTERACTIONS VISUAL INTERACTION_BASELINE INTERACTION_VISUAL CONTROLS; do
-            result="${!check}"
-            if [ "$result" != success ]; then
-              echo "::warning title=Parity advisory::$check: $result (inspect logs; not a verified match)"
-            fi
-            echo "- $check: $result" >> "$GITHUB_STEP_SUMMARY"
-          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: ${{ !cancelled() }}
         with:
@@ -203,12 +191,15 @@ jobs:
           include-hidden-files: true
           if-no-files-found: warn
 
-      - name: Verify exact parity acceptance
+      - name: Summarize external reference parity
         if: ${{ !cancelled() }}
         env:
-          STATIC_CANDIDATE: ${{ steps.static_candidate.outcome }}
+          STATIC_REFERENCE: ${{ steps.static_reference.outcome }}
+          STATIC_BASELINE: ${{ steps.static_baseline.outcome }}
+          STATIC_VISUAL: ${{ steps.visual.outcome }}
+          STRUCTURE: ${{ steps.structure.outcome }}
           REFERENCE_INTERACTIONS: ${{ steps.reference_interactions.outcome }}
-          CANDIDATE_INTERACTIONS: ${{ steps.candidate_interactions.outcome }}
           INTERACTION_BASELINE: ${{ steps.interaction_baseline.outcome }}
+          INTERACTION_VISUAL: ${{ steps.interaction_visual.outcome }}
           CONTROLS: ${{ steps.controls.outcome }}
         run: node tests/acceptance.cjs
