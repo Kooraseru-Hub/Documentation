@@ -33,7 +33,7 @@ function fixture(t, rendererParent) {
 const fs=require('node:fs'),path=require('node:path');
 const {spawn}=require('node:child_process');
 const cwd=process.cwd();
-fs.appendFileSync(process.env.FIXTURE_TRACE, cwd+'\\n');
+fs.appendFileSync(process.env.FIXTURE_TRACE, cwd+'\\n'+require('node:os').tmpdir()+'\\n');
 if(process.env.FIXTURE_MODE==='hold'){
   const program='const fs=require("node:fs");process.on("SIGTERM",()=>{fs.writeFileSync(process.env.FIXTURE_TRACE+".terminated","");process.exit(0)});fs.writeFileSync(process.env.FIXTURE_TRACE+".ready","");setInterval(()=>{},1000);';
   const child=spawn(process.execPath,['-e',program],{stdio:'inherit'});
@@ -102,12 +102,15 @@ for (const aliased of [false, true]) {
     for (const result of results) assert.equal(result.code, 0, result.stderr);
     for (const name of ['one', 'two'])
       assert.equal(fs.readFileSync(path.join(f.root, 'outputs', name, 'index.html'), 'utf8'), name);
-    const workingPaths = [one, two].map(build => fs.readFileSync(build.trace, 'utf8').trim());
+    const traces = [one, two].map(build => fs.readFileSync(build.trace, 'utf8').trim().split('\n'));
+    const workingPaths = traces.map(([workspace]) => workspace);
     if (aliased) {
       assert.notEqual(workingPaths[0], workingPaths[1]);
       assert.ok(workingPaths.every(directory => directory.startsWith(f.scratchRoot + path.sep)));
+      for (const [workspace, temporary] of traces) assert.equal(temporary, path.join(workspace, '../tmp'));
     } else {
       assert.deepEqual(workingPaths, [f.workspace, f.workspace]);
+      assert.ok(traces.every(([, temporary]) => temporary === f.scratchRoot));
     }
     assert.deepEqual(fs.readdirSync(f.scratchRoot), []);
 

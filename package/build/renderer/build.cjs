@@ -138,6 +138,13 @@ async function buildLocal(signal, cache) {
     fs.rmSync(output, { recursive: true });
   }
   const astroManifest = path.join(site, 'node_modules/astro/package.json');
+  const env = { ...process.env, DOCS_ROOT: root };
+  if (cache) {
+    const temporary = path.join(path.dirname(cache), 'tmp');
+    fs.mkdirSync(temporary);
+    env.DOCS_CACHE = cache;
+    env.TMPDIR = env.TMP = env.TEMP = temporary;
+  }
   // Install the component lock independently of the consuming workspace.
   let npm = 'npm', args = ['ci', '--no-audit', '--no-fund'];
   if (process.platform === 'win32') {
@@ -148,15 +155,13 @@ async function buildLocal(signal, cache) {
     npm = process.execPath;
     args = [cli, ...args];
   }
-  await run(npm, args, { cwd: site, signal });
+  await run(npm, args, { cwd: site, env, signal });
   prepareSite();
   const installed = JSON.parse(fs.readFileSync(astroManifest, 'utf8'));
   const bin = typeof installed.bin === 'string' ? installed.bin : installed.bin?.astro;
   if (typeof bin !== 'string' || !bin) throw new Error('Astro installation has no CLI entry point');
   const cli = path.join(site, 'node_modules/astro', bin);
   if (!fs.existsSync(cli)) throw new Error('Missing Astro CLI: ' + cli);
-  const env = { ...process.env, DOCS_ROOT: root };
-  if (cache) env.DOCS_CACHE = cache;
   await run(process.execPath, [cli, 'build', '--root', site], { cwd: site, env, signal });
   // Keep dynamic prerender dependencies under the documentation renderer package while
   // compiling, then export plain static assets into the CI output contract.
