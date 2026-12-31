@@ -27,3 +27,10 @@ Set `DOCS_LOCALES` to a comma-separated list of BCP 47 language codes (default: 
 The development corpus includes localized overview and category index variants. The captured class icon URLs come from independent Creator Hub evidence and remain fixture data; they are not a dependency of the generic renderer. The parity suite also captures hover, menu and scrolled signature states, rejecting blank images rather than approving them as baselines.
 
 Standalone navigation has stable geometry across layouts by default. Set `sidebarGeometry: "layout"` only when intentionally matching the reference's layout-specific rail spacing. `searchLabel`, `searchLabels` (locale map), and each item's `labels` (locale map) customize localized navigation labels without duplicating the tree. Set `DOCS_AUTO_TRANSLATE=true` to offer on-device automatic translation of untranslated prose using the browser Translator API. This is optional, browser-dependent, and never translates code or API signatures; authored localized pages always take precedence. Unsupported browsers retain the labelled original content.
+
+The static renderer installs its locked dependencies with Node 24 and `npm ci`.
+On filesystems that alias colon-qualified paths to real directories, such as some
+Linux NTFS mounts, it builds in a private system temporary directory and exports
+the same configured output. If the temporary directory has the same limitation,
+point the system temporary directory at a native filesystem. Authored inputs and
+the exported Pages path stay in the consumer checkout.

@@ -2,6 +2,7 @@
 // A component-owned entry point for documentation renderer. The CI system sees only the site output.
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
 const { spawnSync } = require('node:child_process');
 const root = path.resolve(process.env.DOCS_ROOT || process.cwd());
 const site = __dirname;
@@ -78,9 +79,9 @@ function prepareSite(options = {}) {
 }
 
 
-function run(program, args, cwd = root) {
+function run(program, args, cwd = root, env = process.env) {
   const result = spawnSync(program, args, { cwd, stdio: 'inherit', shell: false,
-    windowsHide: true, timeout: 300_000, env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' } });
+    windowsHide: true, timeout: 300_000, env: { ...env, ELECTRON_RUN_AS_NODE: '1' } });
   if (result.error || result.status !== 0) {
     throw new Error(program + ' failed: ' + (result.error?.message || 'exit ' + result.status));
   }
@@ -99,7 +100,44 @@ function copyAssets(source, destination) {
   }
 }
 
+// Vite probes virtual module identifiers containing colons. Some filesystems
+// resolve those paths as aliases of real directories (for example astro:content
+// resolves to astro on ntfs3) before the virtual module hooks can handle them.
+function aliasesVirtualPaths(directory) {
+  const probe = fs.mkdtempSync(path.join(directory, '.virtual-path-check-'));
+  try {
+    fs.mkdirSync(path.join(probe, 'module'));
+    return fs.existsSync(path.join(probe, 'module:virtual'));
+  } finally {
+    fs.rmSync(probe, { recursive: true, force: true });
+  }
+}
+
+function buildInScratch() {
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'documentation-build-'));
+  try {
+    if (aliasesVirtualPaths(scratch))
+      throw Error('The temporary directory aliases virtual module paths. Set the system temporary directory to a filesystem that keeps colon paths distinct.');
+    const renderer = path.join(scratch, 'renderer');
+    fs.cpSync(site, renderer, {
+      recursive: true,
+      filter(input) {
+        const relative = path.relative(site, input).split(path.sep).join('/');
+        return !['node_modules', 'dist', '.astro', 'src/content/docs'].includes(relative);
+      },
+    });
+    run(process.execPath, [path.join(renderer, 'build.cjs')], root, {
+      ...process.env,
+      DOCS_ROOT: root,
+      DOCS_CACHE: path.join(scratch, 'cache'),
+    });
+  } finally {
+    fs.rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
 async function build() {
+  if (aliasesVirtualPaths(site)) return buildInScratch();
   if (fs.existsSync(output)) {
     if (fs.lstatSync(output).isSymbolicLink()) throw new Error('Refusing symlinked Pages output');
     fs.rmSync(output, { recursive: true });
@@ -139,7 +177,7 @@ async function build() {
   process.stdout.write('documentation renderer: built ' + output + '\n');
 }
 
-module.exports = { build, prepareSite, stageFavicon, copyAssets, root, site, output, docs };
+module.exports = { build, aliasesVirtualPaths, prepareSite, stageFavicon, copyAssets, root, site, output, docs };
 if (require.main === module) {
   Promise.resolve().then(()=>process.argv.includes('--prepare')?prepareSite():build()).catch(error=>{console.error(String(error));process.exitCode=1;});
 }
