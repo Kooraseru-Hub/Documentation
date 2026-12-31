@@ -2,7 +2,8 @@
 // A component-owned entry point for documentation renderer. The CI system sees only the site output.
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawnSync } = require('node:child_process');
+const os = require('node:os');
+const { run, withLock } = require('./build-process.cjs');
 const root = path.resolve(process.env.DOCS_ROOT || process.cwd());
 const site = __dirname;
 const output = path.resolve(root, process.env.DOCS_OUTPUT || 'build/github/pages');
@@ -78,14 +79,6 @@ function prepareSite(options = {}) {
 }
 
 
-function run(program, args, cwd = root) {
-  const result = spawnSync(program, args, { cwd, stdio: 'inherit', shell: false,
-    windowsHide: true, timeout: 300_000, env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' } });
-  if (result.error || result.status !== 0) {
-    throw new Error(program + ' failed: ' + (result.error?.message || 'exit ' + result.status));
-  }
-}
-
 function copyAssets(source, destination) {
   if (!fs.existsSync(source)) return;
   if (!fs.lstatSync(source).isDirectory()) throw new Error('Invalid image directory: ' + source);
@@ -99,12 +92,60 @@ function copyAssets(source, destination) {
   }
 }
 
-async function build() {
+// Vite probes virtual module identifiers containing colons. Some filesystems
+// resolve those paths as aliases of real directories (for example astro:content
+// resolves to astro on ntfs3) before the virtual module hooks can handle them.
+function aliasesVirtualPaths(directory) {
+  const probe = fs.mkdtempSync(path.join(directory, '.virtual-path-check-'));
+  try {
+    fs.mkdirSync(path.join(probe, 'module'));
+    return fs.existsSync(path.join(probe, 'module:virtual'));
+  } finally {
+    fs.rmSync(probe, { recursive: true, force: true });
+  }
+}
+
+async function buildInScratch(signal) {
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'documentation-build-'));
+  try {
+    if (aliasesVirtualPaths(scratch))
+      throw Error('The temporary directory aliases virtual module paths. Set the system temporary directory to a filesystem that keeps colon paths distinct.');
+    const renderer = path.join(scratch, 'renderer');
+    fs.cpSync(site, renderer, {
+      recursive: true,
+      filter(input) {
+        const relative = path.relative(site, input).split(path.sep).join('/');
+        return !relative.startsWith('.virtual-path-check-') &&
+          !['node_modules', 'dist', '.astro', 'src/content/docs', '.documentation-renderer.lock'].includes(relative);
+      },
+    });
+    await require(path.join(renderer, 'build.cjs')).build({ signal, cache: path.join(scratch, 'cache') });
+  } finally {
+    fs.rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
+async function build({ signal, cache } = {}) {
+  signal?.throwIfAborted();
+  if (aliasesVirtualPaths(site)) return buildInScratch(signal);
+  fs.mkdirSync(path.dirname(output), { recursive: true });
+  return withLock(path.join(site, '.documentation-renderer.lock'), signal,
+    () => withLock(output + '.documentation-lock', signal, () => buildLocal(signal, cache)));
+}
+
+async function buildLocal(signal, cache) {
   if (fs.existsSync(output)) {
     if (fs.lstatSync(output).isSymbolicLink()) throw new Error('Refusing symlinked Pages output');
     fs.rmSync(output, { recursive: true });
   }
   const astroManifest = path.join(site, 'node_modules/astro/package.json');
+  const env = { ...process.env, DOCS_ROOT: root };
+  if (cache) {
+    const temporary = path.join(path.dirname(cache), 'tmp');
+    fs.mkdirSync(temporary);
+    env.DOCS_CACHE = cache;
+    env.TMPDIR = env.TMP = env.TEMP = temporary;
+  }
   // Install the component lock independently of the consuming workspace.
   let npm = 'npm', args = ['ci', '--no-audit', '--no-fund'];
   if (process.platform === 'win32') {
@@ -115,31 +156,43 @@ async function build() {
     npm = process.execPath;
     args = [cli, ...args];
   }
-  run(npm, args, site);
+  await run(npm, args, { cwd: site, env, signal });
   prepareSite();
   const installed = JSON.parse(fs.readFileSync(astroManifest, 'utf8'));
   const bin = typeof installed.bin === 'string' ? installed.bin : installed.bin?.astro;
   if (typeof bin !== 'string' || !bin) throw new Error('Astro installation has no CLI entry point');
   const cli = path.join(site, 'node_modules/astro', bin);
   if (!fs.existsSync(cli)) throw new Error('Missing Astro CLI: ' + cli);
-  process.env.DOCS_ROOT = root;
-  run(process.execPath, [cli, 'build', '--root', site], site);
+  await run(process.execPath, [cli, 'build', '--root', site], { cwd: site, env, signal });
   // Keep dynamic prerender dependencies under the documentation renderer package while
   // compiling, then export plain static assets into the CI output contract.
   if (!fs.existsSync(path.join(staging, 'index.html'))) {
     throw new Error('documentation renderer did not produce dist/index.html');
   }
-  run(process.execPath, [path.join(site,'node_modules/pagefind/lib/runner/bin.cjs'),'--site',staging], site);
+  await run(process.execPath, [path.join(site,'node_modules/pagefind/lib/runner/bin.cjs'),'--site',staging], { cwd: site, signal });
   fs.cpSync(staging, output, { recursive: true, force: true });
   copyAssets(images, path.join(output, 'images'));
-  if (process.env.DOCS_ASSET_MANIFEST) await require('./reference-assets.cjs').stageAssets(path.resolve(root,process.env.DOCS_ASSET_MANIFEST),path.join(output,'images'),path.join(root,'build/cache/documentation-assets'));
+  if (process.env.DOCS_ASSET_MANIFEST) {
+    const fetcher = signal ? (url, options) =>
+      fetch(url, { ...options, signal: AbortSignal.any([signal, options.signal]) }) : fetch;
+    await require('./reference-assets.cjs').stageAssets(path.resolve(root, process.env.DOCS_ASSET_MANIFEST),
+      path.join(output, 'images'), path.join(root, 'build/cache/documentation-assets'), fetcher);
+  }
   if (!fs.existsSync(path.join(output, 'index.html'))) {
     throw new Error('documentation renderer failed to produce static output index.html');
   }
   process.stdout.write('documentation renderer: built ' + output + '\n');
 }
 
-module.exports = { build, prepareSite, stageFavicon, copyAssets, root, site, output, docs };
+module.exports = { build, aliasesVirtualPaths, prepareSite, stageFavicon, copyAssets, root, site, output, docs };
 if (require.main === module) {
-  Promise.resolve().then(()=>process.argv.includes('--prepare')?prepareSite():build()).catch(error=>{console.error(String(error));process.exitCode=1;});
+  const controller = new AbortController();
+  const exitCodes = { SIGINT: 130, SIGTERM: 143 };
+  const interrupt = name => controller.abort(Object.assign(new Error('Documentation build interrupted by ' + name),
+    { exitCode: exitCodes[name] }));
+  for (const name of Object.keys(exitCodes)) process.on(name, interrupt);
+  Promise.resolve()
+    .then(() => process.argv.includes('--prepare') ? prepareSite() : build({ signal: controller.signal }))
+    .catch(error => { console.error(String(error)); process.exitCode = controller.signal.reason?.exitCode ?? 1; })
+    .finally(() => { for (const name of Object.keys(exitCodes)) process.off(name, interrupt); });
 }

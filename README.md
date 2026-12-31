@@ -16,7 +16,7 @@ npx playwright install chromium
 
 The CI workflow runs TestivAI's Playwright adapter on all registered routes, desktop and mobile. Fresh reference-only captures create separate static and interaction comparison baselines in the runner, then candidate captures are compared against the corresponding baseline by the upstream engine. The suites use isolated witness workspaces because the reporter replaces its temporary capture inventory at the start of each invocation. No candidate is approved. Initial baselines and reports are uploaded as artifacts; before making this an immutable offline regression suite, review and commit independent reference baselines. Live reference changes and unavailable assets must be investigated, not accepted as parity.
 
-Visual reports include pixel, DOM and computed-style diagnostics supported by TestivAI; its style list is not exhaustive. Visual and interaction comparisons are advisory: nonzero outcomes produce workflow warnings and remain visible in logs and the job summary. Build, browser setup, static capture health, baseline creation and structural report execution remain infrastructure checks. A warning or skipped comparison is not a verified match. Static page capture is independent of interaction assertions, so one failed reference interaction no longer prevents the other pages from being compared. Captures run with ordinary motion enabled and do not override animation styles.
+Visual reports include pixel, DOM and computed-style diagnostics supported by TestivAI; its style list is not exhaustive. Visual and interaction comparisons are advisory: nonzero outcomes produce workflow warnings and remain visible in logs and the job summary. Build, browser setup, candidate routes and candidate functional and local layout assertions remain blocking. A live-reference capture or baseline failure is reported as incomplete evidence, along with any comparison artifacts that were produced. A warning or skipped comparison is not a verified match. Static page capture is independent of interaction assertions, so one failed reference interaction no longer prevents the other pages from being compared. Captures run with ordinary motion enabled and do not override animation styles.
 
 `fixtures/substitutions.json` records project-specific properties of paired specimens. Raw TestivAI screenshots still include these differences; they are advisory and are not masked or approved away. `fixtures/structure.json` defines independently rooted, depth-limited HTML comparisons for the main region, API members, tables, code blocks and signatures. Each scope preserves element tags, ordered child nesting and semantic attribute values (except route-dependent values), compares normalized stable class names separately, and ignores authored text, framework metadata and project chrome. Registered documentation links are mapped to the same route identity; unregistered documentation routes compare as route kinds, not exact destinations. Structural differences are warnings with a complete JSON report and scoped snapshots in the structural-report artifact. A depth limit means deeper descendants have not been checked by that scope; nested component scopes restart their own depth budgets. Missing scopes and missing captures are not counted as matches.
 
@@ -27,3 +27,17 @@ Set `DOCS_LOCALES` to a comma-separated list of BCP 47 language codes (default: 
 The development corpus includes localized overview and category index variants. The captured class icon URLs come from independent Creator Hub evidence and remain fixture data; they are not a dependency of the generic renderer. The parity suite also captures hover, menu and scrolled signature states, rejecting blank images rather than approving them as baselines.
 
 Standalone navigation has stable geometry across layouts by default. Set `sidebarGeometry: "layout"` only when intentionally matching the reference's layout-specific rail spacing. `searchLabel`, `searchLabels` (locale map), and each item's `labels` (locale map) customize localized navigation labels without duplicating the tree. Set `DOCS_AUTO_TRANSLATE=true` to offer on-device automatic translation of untranslated prose using the browser Translator API. This is optional, browser-dependent, and never translates code or API signatures; authored localized pages always take precedence. Unsupported browsers retain the labelled original content.
+
+The static renderer installs its locked dependencies with Node 24 and `npm ci`.
+On filesystems that alias colon-qualified paths to real directories, such as some
+Linux NTFS mounts, it builds in a private system temporary directory and exports
+the same configured output. If the temporary directory has the same limitation,
+point the system temporary directory at a native filesystem. Authored inputs and
+the exported Pages path stay in the consumer checkout.
+
+
+Compatible filesystems build in place. Concurrent builds wait for the renderer
+and output locks that they share. Scratch builds have private temporary renderer
+and cache directories. A normal exit, a build error, SIGINT, or SIGTERM releases
+the locks and removes that build's scratch directory after its subprocesses
+stop. A process that is forcibly killed cannot run cleanup.
