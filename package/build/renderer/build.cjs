@@ -115,7 +115,8 @@ async function buildInScratch(signal) {
       recursive: true,
       filter(input) {
         const relative = path.relative(site, input).split(path.sep).join('/');
-        return !['node_modules', 'dist', '.astro', 'src/content/docs', '.documentation-renderer.lock'].includes(relative);
+        return !relative.startsWith('.virtual-path-check-') &&
+          !['node_modules', 'dist', '.astro', 'src/content/docs', '.documentation-renderer.lock'].includes(relative);
       },
     });
     await require(path.join(renderer, 'build.cjs')).build({ signal, cache: path.join(scratch, 'cache') });

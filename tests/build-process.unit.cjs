@@ -34,6 +34,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {spawn}=require('node:child_process');
 const cwd=process.cwd();
 fs.appendFileSync(process.env.FIXTURE_TRACE, cwd+'\\n'+require('node:os').tmpdir()+'\\n');
+if(process.env.FIXTURE_SCRATCH && fs.readdirSync(cwd).some(name=>name.startsWith('.virtual-path-check-')))process.exit(18);
 if(process.env.FIXTURE_MODE==='hold'){
   const program='const fs=require("node:fs");process.on("SIGTERM",()=>{fs.writeFileSync(process.env.FIXTURE_TRACE+".terminated","");process.exit(0)});fs.writeFileSync(process.env.FIXTURE_TRACE+".ready","");setInterval(()=>{},1000);';
   const child=spawn(process.execPath,['-e',program],{stdio:'inherit'});
@@ -65,7 +66,7 @@ if(process.env.FIXTURE_MODE==='hold'){
         DOCS_ROOT: input, DOCS_DIRECTORY: 'docs', DOCS_IMAGES: 'images',
         DOCS_THEME: 'missing.css', DOCS_FAVICON: 'images/favicon.png',
         DOCS_ASSET_MANIFEST: '', DOCS_OUTPUT: path.join(root, 'outputs', output),
-        FIXTURE_MODE: mode || '', FIXTURE_TRACE: trace },
+        FIXTURE_MODE: mode || '', FIXTURE_TRACE: trace, FIXTURE_SCRATCH: rendererParent ? '1' : '' },
     });
     let stderr = '';
     child.stderr.on('data', chunk => { stderr += chunk; });
@@ -96,6 +97,7 @@ for (const aliased of [false, true]) {
   test(label + ' supports simultaneous builds, failure and interruption', { skip: unavailable }, async t => {
     const f = fixture(t, parent);
     assert.equal(aliasesVirtualPaths(f.workspace), aliased);
+    if (aliased) fs.mkdirSync(path.join(f.workspace, '.virtual-path-check-another-build'));
     const one = f.start('one');
     const two = f.start('two');
     const results = await Promise.all([one.finished, two.finished]);
